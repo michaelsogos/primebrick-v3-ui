@@ -421,6 +421,21 @@
     return resolveValue(opt);
   }
 
+  /** The UNTRANSLATED label text — when `isLabelTranslated` displaces the
+   *  raw key with its translation, the popover search must still match what
+   *  the wire stores: specialized comboboxes search the UNION of the raw
+   *  value and the visible translation, enforced here so no consumer wiring
+   *  can ever violate it (user-ratified standard 2026-11-28). */
+  function resolveRawLabel(opt: string | Record<string, unknown>): string {
+    if (typeof opt === "string") return opt;
+    if (labelField) {
+      const raw = getByPath(opt, labelField);
+      if (raw == null) return resolveValue(opt);
+      return String(raw);
+    }
+    return resolveValue(opt);
+  }
+
   function resolveIcon(opt: string | Record<string, unknown>): string | null {
     if (!showIcons || !iconField || typeof opt === 'string') return null;
     const raw = getByPath(opt, iconField);
@@ -611,6 +626,10 @@
     const lower = term.toLowerCase();
     if (opt.label.toLowerCase().includes(lower)) return true;
     if (opt.value.toLowerCase().includes(lower)) return true;
+    // Union-search enforcement: a translated label displaces the raw key in
+    // `opt.label` — the raw text must match anyway, automatically, for every
+    // isLabelTranslated consumer present and future.
+    if (isLabelTranslated && resolveRawLabel(opt.raw).toLowerCase().includes(lower)) return true;
     const kws = getSearchKeywords?.(opt.raw) ?? [];
     return kws.some((k) => k.toLowerCase().includes(lower));
   }
