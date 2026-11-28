@@ -33,7 +33,17 @@ export type LanguageOption = {
 export function languageOptions(): LanguageOption[] {
 	return SUPPORTED_LANGUAGES.map((tag) => ({
 		value: tag,
-		label: new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag,
+		// Capitalized autonym (user-ratified 2026-11-28): orthographies
+		// disagree on casing (Deutsch/English vs italiano/français) — the
+		// canonical picker capitalizes the first letter uniformly, so the
+		// list reads `Deutsch`, `Italiano (Italia)`, `Français (France)`.
+		label: capitalizeAutonym(new Intl.DisplayNames([tag], { type: 'language' }).of(tag) ?? tag),
 		_flag: flagCodeForBcp47(tag) ?? undefined,
 	}));
+}
+
+/** First-letter uppercase, rest verbatim — Unicode-aware, no-op on
+ *  uncased scripts (the label never gets mangled, only capitalized). */
+function capitalizeAutonym(label: string): string {
+	return label.replace(/^./u, (first) => first.toUpperCase());
 }
