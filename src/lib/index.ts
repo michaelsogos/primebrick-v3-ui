@@ -9,6 +9,8 @@ export * from './icons/semantic-icons.js';
 
 export * from './bridges.js';
 
+export { provideOverlayLayer, overlayLayerHost } from './composables/overlay-layer.svelte.js';
+export type { OverlayLayerState } from './composables/overlay-layer.svelte.js';
 export { useSelection } from './composables/useSelection.svelte.js';
 export { UseRemoteCheck } from './composables/useRemoteCheck.svelte.js';
 export type { RemoteCheckState, RemoteCheckProbe } from './composables/useRemoteCheck.svelte.js';

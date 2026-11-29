@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from "../../utils/index.js";
 	import { Popover as PopoverPrimitive } from '../../vendor/bits-ui.js';
+	import { overlayLayerHost } from '../../composables/overlay-layer.svelte.js';
 
 	let {
 		ref = $bindable(null),
@@ -18,6 +19,12 @@
 		portal?: boolean;
 		portalProps?: PopoverPrimitive.PortalProps;
 	} = $props();
+
+	/** Layer-relative portaling: inside a layer owner (sheet/dialog) the
+	 *  content portals into the owner's stacking context — the owner's layer
+	 *  decides, never the root z-scale. An explicit consumer `portalProps.to`
+	 *  always wins; outside any owner the body default is byte-identical. */
+	const layer = overlayLayerHost();
 </script>
 
 {#snippet content()}
@@ -35,7 +42,7 @@
 {/snippet}
 
 {#if portal}
-	<PopoverPrimitive.Portal {...portalProps}>
+	<PopoverPrimitive.Portal {...portalProps} to={portalProps?.to ?? layer?.host}>
 		{@render content()}
 	</PopoverPrimitive.Portal>
 {:else}

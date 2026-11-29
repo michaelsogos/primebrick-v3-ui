@@ -7233,7 +7233,7 @@
           "column": 0
         },
         "end": {
-          "line": 521,
+          "line": 494,
           "column": 0
         }
       },
@@ -7485,33 +7485,6 @@
             "end": {
               "line": 27,
               "column": 238
-            }
-          }
-        },
-        {
-          "name": "inline",
-          "kind": "let",
-          "type": "boolean",
-          "typeSource": "default",
-          "value": "false",
-          "defaultValue": {
-            "raw": "false",
-            "kind": "literal",
-            "value": false
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 27,
-              "column": 240
-            },
-            "end": {
-              "line": 27,
-              "column": 254
             }
           }
         }
@@ -7949,7 +7922,7 @@
           "column": 0
         },
         "end": {
-          "line": 75,
+          "line": 79,
           "column": 0
         }
       },
@@ -7974,11 +7947,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 2
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 23
             }
           }
@@ -7995,11 +7968,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 18
             }
           }
@@ -8016,11 +7989,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 15,
               "column": 2
             },
             "end": {
-              "line": 14,
+              "line": 15,
               "column": 13
             }
           }
@@ -8043,11 +8016,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 16,
+              "line": 17,
               "column": 2
             },
             "end": {
-              "line": 16,
+              "line": 17,
               "column": 24
             }
           }
@@ -8061,11 +8034,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 62,
+              "line": 66,
               "column": 2
             },
             "end": {
-              "line": 62,
+              "line": 66,
               "column": 24
             }
           }
@@ -8087,11 +8060,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 2
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 23
             }
           }
@@ -8103,11 +8076,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 18
             }
           }
@@ -16307,7 +16280,7 @@
           "column": 0
         },
         "end": {
-          "line": 44,
+          "line": 51,
           "column": 0
         }
       },
@@ -16332,11 +16305,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 6,
+              "line": 7,
               "column": 2
             },
             "end": {
-              "line": 6,
+              "line": 7,
               "column": 23
             }
           }
@@ -16359,11 +16332,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 8,
               "column": 2
             },
             "end": {
-              "line": 7,
+              "line": 8,
               "column": 16
             }
           }
@@ -16380,11 +16353,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
+              "line": 9,
               "column": 2
             },
             "end": {
-              "line": 8,
+              "line": 9,
               "column": 18
             }
           }
@@ -16407,11 +16380,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 18
             }
           }
@@ -16435,11 +16408,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 15,
               "column": 2
             },
             "end": {
-              "line": 14,
+              "line": 15,
               "column": 15
             }
           }
@@ -16456,11 +16429,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 15,
+              "line": 16,
               "column": 2
             },
             "end": {
-              "line": 15,
+              "line": 16,
               "column": 13
             }
           }
@@ -16484,11 +16457,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 6,
+              "line": 7,
               "column": 2
             },
             "end": {
-              "line": 6,
+              "line": 7,
               "column": 23
             }
           }
@@ -16500,11 +16473,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 8,
+              "line": 9,
               "column": 2
             },
             "end": {
-              "line": 8,
+              "line": 9,
               "column": 18
             }
           }
@@ -20437,7 +20410,7 @@
           "column": 0
         },
         "end": {
-          "line": 67,
+          "line": 71,
           "column": 0
         }
       },
@@ -20462,11 +20435,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 32,
+              "line": 33,
               "column": 2
             },
             "end": {
-              "line": 32,
+              "line": 33,
               "column": 23
             }
           }
@@ -20483,11 +20456,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 33,
+              "line": 34,
               "column": 2
             },
             "end": {
-              "line": 33,
+              "line": 34,
               "column": 18
             }
           }
@@ -20510,11 +20483,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 34,
+              "line": 35,
               "column": 2
             },
             "end": {
-              "line": 34,
+              "line": 35,
               "column": 16
             }
           }
@@ -20537,11 +20510,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 35,
+              "line": 36,
               "column": 2
             },
             "end": {
-              "line": 35,
+              "line": 36,
               "column": 18
             }
           }
@@ -20564,11 +20537,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 36,
+              "line": 37,
               "column": 2
             },
             "end": {
-              "line": 36,
+              "line": 37,
               "column": 14
             }
           }
@@ -20585,11 +20558,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 37,
+              "line": 38,
               "column": 2
             },
             "end": {
-              "line": 37,
+              "line": 38,
               "column": 13
             }
           }
@@ -20600,9 +20573,9 @@
           "name": "sheetVariants",
           "kind": "const",
           "typeSource": "unknown",
-          "value": "tv({\n\t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-100 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n\t\tvariants: {\n\t\t\tside: {\n\t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\",\n\t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\",\n\t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\",\n\t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tside: \"right\",\n\t\t},\n\t})",
+          "value": "tv({\n\t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-130 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n\t\tvariants: {\n\t\t\tside: {\n\t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\",\n\t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\",\n\t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\",\n\t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tside: \"right\",\n\t\t},\n\t})",
           "defaultValue": {
-            "raw": "tv({ \t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-100 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\", \t\tvariants: { \t\t\tside: { \t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\", \t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\", \t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\", \t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\", \t\t\t}, \t\t}, \t\tdefaultVariants: { \t\t\tside: \"right\", \t\t}, \t})",
+            "raw": "tv({ \t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-130 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\", \t\tvariants: { \t\t\tside: { \t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\", \t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\", \t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\", \t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\", \t\t\t}, \t\t}, \t\tdefaultVariants: { \t\t\tside: \"right\", \t\t}, \t})",
             "kind": "expression"
           },
           "isFunction": false,
@@ -20629,11 +20602,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 56,
+              "line": 60,
               "column": 2
             },
             "end": {
-              "line": 56,
+              "line": 60,
               "column": 24
             }
           }
@@ -20655,11 +20628,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 32,
+              "line": 33,
               "column": 2
             },
             "end": {
-              "line": 32,
+              "line": 33,
               "column": 23
             }
           }
@@ -20671,11 +20644,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 33,
+              "line": 34,
               "column": 2
             },
             "end": {
-              "line": 33,
+              "line": 34,
               "column": 18
             }
           }
