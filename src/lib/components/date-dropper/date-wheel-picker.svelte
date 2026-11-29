@@ -261,6 +261,19 @@
 	 *   is an interactive control that owns Enter itself.
 	 * - Esc is the native popover dismiss — same as the Close CTA.
 	 */
+	/** Focus is born on the first wheel column, never on the popover chrome:
+	 *  the preselected instant (the field's value or now) is the pending pick
+	 *  from birth, so the very first keystroke — arrows step, Enter confirms —
+	 *  behaves exactly as the user expects, with zero context-dependence.
+	 *  bits-ui's default would land on the first focusable (the Date tab CTA),
+	 *  where Enter is swallowed by the tab guard and arrows hit tab chrome. */
+	let pickerContent = $state<HTMLElement | null>(null);
+	function handleOpenAutoFocus(e: Event) {
+		e.preventDefault();
+		const first = pickerContent?.querySelector<HTMLElement>('[data-slot="wheel-picker-group"]');
+		first?.focus();
+	}
+
 	function handlePickerKeydown(e: KeyboardEvent) {
 		const target = e.target as HTMLElement;
 		if (e.key.startsWith('Arrow')) {
@@ -308,9 +321,11 @@
 	</Popover.Trigger>
 
 	<Popover.Content
+		bind:ref={pickerContent}
 		class="w-[440px] p-0 shadow-2xl border-border rounded-none overflow-hidden bg-popover"
 		align="start"
 		onkeydown={handlePickerKeydown}
+		onOpenAutoFocus={handleOpenAutoFocus}
 	>
 		{#if timeOnly}
 			<!-- timeOnly mode: only time wheels, no date, no tabs, no timezone -->
