@@ -358,7 +358,7 @@
 						bind:value={selectedTimezone}
 						options={allTimezones()}
 						placeholder={$t("app.common.select_timezone")}
-						dataTestId="datetime-iana-zone"
+						data-testid="datetime-iana-zone"
 					/>
 				</div>
 
