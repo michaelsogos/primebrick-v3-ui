@@ -24,7 +24,7 @@
 	 * timezone resolve to; date-only compares calendar days; `timeOnly`
 	 * carries no calendar so the bound is not applicable.
 	 */
-	let { value = $bindable(), placeholder = $t("app.common.select_date"), includeTime = false, timeOnly = false, defaultTime = undefined, minValue = undefined, timezone = $bindable(), dataTestId = undefined, id = undefined, disabled = false } = $props();
+	let { value = $bindable(), placeholder = $t("app.common.select_date"), includeTime = false, timeOnly = false, defaultTime = undefined, minValue = undefined, timezone = $bindable(), dataTestId = undefined, id = undefined, disabled = false, inline = false } = $props();
 	let isOpen = $state(false);
 	let activeTab = $state<"date" | "time">("date");
 
@@ -284,34 +284,7 @@
 	}
 </script>
 
-<Popover.Root bind:open={isOpen}>
-	<Popover.Trigger>
-		{#snippet child({ props })}
-			<Button
-				{...props}
-				id={id ?? props.id}
-				{disabled}
-				variant="outline"
-				class="w-full justify-between font-normal"
-				data-testid={dataTestId}
-			>
-				<span class={cn(!value && "text-muted-foreground/70 text-xs")}>
-					{value ? df.format(value.toDate(getLocalTimeZone())) : placeholder}
-				</span>
-				{#if timeOnly}
-					<Clock class="ml-2 h-4 w-4 opacity-50" />
-				{:else}
-					<Calendar class="ml-2 h-4 w-4 opacity-50" />
-				{/if}
-			</Button>
-		{/snippet}
-	</Popover.Trigger>
-
-	<Popover.Content
-		class="w-[440px] p-0 shadow-2xl border-border rounded-none overflow-hidden bg-popover"
-		align="start"
-		onkeydown={handlePickerKeydown}
-	>
+{#snippet surface()}
 		{#if timeOnly}
 			<!-- timeOnly mode: only time wheels, no date, no tabs, no timezone -->
 			<WheelPicker>
@@ -373,24 +346,28 @@
 					</Button>
 				</ButtonGroup>
 
-				{#if activeTab === "time"}
-					<div class="px-4 py-2 border-b border-border">
-						<ComboSelect
-							mode="single"
-							bind:value={selectedTimezone}
-							options={allTimezones()}
-							placeholder={$t("app.common.select_timezone")}
-							dataTestId="date-wheel-picker-timezone"
-						/>
-					</div>
-				{/if}
+				<!-- Zone of the picked wall-clock time — ALWAYS visible in
+			     includeTime mode, never buried in the time tab: a wall-clock
+			     pick is meaningless without the zone it refers to, so the
+			     zone is a first-class dimension of the pick, visible at a
+			     glance and changeable in the same widget. Defaults to the
+			     user's own zone. -->
+				<div class="px-4 py-2 border-b border-border">
+					<ComboSelect
+						mode="single"
+						bind:value={selectedTimezone}
+						options={allTimezones()}
+						placeholder={$t("app.common.select_timezone")}
+						dataTestId="datetime-iana-zone"
+					/>
+				</div>
 
 				<div class="flex-1 overflow-hidden mt-0">
 					{#if activeTab === "date"}
 						<WheelPicker>
-							<WheelPickerGroup bind:value={selectedDay} onValueChange={updateValue}>
+							<WheelPickerGroup bind:value={selectedDay} onValueChange={updateValue} dataTestId="datetime-wheel-day">
 								{#each days as day (day)}
-									<WheelPickerItem value={day}>
+									<WheelPickerItem value={day} dataTestId={`datetime-wheel-option-${day}`}>
 										{day}
 									</WheelPickerItem>
 								{/each}
@@ -439,9 +416,9 @@
 			</div>
 		{:else}
 			<WheelPicker>
-				<WheelPickerGroup bind:value={selectedDay} onValueChange={updateValue}>
+				<WheelPickerGroup bind:value={selectedDay} onValueChange={updateValue} dataTestId="datetime-wheel-day">
 					{#each days as day (day)}
-						<WheelPickerItem value={day}>
+						<WheelPickerItem value={day} dataTestId={`datetime-wheel-option-${day}`}>
 							{day}
 						</WheelPickerItem>
 					{/each}
@@ -473,21 +450,71 @@
 			</div>
 		{/if}
 
-		<!-- Footer — canonical KeyboardHints legend + right-aligned xs CTAs. -->
-		<KeyboardHints
-			class="border-t bg-muted/50 px-3 py-1.5"
-			hints={[
-				{ keys: ['↑', '↓', '←', '→'] },
-				{ keys: ['⏎'] },
-				{ keys: ['esc'], size: 'modifier' },
-			]}
-		>
-			{#snippet end()}
-				<div class="flex gap-2">
-					<Button variant="secondary" size="xs" onclick={() => (isOpen = false)}>{$t('app.common.close')}</Button>
-					<Button size="xs" onclick={confirm}>{$t('app.common.done')}</Button>
-				</div>
-			{/snippet}
-		</KeyboardHints>
+		<!-- Footer — canonical KeyboardHints legend + right-aligned xs CTAs.
+		     Popover-only: Close/Done are dismiss affordances — inline the
+		     wheels commit live and there is nothing to close. -->
+		{#if !inline}
+			<KeyboardHints
+				class="border-t bg-muted/50 px-3 py-1.5"
+				hints={[
+					{ keys: ['↑', '↓', '←', '→'] },
+					{ keys: ['⏎'] },
+					{ keys: ['esc'], size: 'modifier' },
+				]}
+			>
+				{#snippet end()}
+					<div class="flex gap-2">
+						<Button variant="secondary" size="xs" onclick={() => (isOpen = false)}>{$t('app.common.close')}</Button>
+						<Button size="xs" onclick={confirm}>{$t('app.common.done')}</Button>
+					</div>
+				{/snippet}
+			</KeyboardHints>
+		{/if}
+{/snippet}
+
+{#if inline}
+	<!-- inline mode — the write-once pair widget: wheels ARE the always-visible
+	     anatomy (no popover, no trigger). inert+aria-disabled freeze the whole
+	     surface when the lifecycle locks the pair. -->
+	<div
+		class="rounded-md border border-border bg-popover"
+		aria-disabled={disabled || undefined}
+		inert={disabled}
+		data-testid={dataTestId}
+	>
+		{@render surface()}
+	</div>
+{:else}
+
+<Popover.Root bind:open={isOpen}>
+	<Popover.Trigger>
+		{#snippet child({ props })}
+			<Button
+				{...props}
+				id={id ?? props.id}
+				{disabled}
+				variant="outline"
+				class="w-full justify-between font-normal"
+				data-testid={dataTestId}
+			>
+				<span class={cn(!value && "text-muted-foreground/70 text-xs")}>
+					{value ? df.format(value.toDate(getLocalTimeZone())) : placeholder}
+				</span>
+				{#if timeOnly}
+					<Clock class="ml-2 h-4 w-4 opacity-50" />
+				{:else}
+					<Calendar class="ml-2 h-4 w-4 opacity-50" />
+				{/if}
+			</Button>
+		{/snippet}
+	</Popover.Trigger>
+
+	<Popover.Content
+		class="w-[440px] p-0 shadow-2xl border-border rounded-none overflow-hidden bg-popover"
+		align="start"
+		onkeydown={handlePickerKeydown}
+	>
+		{@render surface()}
 	</Popover.Content>
 </Popover.Root>
+{/if}

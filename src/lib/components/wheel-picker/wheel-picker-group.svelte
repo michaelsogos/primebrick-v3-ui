@@ -9,13 +9,15 @@
 		class: className,
 		children,
 		onValueChange,
-		loop = false
+		loop = false,
+		dataTestId = undefined
 	}: {
 		value?: string;
 		class?: string;
 		children: Snippet;
 		onValueChange?: (val: string) => void;
 		loop?: boolean;
+		dataTestId?: string;
 	} = $props();
 
 	const ITEM_HEIGHT = 32;
@@ -304,6 +306,7 @@
 <div
 	bind:this={containerRef}
 	data-slot="wheel-picker-group"
+	data-testid={dataTestId}
 	class={cn(
 		'relative flex-1 h-full min-w-0 cursor-grab active:cursor-grabbing touch-none z-30 focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:rounded-md focus-visible:outline-none',
 		className
