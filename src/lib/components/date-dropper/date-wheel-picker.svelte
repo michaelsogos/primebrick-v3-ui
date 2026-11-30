@@ -3,7 +3,8 @@
 	import Button from '../button/button.svelte';
 	import { Calendar, Clock, CircleAlert } from '@primebrick/ui/vendor/lucide'
 	import { DateFormatter, getLocalTimeZone, today, now, CalendarDate, CalendarDateTime } from "@internationalized/date";
-	import { cn, getIanaTimeZones, getResolvedIanaTimeZone } from "../../utils/index.js";
+	import { cn, getIanaTimeZones, getResolvedIanaTimeZone, formatUiDate, formatUiDateTime } from "../../utils/index.js";
+	import Badge from "../badge/badge.svelte";
 	import { isWheelSelectionBelowMin } from "../../utils/date-wheel-bounds.js";
 	import { WheelPicker, WheelPickerItem, WheelPickerGroup } from '../wheel-picker/index.js';
 	import { getT, getLocale } from "../../bridges.js";
@@ -28,7 +29,13 @@
 	let isOpen = $state(false);
 	let activeTab = $state<"date" | "time">("date");
 
-	let df = $derived(new DateFormatter(uiLang(), timeOnly ? { timeStyle: "medium" } : includeTime ? { dateStyle: "long", timeStyle: "medium" } : { dateStyle: "long" }));
+	// The trigger display consumes the SHARED short helpers — the same
+	// vocabulary as table cells (`formatUiDate`/`formatUiDateTime`), never a
+	// hand-rolled long formatter: the compact text leaves room for the IANA
+	// badge. `timeOnly` has no calendar — a plain time formatter is correct.
+	let timeFormatter = $derived(new DateFormatter(uiLang(), { timeStyle: "medium" }));
+	const formatTemporal = (d: Date): string =>
+		timeOnly ? timeFormatter.format(d) : includeTime ? formatUiDateTime(d, uiLang()) : formatUiDate(d, uiLang());
 	let monthFormatter = $derived(new DateFormatter(uiLang(), { month: "short" }));
 
 	// Generate date data
@@ -308,13 +315,19 @@
 				class="w-full justify-between font-normal"
 				data-testid={dataTestId}
 			>
-				<span class={cn(!value && "text-muted-foreground/70 text-xs")}>
-					{value ? df.format(value.toDate(getLocalTimeZone())) : placeholder}
+				<span class={cn("min-w-0 flex-1 truncate text-left", !value && "text-muted-foreground/70 text-xs")}>
+					{value ? formatTemporal(value.toDate(getLocalTimeZone())) : placeholder}
 				</span>
+				{#if includeTime && !timeOnly && timezone}
+					<!-- The selected IANA zone rides the closed trigger — the user
+					     reads it without opening the popover. shrink-0: the text
+					     truncates, the badge never compresses. -->
+					<Badge variant="outline" class="ml-2 shrink-0 px-1.5 text-[10px] font-normal text-muted-foreground" data-testid="date-wheel-picker-iana-badge">{timezone}</Badge>
+				{/if}
 				{#if timeOnly}
-					<Clock class="ml-2 h-4 w-4 opacity-50" />
+					<Clock class="ml-2 h-4 w-4 shrink-0 opacity-50" />
 				{:else}
-					<Calendar class="ml-2 h-4 w-4 opacity-50" />
+					<Calendar class="ml-2 h-4 w-4 shrink-0 opacity-50" />
 				{/if}
 			</Button>
 		{/snippet}
@@ -484,7 +497,7 @@
 				data-testid={dataTestId ? `${dataTestId}-below-min` : undefined}
 			>
 				<CircleAlert class="size-3.5 shrink-0" />
-				<span>{$t('app.common.validation.datetime_before_min', { min: df.format(minValue) })}</span>
+				<span>{$t('app.common.validation.datetime_before_min', { min: formatTemporal(minValue) })}</span>
 			</div>
 		{/if}
 
