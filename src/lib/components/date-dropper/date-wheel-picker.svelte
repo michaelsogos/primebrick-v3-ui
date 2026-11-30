@@ -408,7 +408,7 @@
 							bind:value={selectedTimezone}
 							options={allTimezones()}
 							placeholder={$t("app.common.select_timezone")}
-							dataTestId="date-wheel-picker-timezone"
+							data-testid="date-wheel-picker-timezone"
 						/>
 					</div>
 				{/if}
