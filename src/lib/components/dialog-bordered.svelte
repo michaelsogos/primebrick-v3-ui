@@ -90,7 +90,7 @@
 	{:else}
 		<!-- tone="" (default): top accent strip + inner padded wrapper -->
 		<Dialog.Content
-			class={cn('p-0', className)}
+			class={cn('p-0 gap-0', className)}
 			{showCloseButton}
 			{...restProps}
 		>
