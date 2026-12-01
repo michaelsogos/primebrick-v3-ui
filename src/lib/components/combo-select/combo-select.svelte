@@ -376,6 +376,21 @@
   let listEl = $state<HTMLElement | null>(null);
   let showDisabledOptions = $state(false);
 
+  // --- cmdk highlight ownership (server-paged infinite scroll) ---
+  // bits-ui Command re-selects the first row every time appended items
+  // register — a spurious reset that yanks the user's highlight and fires
+  // scrollIntoView to the top. The visual highlight and keyboard nav both
+  // read the BOUND value (not cmdk's internal state), so owning it through
+  // bind:value lets us veto the reset: when the value jumps back to the
+  // first row while the user was deep in the list and the search is
+  // unchanged, we re-impose their position within the same flush — the
+  // dance completes before paint and is invisible.
+  let cmdkValue = $state("");
+  let prevCmdkValue = "";
+  let prevSearchForVeto = "";
+  let lastScrollTop = 0;
+  let prevOptionsLength = 0;
+
   // Scroll the first selected option into view when the popover opens —
   // long lists should land on the current selection, not the top.
   // NOTE: bits-ui Command.Item owns `aria-selected`/`data-selected`
@@ -737,6 +752,7 @@
   // never prefetching pages the user hasn't scrolled into.
   function handleListScroll(e: Event) {
     const el = e.currentTarget as HTMLElement;
+    lastScrollTop = el.scrollTop;
     if (el.scrollHeight - el.scrollTop - el.clientHeight >= 48) return;
     if (truncatedCount > 0) {
       renderLimit += RENDER_CHUNK;
@@ -744,6 +760,55 @@
     }
     if (onLoadMore && !loadingMore) onLoadMore();
   }
+
+  // Veto the spurious first-row reset — see the ownership note above.
+  // Legitimate resets (user typed a new search; user keyboard-navigated
+  // onto the first row stepwise) pass through untouched: the veto only
+  // fires when the jump lands on the first row from deep in the list
+  // with the search unchanged.
+  $effect(() => {
+    const v = cmdkValue;
+    if (v === prevCmdkValue) {
+      prevSearchForVeto = search;
+      return;
+    }
+    const searchChanged = search !== prevSearchForVeto;
+    prevSearchForVeto = search;
+    const firstValue = renderedOptions[0]?.value ?? "";
+    const prevIndex = renderedOptions.findIndex((o) => o.value === prevCmdkValue);
+    const spurious =
+      !searchChanged &&
+      v === firstValue &&
+      prevCmdkValue !== "" &&
+      prevIndex > 1;
+    if (spurious) {
+      cmdkValue = prevCmdkValue;
+    } else {
+      prevCmdkValue = v;
+    }
+  });
+
+  // Scroll anchor for appends — when the option count grows (server page
+  // landed), cmdk's internal scrollIntoView may fire before the veto
+  // re-imposes the value. Restoring the captured position afterwards
+  // completes in the same frame, so the jump never reaches the paint.
+  // Replaces (new search) shrink or reset the count and correctly scroll
+  // to top — they never enter this branch.
+  $effect(() => {
+    const len = options.length;
+    if (len > prevOptionsLength && prevOptionsLength > 0) {
+      const anchor = lastScrollTop;
+      const el = listEl;
+      if (el && anchor > 0) {
+        void tick().then(() => {
+          requestAnimationFrame(() => {
+            if (el.scrollTop < anchor) el.scrollTop = anchor;
+          });
+        });
+      }
+    }
+    prevOptionsLength = len;
+  });
 
   function handleCreate() {
     const newKey = search.trim();
@@ -1009,7 +1074,7 @@
          value + getSearchKeywords). bits-ui's internal filter only matches the
          item `value` (+ keywords), which breaks searches by label — e.g. typing
          "dollar" found nothing because the item value is "USD". -->
-    <Command.Root shouldFilter={false}>
+    <Command.Root shouldFilter={false} bind:value={cmdkValue}>
       {#if searchable}
         <Command.Input
           bind:value={search}
