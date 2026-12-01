@@ -218,6 +218,19 @@
     /** Shows a spinner row at the bottom of the list while more pages load. */
     loadingMore?: boolean;
     /**
+     * Server-paged footer: when set, a sticky mini-footer at the popover
+     * bottom shows "Showing {loaded} of {totalCount} {paginationNoun}" —
+     * the user always knows how much of the vocabulary is loaded vs how
+     * much exists server-side. Omit entirely for client-complete vocabularies.
+     */
+    totalCount?: number;
+    /**
+     * Plural noun for the pagination footer — pass a translation KEY
+     * (resolved through the same maybe-translate helper as labels) or a
+     * plain display string (rendered verbatim).
+     */
+    paginationNoun?: string;
+    /**
      * Initial search text when the popover opens. Used to pre-filter
      * options (e.g. prefix-filter i18n keys by config.auth.{key}.).
      * The user can clear it via the X button to see all options.
@@ -328,6 +341,8 @@
     onSearchInput,
     onLoadMore,
     loadingMore = false,
+    totalCount = undefined,
+    paginationNoun = undefined,
     defaultSearch = '',
     imposed_filters,
     preset_filters,
@@ -1268,10 +1283,29 @@
         {/if}
       </Command.List>
     </Command.Root>
+    {#if totalCount !== undefined}
+      <!-- Sticky pagination footer — OUTSIDE the scroll area by construction:
+           always visible, never scrolls away. "x of y {noun}" is the user's
+           only truthful answer to "how much of this vocabulary am I seeing". -->
+      <div
+        class="cb-pagination-footer border-t border-border px-3 py-1.5 text-xs text-muted-foreground select-none"
+        data-testid="combo-pagination-footer"
+      >
+        {$t('app.common.showing_x_of_y', {
+          loaded: options.length,
+          total: totalCount,
+          noun: paginationNoun ? (isLabelTranslated ? $t(paginationNoun) : paginationNoun) : '',
+        })}
+      </div>
+    {/if}
   </Popover.Content>
 </Popover.Root>
 
 <style>
+  .cb-pagination-footer {
+    flex-shrink: 0;
+  }
+
   /* Fetch-in-flight strip — the ELT reload scan, self-contained: squared
      track flush to the popover's top edge (its visual top border), dim
      brand-gradient underlay + the ping-pong comet. */
