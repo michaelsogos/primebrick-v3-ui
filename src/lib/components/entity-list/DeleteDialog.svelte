@@ -5,6 +5,7 @@
   import * as Dialog from '../dialog/index.js';
   import BorderedDialog from '../dialog-bordered.svelte';
   import EntityConfirmQuestion from './EntityConfirmQuestion.svelte';
+  import EntityIrreversibleWarning from './EntityIrreversibleWarning.svelte';
   import { getEntitiesNsContext } from './entities-ns-context.js';
   import { actionColorButtonVariant } from '../../icons/semantic-icons.js';
   import type { Snippet } from 'svelte';
@@ -37,6 +38,9 @@
     /** Confirm-with-input extension point — rendered between the question
      *  and the footer (e.g. the @ReasonOf merged reason combobox). */
     children?: Snippet;
+    /** Irreversible operation (purge-family) — renders the destructive
+     *  undo-warning banner at the end of the body. Soft deletes never set it. */
+    irreversible?: boolean;
     /** Extra confirm gate — the CTA stays disabled until the caller's
      *  input is satisfied (e.g. no reason chosen yet). */
     confirmDisabled?: boolean;
@@ -53,7 +57,8 @@
     onConfirm,
     onCancel,
     children,
-    confirmDisabled
+    confirmDisabled,
+    irreversible = false
   }: DeleteDialogProps = $props();
 
   const t = getT();
@@ -75,6 +80,11 @@
   {#if children}
     <div class="pb-4">
       {@render children()}
+    </div>
+  {/if}
+  {#if irreversible}
+    <div class="pb-4">
+      <EntityIrreversibleWarning />
     </div>
   {/if}
   <Dialog.Footer class="gap-2 sm:space-x-0">

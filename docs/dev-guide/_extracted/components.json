@@ -9097,7 +9097,7 @@
           "column": 0
         },
         "end": {
-          "line": 103,
+          "line": 113,
           "column": 0
         }
       },
@@ -9116,11 +9116,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 46,
+              "line": 50,
               "column": 4
             },
             "end": {
-              "line": 46,
+              "line": 50,
               "column": 10
             }
           }
@@ -9137,11 +9137,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 47,
+              "line": 51,
               "column": 4
             },
             "end": {
-              "line": 47,
+              "line": 51,
               "column": 15
             }
           }
@@ -9158,11 +9158,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 48,
+              "line": 52,
               "column": 4
             },
             "end": {
-              "line": 48,
+              "line": 52,
               "column": 14
             }
           }
@@ -9179,11 +9179,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 49,
+              "line": 53,
               "column": 4
             },
             "end": {
-              "line": 49,
+              "line": 53,
               "column": 10
             }
           }
@@ -9201,11 +9201,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 50,
+              "line": 54,
               "column": 4
             },
             "end": {
-              "line": 50,
+              "line": 54,
               "column": 22
             }
           }
@@ -9222,11 +9222,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 51,
+              "line": 55,
               "column": 4
             },
             "end": {
-              "line": 51,
+              "line": 55,
               "column": 16
             }
           }
@@ -9243,11 +9243,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 52,
+              "line": 56,
               "column": 4
             },
             "end": {
-              "line": 52,
+              "line": 56,
               "column": 14
             }
           }
@@ -9264,11 +9264,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 53,
+              "line": 57,
               "column": 4
             },
             "end": {
-              "line": 53,
+              "line": 57,
               "column": 13
             }
           }
@@ -9285,11 +9285,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 54,
+              "line": 58,
               "column": 4
             },
             "end": {
-              "line": 54,
+              "line": 58,
               "column": 12
             }
           }
@@ -9306,12 +9306,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 56,
+              "line": 60,
               "column": 4
             },
             "end": {
-              "line": 56,
+              "line": 60,
               "column": 19
+            }
+          }
+        },
+        {
+          "name": "irreversible",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 61,
+              "column": 4
+            },
+            "end": {
+              "line": 61,
+              "column": 24
             }
           }
         }
@@ -9324,11 +9351,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 77,
+              "line": 82,
               "column": 6
             },
             "end": {
-              "line": 77,
+              "line": 82,
               "column": 26
             }
           }
@@ -9550,6 +9577,54 @@
             "end": {
               "line": 25,
               "column": 60
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "contexts": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "file": "src/lib/components/entity-list/EntityIrreversibleWarning.svelte",
+    "component": "EntityIrreversibleWarning",
+    "data": {
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 29,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "copy_key",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 18,
+              "column": 8
+            },
+            "end": {
+              "line": 18,
+              "column": 16
             }
           }
         }
