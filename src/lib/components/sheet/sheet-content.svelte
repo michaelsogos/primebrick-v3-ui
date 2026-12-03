@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { tv, type VariantProps } from '../../vendor/tailwind-variants.js';
 	export const sheetVariants = tv({
-		base: "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-100 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
+		base: "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-130 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
 		variants: {
 			side: {
 				top: "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b",
@@ -25,6 +25,7 @@
 	import SheetOverlay from "./sheet-overlay.svelte";
 	import { cn } from "../../utils/index.js";
 	import { getT } from "../../bridges.js";
+	import { provideOverlayLayer } from "../../composables/overlay-layer.svelte.js";
 
 	const t = getT();
 
@@ -46,6 +47,8 @@
 		modal?: boolean;
 		children: Snippet;
 	} = $props();
+
+	const overlayLayer = provideOverlayLayer();
 </script>
 
 <SheetPrimitive.Portal {...portalProps}>
@@ -53,6 +56,7 @@
 		<SheetOverlay />
 	{/if}
 	<SheetPrimitive.Content bind:ref class={cn(sheetVariants({ side }), className)} {...restProps}>
+		<div bind:this={overlayLayer.host} data-slot="sheet-overlay-layer"></div>
 		{@render children?.()}
 		{#if showClose}
 			<SheetPrimitive.Close

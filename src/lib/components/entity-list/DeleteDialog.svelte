@@ -5,8 +5,10 @@
   import * as Dialog from '../dialog/index.js';
   import BorderedDialog from '../dialog-bordered.svelte';
   import EntityConfirmQuestion from './EntityConfirmQuestion.svelte';
+  import EntityIrreversibleWarning from './EntityIrreversibleWarning.svelte';
   import { getEntitiesNsContext } from './entities-ns-context.js';
   import { actionColorButtonVariant } from '../../icons/semantic-icons.js';
+  import type { Snippet } from 'svelte';
 
   interface DeleteDialogProps {
     /**
@@ -33,6 +35,15 @@
     isDeleting: boolean;
     onConfirm: () => void;
     onCancel: () => void;
+    /** Confirm-with-input extension point — rendered between the question
+     *  and the footer (e.g. the @ReasonOf merged reason combobox). */
+    children?: Snippet;
+    /** Irreversible operation (purge-family) — renders the destructive
+     *  undo-warning banner at the end of the body. Soft deletes never set it. */
+    irreversible?: boolean;
+    /** Extra confirm gate — the CTA stays disabled until the caller's
+     *  input is satisfied (e.g. no reason chosen yet). */
+    confirmDisabled?: boolean;
   }
 
   let {
@@ -44,7 +55,10 @@
     onOpenChange,
     isDeleting,
     onConfirm,
-    onCancel
+    onCancel,
+    children,
+    confirmDisabled,
+    irreversible = false
   }: DeleteDialogProps = $props();
 
   const t = getT();
@@ -63,6 +77,16 @@
       <EntityConfirmQuestion action="delete" {entity} entities_ns={ns} {recordName} confirm_key={chrome?.confirm_key} />
     </Dialog.Description>
   </Dialog.Header>
+  {#if children}
+    <div class="pb-4">
+      {@render children()}
+    </div>
+  {/if}
+  {#if irreversible}
+    <div class="pb-4">
+      <EntityIrreversibleWarning />
+    </div>
+  {/if}
   <Dialog.Footer class="gap-2 sm:space-x-0">
     <Button
       variant="secondary-outline"
@@ -76,7 +100,7 @@
       variant={actionColorButtonVariant(severity)}
       class="hover:scale-105 transition-all"
       onclick={onConfirm}
-      disabled={isDeleting}
+      disabled={isDeleting || confirmDisabled === true}
     >
       {#if isDeleting}
         {$t(chrome?.busy_key ?? 'app.common.deleting')}

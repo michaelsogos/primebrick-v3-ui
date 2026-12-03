@@ -3851,7 +3851,7 @@
           "column": 0
         },
         "end": {
-          "line": 945,
+          "line": 1429,
           "column": 0
         }
       },
@@ -3870,11 +3870,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 229,
+              "line": 302,
               "column": 4
             },
             "end": {
-              "line": 229,
+              "line": 302,
               "column": 8
             }
           }
@@ -3892,11 +3892,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 230,
+              "line": 303,
               "column": 4
             },
             "end": {
-              "line": 230,
+              "line": 303,
               "column": 23
             }
           }
@@ -3913,11 +3913,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 231,
+              "line": 304,
               "column": 4
             },
             "end": {
-              "line": 231,
+              "line": 304,
               "column": 12
             }
           }
@@ -3934,11 +3934,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 232,
+              "line": 305,
               "column": 4
             },
             "end": {
-              "line": 232,
+              "line": 305,
               "column": 11
             }
           }
@@ -3955,11 +3955,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 233,
+              "line": 306,
               "column": 4
             },
             "end": {
-              "line": 233,
+              "line": 306,
               "column": 14
             }
           }
@@ -3976,11 +3976,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 234,
+              "line": 307,
               "column": 4
             },
             "end": {
-              "line": 234,
+              "line": 307,
               "column": 14
             }
           }
@@ -4003,11 +4003,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 235,
+              "line": 308,
               "column": 4
             },
             "end": {
-              "line": 235,
+              "line": 308,
               "column": 29
             }
           }
@@ -4030,11 +4030,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 236,
+              "line": 309,
               "column": 4
             },
             "end": {
-              "line": 236,
+              "line": 309,
               "column": 29
             }
           }
@@ -4057,11 +4057,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 237,
+              "line": 310,
               "column": 4
             },
             "end": {
-              "line": 237,
+              "line": 310,
               "column": 20
             }
           }
@@ -4084,11 +4084,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 238,
+              "line": 311,
               "column": 4
             },
             "end": {
-              "line": 238,
+              "line": 311,
               "column": 19
             }
           }
@@ -4105,11 +4105,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 239,
+              "line": 312,
               "column": 4
             },
             "end": {
-              "line": 239,
+              "line": 312,
               "column": 6
             }
           }
@@ -4132,11 +4132,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 240,
+              "line": 313,
               "column": 4
             },
             "end": {
-              "line": 240,
+              "line": 313,
               "column": 21
             }
           }
@@ -4158,11 +4158,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 241,
+              "line": 314,
               "column": 4
             },
             "end": {
-              "line": 241,
+              "line": 314,
               "column": 33
             }
           }
@@ -4185,11 +4185,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 242,
+              "line": 315,
               "column": 4
             },
             "end": {
-              "line": 242,
+              "line": 315,
               "column": 23
             }
           }
@@ -4212,11 +4212,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 243,
+              "line": 316,
               "column": 4
             },
             "end": {
-              "line": 243,
+              "line": 316,
               "column": 24
             }
           }
@@ -4233,11 +4233,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 244,
+              "line": 317,
               "column": 4
             },
             "end": {
-              "line": 244,
+              "line": 317,
               "column": 18
             }
           }
@@ -4254,11 +4254,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 245,
+              "line": 318,
               "column": 4
             },
             "end": {
-              "line": 245,
+              "line": 318,
               "column": 20
             }
           }
@@ -4281,11 +4281,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 246,
+              "line": 319,
               "column": 4
             },
             "end": {
-              "line": 246,
+              "line": 319,
               "column": 20
             }
           }
@@ -4308,11 +4308,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 247,
+              "line": 320,
               "column": 4
             },
             "end": {
-              "line": 247,
+              "line": 320,
               "column": 26
             }
           }
@@ -4335,11 +4335,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 248,
+              "line": 321,
               "column": 4
             },
             "end": {
-              "line": 248,
+              "line": 321,
               "column": 23
             }
           }
@@ -4362,11 +4362,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 249,
+              "line": 322,
               "column": 4
             },
             "end": {
-              "line": 249,
+              "line": 322,
               "column": 35
             }
           }
@@ -4389,11 +4389,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 250,
+              "line": 323,
               "column": 4
             },
             "end": {
-              "line": 250,
+              "line": 323,
               "column": 33
             }
           }
@@ -4409,11 +4409,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 251,
+              "line": 324,
               "column": 4
             },
             "end": {
-              "line": 251,
+              "line": 324,
               "column": 13
             }
           }
@@ -4430,11 +4430,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 252,
+              "line": 325,
               "column": 4
             },
             "end": {
-              "line": 252,
+              "line": 325,
               "column": 18
             }
           }
@@ -4450,11 +4450,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 253,
+              "line": 326,
               "column": 4
             },
             "end": {
-              "line": 253,
+              "line": 326,
               "column": 13
             }
           }
@@ -4471,12 +4471,33 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 254,
+              "line": 327,
               "column": 4
             },
             "end": {
-              "line": 254,
+              "line": 327,
               "column": 19
+            }
+          }
+        },
+        {
+          "name": "separatorBeforeField",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 328,
+              "column": 4
+            },
+            "end": {
+              "line": 328,
+              "column": 24
             }
           }
         },
@@ -4498,11 +4519,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 255,
+              "line": 329,
               "column": 4
             },
             "end": {
-              "line": 255,
+              "line": 329,
               "column": 29
             }
           }
@@ -4525,11 +4546,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 256,
+              "line": 330,
               "column": 4
             },
             "end": {
-              "line": 256,
+              "line": 330,
               "column": 22
             }
           }
@@ -4546,11 +4567,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 258,
+              "line": 332,
               "column": 4
             },
             "end": {
-              "line": 258,
+              "line": 332,
               "column": 20
             }
           }
@@ -4567,11 +4588,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 259,
+              "line": 333,
               "column": 4
             },
             "end": {
-              "line": 259,
+              "line": 333,
               "column": 18
             }
           }
@@ -4588,11 +4609,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 260,
+              "line": 334,
               "column": 4
             },
             "end": {
-              "line": 260,
+              "line": 334,
               "column": 21
             }
           }
@@ -4615,11 +4636,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 261,
+              "line": 335,
               "column": 4
             },
             "end": {
-              "line": 261,
+              "line": 335,
               "column": 26
             }
           }
@@ -4642,11 +4663,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 263,
+              "line": 337,
               "column": 4
             },
             "end": {
-              "line": 263,
+              "line": 337,
               "column": 23
             }
           }
@@ -4663,12 +4684,54 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 264,
+              "line": 338,
               "column": 4
             },
             "end": {
-              "line": 264,
+              "line": 338,
               "column": 12
+            }
+          }
+        },
+        {
+          "name": "createdIcon",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 339,
+              "column": 4
+            },
+            "end": {
+              "line": 339,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "createdIconColor",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 340,
+              "column": 4
+            },
+            "end": {
+              "line": 340,
+              "column": 20
             }
           }
         },
@@ -4684,11 +4747,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 265,
+              "line": 341,
               "column": 4
             },
             "end": {
-              "line": 265,
+              "line": 341,
               "column": 17
             }
           }
@@ -4705,11 +4768,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 266,
+              "line": 342,
               "column": 4
             },
             "end": {
-              "line": 266,
+              "line": 342,
               "column": 14
             }
           }
@@ -4732,12 +4795,64 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 267,
+              "line": 343,
               "column": 4
             },
             "end": {
-              "line": 267,
+              "line": 343,
               "column": 23
+            }
+          }
+        },
+        {
+          "name": "totalCount",
+          "kind": "let",
+          "type": "number",
+          "typeSource": "typescript",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 344,
+              "column": 4
+            },
+            "end": {
+              "line": 344,
+              "column": 26
+            }
+          }
+        },
+        {
+          "name": "paginationNoun",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 345,
+              "column": 4
+            },
+            "end": {
+              "line": 345,
+              "column": 30
             }
           }
         },
@@ -4759,12 +4874,54 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 268,
+              "line": 346,
               "column": 4
             },
             "end": {
-              "line": 268,
+              "line": 346,
               "column": 22
+            }
+          }
+        },
+        {
+          "name": "imposed_filters",
+          "kind": "let",
+          "type": "ComboFilterBadge[]",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 347,
+              "column": 4
+            },
+            "end": {
+              "line": 347,
+              "column": 19
+            }
+          }
+        },
+        {
+          "name": "preset_filters",
+          "kind": "let",
+          "type": "ComboFilterBadge[]",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 348,
+              "column": 4
+            },
+            "end": {
+              "line": 348,
+              "column": 18
             }
           }
         },
@@ -4780,11 +4937,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 270,
+              "line": 350,
               "column": 4
             },
             "end": {
-              "line": 270,
+              "line": 350,
               "column": 17
             }
           }
@@ -4807,11 +4964,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 271,
+              "line": 351,
               "column": 4
             },
             "end": {
-              "line": 271,
+              "line": 351,
               "column": 24
             }
           }
@@ -4829,11 +4986,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 272,
+              "line": 352,
               "column": 4
             },
             "end": {
-              "line": 272,
+              "line": 352,
               "column": 31
             }
           }
@@ -4851,11 +5008,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 273,
+              "line": 353,
               "column": 4
             },
             "end": {
-              "line": 273,
+              "line": 353,
               "column": 39
             }
           }
@@ -4873,11 +5030,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 274,
+              "line": 354,
               "column": 4
             },
             "end": {
-              "line": 274,
+              "line": 354,
               "column": 33
             }
           }
@@ -4895,11 +5052,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 275,
+              "line": 355,
               "column": 4
             },
             "end": {
-              "line": 275,
+              "line": 355,
               "column": 32
             }
           }
@@ -4922,11 +5079,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 276,
+              "line": 356,
               "column": 4
             },
             "end": {
-              "line": 276,
+              "line": 356,
               "column": 23
             }
           }
@@ -4944,11 +5101,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 277,
+              "line": 357,
               "column": 4
             },
             "end": {
-              "line": 277,
+              "line": 357,
               "column": 20
             }
           }
@@ -4965,11 +5122,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 278,
+              "line": 358,
               "column": 4
             },
             "end": {
-              "line": 278,
+              "line": 358,
               "column": 29
             }
           }
@@ -4983,11 +5140,11 @@
           "slot_props": "{\n  option: any;\n  selected: any;\n  resolvedLabel: any;\n  resolvedValue: any;\n}",
           "source": {
             "start": {
-              "line": 879,
+              "line": 1277,
               "column": 18
             },
             "end": {
-              "line": 884,
+              "line": 1282,
               "column": 21
             }
           }
@@ -4998,11 +5155,11 @@
           "slot_props": "{\n  option: any;\n  resolvedLabel: any;\n  resolvedValue: any;\n}",
           "source": {
             "start": {
-              "line": 626,
+              "line": 907,
               "column": 14
             },
             "end": {
-              "line": 630,
+              "line": 911,
               "column": 17
             }
           }
@@ -5013,11 +5170,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 708,
+              "line": 1011,
               "column": 12
             },
             "end": {
-              "line": 708,
+              "line": 1011,
               "column": 32
             }
           }
@@ -5035,11 +5192,11 @@
           "message": "Prop \"iconField\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 251,
+              "line": 324,
               "column": 4
             },
             "end": {
-              "line": 251,
+              "line": 324,
               "column": 13
             }
           }
@@ -5051,11 +5208,11 @@
           "message": "Prop \"flagField\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 253,
+              "line": 326,
               "column": 4
             },
             "end": {
-              "line": 253,
+              "line": 326,
               "column": 13
             }
           }
@@ -5067,11 +5224,11 @@
           "message": "Prop \"data-testid\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 278,
+              "line": 358,
               "column": 4
             },
             "end": {
-              "line": 278,
+              "line": 358,
               "column": 29
             }
           }
@@ -5625,7 +5782,7 @@
           "column": 0
         },
         "end": {
-          "line": 81,
+          "line": 90,
           "column": 0
         }
       },
@@ -5708,6 +5865,54 @@
               "column": 23
             }
           }
+        },
+        {
+          "name": "clear_enabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 14,
+              "column": 2
+            },
+            "end": {
+              "line": 14,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "on_clear",
+          "kind": "let",
+          "type": "() => void",
+          "typeSource": "typescript",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 15,
+              "column": 2
+            },
+            "end": {
+              "line": 15,
+              "column": 10
+            }
+          }
         }
       ],
       "moduleExports": [],
@@ -5718,11 +5923,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 62,
+              "line": 71,
               "column": 4
             },
             "end": {
-              "line": 62,
+              "line": 71,
               "column": 24
             }
           }
@@ -7080,7 +7285,7 @@
           "column": 0
         },
         "end": {
-          "line": 518,
+          "line": 522,
           "column": 0
         }
       },
@@ -7099,11 +7304,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 7
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 26
             }
           }
@@ -7124,11 +7329,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 28
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 70
             }
           }
@@ -7151,11 +7356,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 72
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 91
             }
           }
@@ -7178,11 +7383,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 93
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 109
             }
           }
@@ -7203,11 +7408,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 111
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 134
             }
           }
@@ -7228,11 +7433,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 136
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 156
             }
           }
@@ -7249,11 +7454,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 158
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 180
             }
           }
@@ -7274,11 +7479,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 182
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 204
             }
           }
@@ -7299,11 +7504,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 206
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 220
             }
           }
@@ -7326,11 +7531,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 222
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 238
             }
           }
@@ -7350,11 +7555,11 @@
           "message": "Prop \"value\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 7
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 26
             }
           }
@@ -7366,11 +7571,11 @@
           "message": "Prop \"placeholder\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 28
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 70
             }
           }
@@ -7382,11 +7587,11 @@
           "message": "Prop \"defaultTime\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 111
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 134
             }
           }
@@ -7398,11 +7603,11 @@
           "message": "Prop \"minValue\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 136
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 156
             }
           }
@@ -7414,11 +7619,11 @@
           "message": "Prop \"timezone\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 158
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 180
             }
           }
@@ -7430,11 +7635,11 @@
           "message": "Prop \"dataTestId\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 182
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 204
             }
           }
@@ -7446,11 +7651,11 @@
           "message": "Prop \"id\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 27,
+              "line": 28,
               "column": 206
             },
             "end": {
-              "line": 27,
+              "line": 28,
               "column": 220
             }
           }
@@ -7468,7 +7673,7 @@
           "column": 0
         },
         "end": {
-          "line": 103,
+          "line": 104,
           "column": 0
         }
       },
@@ -7636,11 +7841,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 98,
+              "line": 99,
               "column": 4
             },
             "end": {
-              "line": 98,
+              "line": 99,
               "column": 24
             }
           }
@@ -7769,7 +7974,7 @@
           "column": 0
         },
         "end": {
-          "line": 75,
+          "line": 79,
           "column": 0
         }
       },
@@ -7794,11 +7999,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 2
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 23
             }
           }
@@ -7815,11 +8020,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 18
             }
           }
@@ -7836,11 +8041,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 15,
               "column": 2
             },
             "end": {
-              "line": 14,
+              "line": 15,
               "column": 13
             }
           }
@@ -7863,11 +8068,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 16,
+              "line": 17,
               "column": 2
             },
             "end": {
-              "line": 16,
+              "line": 17,
               "column": 24
             }
           }
@@ -7881,11 +8086,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 62,
+              "line": 66,
               "column": 2
             },
             "end": {
-              "line": 62,
+              "line": 66,
               "column": 24
             }
           }
@@ -7907,11 +8112,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 2
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 23
             }
           }
@@ -7923,11 +8128,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 18
             }
           }
@@ -8864,11 +9069,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 78,
+              "line": 77,
               "column": 2
             },
             "end": {
-              "line": 80,
+              "line": 79,
               "column": 3
             }
           }
@@ -8892,7 +9097,7 @@
           "column": 0
         },
         "end": {
-          "line": 89,
+          "line": 113,
           "column": 0
         }
       },
@@ -8911,11 +9116,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 39,
+              "line": 50,
               "column": 4
             },
             "end": {
-              "line": 39,
+              "line": 50,
               "column": 10
             }
           }
@@ -8932,11 +9137,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 40,
+              "line": 51,
               "column": 4
             },
             "end": {
-              "line": 40,
+              "line": 51,
               "column": 15
             }
           }
@@ -8953,11 +9158,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 41,
+              "line": 52,
               "column": 4
             },
             "end": {
-              "line": 41,
+              "line": 52,
               "column": 14
             }
           }
@@ -8974,11 +9179,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 42,
+              "line": 53,
               "column": 4
             },
             "end": {
-              "line": 42,
+              "line": 53,
               "column": 10
             }
           }
@@ -8996,11 +9201,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 43,
+              "line": 54,
               "column": 4
             },
             "end": {
-              "line": 43,
+              "line": 54,
               "column": 22
             }
           }
@@ -9017,11 +9222,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 44,
+              "line": 55,
               "column": 4
             },
             "end": {
-              "line": 44,
+              "line": 55,
               "column": 16
             }
           }
@@ -9038,11 +9243,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 45,
+              "line": 56,
               "column": 4
             },
             "end": {
-              "line": 45,
+              "line": 56,
               "column": 14
             }
           }
@@ -9059,11 +9264,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 46,
+              "line": 57,
               "column": 4
             },
             "end": {
-              "line": 46,
+              "line": 57,
               "column": 13
             }
           }
@@ -9080,18 +9285,82 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 47,
+              "line": 58,
               "column": 4
             },
             "end": {
-              "line": 47,
+              "line": 58,
               "column": 12
+            }
+          }
+        },
+        {
+          "name": "confirmDisabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 60,
+              "column": 4
+            },
+            "end": {
+              "line": 60,
+              "column": 19
+            }
+          }
+        },
+        {
+          "name": "irreversible",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 61,
+              "column": 4
+            },
+            "end": {
+              "line": 61,
+              "column": 24
             }
           }
         }
       ],
       "moduleExports": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": null,
+          "default": true,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 82,
+              "column": 6
+            },
+            "end": {
+              "line": 82,
+              "column": 26
+            }
+          }
+        }
+      ],
       "events": [],
       "typedefs": [],
       "generics": null,
@@ -9308,6 +9577,54 @@
             "end": {
               "line": 25,
               "column": 60
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "contexts": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "file": "src/lib/components/entity-list/EntityIrreversibleWarning.svelte",
+    "component": "EntityIrreversibleWarning",
+    "data": {
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 29,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "copy_key",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 18,
+              "column": 8
+            },
+            "end": {
+              "line": 18,
+              "column": 16
             }
           }
         }
@@ -10964,7 +11281,7 @@
           "column": 0
         },
         "end": {
-          "line": 50,
+          "line": 39,
           "column": 0
         }
       },
@@ -10989,11 +11306,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 23
             }
           }
@@ -11010,11 +11327,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
+              "line": 11,
               "column": 2
             },
             "end": {
-              "line": 10,
+              "line": 11,
               "column": 18
             }
           }
@@ -11031,11 +11348,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
+              "line": 12,
               "column": 2
             },
             "end": {
-              "line": 11,
+              "line": 12,
               "column": 14
             }
           }
@@ -11049,11 +11366,11 @@
           "slot_props": "{\n  errors: any;\n  errorProps: any;\n}",
           "source": {
             "start": {
-              "line": 42,
+              "line": 31,
               "column": 3
             },
             "end": {
-              "line": 42,
+              "line": 31,
               "column": 49
             }
           }
@@ -11075,11 +11392,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 23
             }
           }
@@ -11091,11 +11408,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 10,
+              "line": 11,
               "column": 2
             },
             "end": {
-              "line": 10,
+              "line": 11,
               "column": 18
             }
           }
@@ -12974,7 +13291,7 @@
           "column": 0
         },
         "end": {
-          "line": 211,
+          "line": 237,
           "column": 0
         }
       },
@@ -12999,11 +13316,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 65,
+              "line": 71,
               "column": 2
             },
             "end": {
-              "line": 65,
+              "line": 71,
               "column": 23
             }
           }
@@ -13027,11 +13344,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 66,
+              "line": 72,
               "column": 2
             },
             "end": {
-              "line": 66,
+              "line": 72,
               "column": 23
             }
           }
@@ -13047,11 +13364,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 67,
+              "line": 73,
               "column": 2
             },
             "end": {
-              "line": 67,
+              "line": 73,
               "column": 6
             }
           }
@@ -13074,11 +13391,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 68,
+              "line": 74,
               "column": 2
             },
             "end": {
-              "line": 68,
+              "line": 74,
               "column": 18
             }
           }
@@ -13101,11 +13418,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 69,
+              "line": 75,
               "column": 2
             },
             "end": {
-              "line": 69,
+              "line": 75,
               "column": 18
             }
           }
@@ -13128,11 +13445,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 70,
+              "line": 76,
               "column": 2
             },
             "end": {
-              "line": 70,
+              "line": 76,
               "column": 18
             }
           }
@@ -13148,11 +13465,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 71,
+              "line": 77,
               "column": 2
             },
             "end": {
-              "line": 71,
+              "line": 77,
               "column": 9
             }
           }
@@ -13175,11 +13492,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 72,
+              "line": 78,
               "column": 2
             },
             "end": {
-              "line": 72,
+              "line": 78,
               "column": 22
             }
           }
@@ -13195,11 +13512,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 73,
+              "line": 79,
               "column": 2
             },
             "end": {
-              "line": 73,
+              "line": 79,
               "column": 8
             }
           }
@@ -13215,11 +13532,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 74,
+              "line": 80,
               "column": 2
             },
             "end": {
-              "line": 74,
+              "line": 80,
               "column": 18
             }
           }
@@ -13242,11 +13559,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 75,
+              "line": 81,
               "column": 2
             },
             "end": {
-              "line": 75,
+              "line": 81,
               "column": 30
             }
           }
@@ -13262,12 +13579,32 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 77,
+              "line": 83,
               "column": 2
             },
             "end": {
-              "line": 77,
+              "line": 83,
               "column": 15
+            }
+          }
+        },
+        {
+          "name": "remoteCheck",
+          "kind": "let",
+          "typeSource": "unknown",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 84,
+              "column": 2
+            },
+            "end": {
+              "line": 84,
+              "column": 13
             }
           }
         },
@@ -13283,11 +13620,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 78,
+              "line": 85,
               "column": 2
             },
             "end": {
-              "line": 78,
+              "line": 85,
               "column": 18
             }
           }
@@ -13301,11 +13638,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 164,
+              "line": 171,
               "column": 2
             },
             "end": {
-              "line": 164,
+              "line": 171,
               "column": 22
             }
           }
@@ -13327,11 +13664,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 65,
+              "line": 71,
               "column": 2
             },
             "end": {
-              "line": 65,
+              "line": 71,
               "column": 23
             }
           }
@@ -13343,11 +13680,11 @@
           "message": "Prop \"type\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 67,
+              "line": 73,
               "column": 2
             },
             "end": {
-              "line": 67,
+              "line": 73,
               "column": 6
             }
           }
@@ -13359,11 +13696,11 @@
           "message": "Prop \"onClear\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 71,
+              "line": 77,
               "column": 2
             },
             "end": {
-              "line": 71,
+              "line": 77,
               "column": 9
             }
           }
@@ -13375,11 +13712,11 @@
           "message": "Prop \"onCopy\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 73,
+              "line": 79,
               "column": 2
             },
             "end": {
-              "line": 73,
+              "line": 79,
               "column": 8
             }
           }
@@ -13391,11 +13728,11 @@
           "message": "Prop \"copyTooltipLabel\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 74,
+              "line": 80,
               "column": 2
             },
             "end": {
-              "line": 74,
+              "line": 80,
               "column": 18
             }
           }
@@ -13407,12 +13744,28 @@
           "message": "Prop \"trailing_ctas\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 77,
+              "line": 83,
               "column": 2
             },
             "end": {
-              "line": 77,
+              "line": 83,
               "column": 15
+            }
+          }
+        },
+        {
+          "component": "src/lib/components/input/text-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "remoteCheck",
+          "message": "Prop \"remoteCheck\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 84,
+              "column": 2
+            },
+            "end": {
+              "line": 84,
+              "column": 13
             }
           }
         },
@@ -13423,11 +13776,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 78,
+              "line": 85,
               "column": 2
             },
             "end": {
-              "line": 78,
+              "line": 85,
               "column": 18
             }
           }
@@ -13464,11 +13817,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
+              "line": 9,
               "column": 4
             },
             "end": {
-              "line": 8,
+              "line": 9,
               "column": 8
             }
           }
@@ -13491,11 +13844,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 4
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 23
             }
           }
@@ -13518,11 +13871,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
+              "line": 11,
               "column": 4
             },
             "end": {
-              "line": 10,
+              "line": 11,
               "column": 20
             }
           }
@@ -13545,11 +13898,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
+              "line": 12,
               "column": 4
             },
             "end": {
-              "line": 11,
+              "line": 12,
               "column": 15
             }
           }
@@ -13566,11 +13919,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 4
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 13
             }
           }
@@ -13587,11 +13940,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 4
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 20
             }
           }
@@ -13615,11 +13968,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 4
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 20
             }
           }
@@ -13663,11 +14016,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 4
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 25
             }
           }
@@ -13690,11 +14043,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 10,
+              "line": 11,
               "column": 4
             },
             "end": {
-              "line": 10,
+              "line": 11,
               "column": 15
             }
           }
@@ -13711,11 +14064,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
+              "line": 12,
               "column": 4
             },
             "end": {
-              "line": 11,
+              "line": 12,
               "column": 13
             }
           }
@@ -13733,11 +14086,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 12,
+              "line": 13,
               "column": 4
             },
             "end": {
-              "line": 12,
+              "line": 13,
               "column": 32
             }
           }
@@ -13754,11 +14107,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 14,
               "column": 4
             },
             "end": {
-              "line": 13,
+              "line": 14,
               "column": 12
             }
           }
@@ -13775,11 +14128,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 15,
               "column": 4
             },
             "end": {
-              "line": 14,
+              "line": 15,
               "column": 10
             }
           }
@@ -13796,11 +14149,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 15,
+              "line": 16,
               "column": 4
             },
             "end": {
-              "line": 15,
+              "line": 16,
               "column": 21
             }
           }
@@ -13817,11 +14170,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 16,
+              "line": 17,
               "column": 4
             },
             "end": {
-              "line": 16,
+              "line": 17,
               "column": 20
             }
           }
@@ -13845,11 +14198,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 16,
+              "line": 17,
               "column": 4
             },
             "end": {
-              "line": 16,
+              "line": 17,
               "column": 20
             }
           }
@@ -13867,7 +14220,7 @@
           "column": 0
         },
         "end": {
-          "line": 187,
+          "line": 186,
           "column": 0
         }
       },
@@ -13893,11 +14246,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 32,
+              "line": 33,
               "column": 4
             },
             "end": {
-              "line": 32,
+              "line": 33,
               "column": 25
             }
           }
@@ -13914,11 +14267,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 33,
+              "line": 34,
               "column": 4
             },
             "end": {
-              "line": 33,
+              "line": 34,
               "column": 10
             }
           }
@@ -13941,11 +14294,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 34,
+              "line": 35,
               "column": 4
             },
             "end": {
-              "line": 34,
+              "line": 35,
               "column": 16
             }
           }
@@ -13968,11 +14321,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 35,
+              "line": 36,
               "column": 4
             },
             "end": {
-              "line": 35,
+              "line": 36,
               "column": 23
             }
           }
@@ -13995,11 +14348,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 36,
+              "line": 37,
               "column": 4
             },
             "end": {
-              "line": 36,
+              "line": 37,
               "column": 23
             }
           }
@@ -14016,11 +14369,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 37,
+              "line": 38,
               "column": 4
             },
             "end": {
-              "line": 37,
+              "line": 38,
               "column": 15
             }
           }
@@ -14043,11 +14396,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 38,
+              "line": 39,
               "column": 4
             },
             "end": {
-              "line": 38,
+              "line": 39,
               "column": 20
             }
           }
@@ -14070,11 +14423,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 39,
+              "line": 40,
               "column": 4
             },
             "end": {
-              "line": 39,
+              "line": 40,
               "column": 20
             }
           }
@@ -14091,11 +14444,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 40,
+              "line": 41,
               "column": 4
             },
             "end": {
-              "line": 40,
+              "line": 41,
               "column": 16
             }
           }
@@ -14112,11 +14465,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 41,
+              "line": 42,
               "column": 4
             },
             "end": {
-              "line": 41,
+              "line": 42,
               "column": 12
             }
           }
@@ -14133,11 +14486,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 42,
+              "line": 43,
               "column": 4
             },
             "end": {
-              "line": 42,
+              "line": 43,
               "column": 21
             }
           }
@@ -14154,11 +14507,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 43,
+              "line": 44,
               "column": 4
             },
             "end": {
-              "line": 43,
+              "line": 44,
               "column": 20
             }
           }
@@ -14182,11 +14535,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 43,
+              "line": 44,
               "column": 4
             },
             "end": {
-              "line": 43,
+              "line": 44,
               "column": 20
             }
           }
@@ -14876,7 +15229,7 @@
           "column": 0
         },
         "end": {
-          "line": 480,
+          "line": 494,
           "column": 0
         }
       },
@@ -14901,11 +15254,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 89,
+              "line": 84,
               "column": 4
             },
             "end": {
-              "line": 89,
+              "line": 84,
               "column": 25
             }
           }
@@ -14921,11 +15274,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 90,
+              "line": 85,
               "column": 4
             },
             "end": {
-              "line": 90,
+              "line": 85,
               "column": 8
             }
           }
@@ -14941,11 +15294,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 91,
+              "line": 86,
               "column": 4
             },
             "end": {
-              "line": 91,
+              "line": 86,
               "column": 7
             }
           }
@@ -14967,11 +15320,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 92,
+              "line": 87,
               "column": 4
             },
             "end": {
-              "line": 92,
+              "line": 87,
               "column": 22
             }
           }
@@ -14995,11 +15348,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 93,
+              "line": 88,
               "column": 4
             },
             "end": {
-              "line": 93,
+              "line": 88,
               "column": 25
             }
           }
@@ -15015,11 +15368,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 94,
+              "line": 89,
               "column": 4
             },
             "end": {
-              "line": 94,
+              "line": 89,
               "column": 12
             }
           }
@@ -15042,11 +15395,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 95,
+              "line": 90,
               "column": 4
             },
             "end": {
-              "line": 95,
+              "line": 90,
               "column": 15
             }
           }
@@ -15069,11 +15422,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 96,
+              "line": 91,
               "column": 4
             },
             "end": {
-              "line": 96,
+              "line": 91,
               "column": 19
             }
           }
@@ -15089,39 +15442,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 97,
+              "line": 92,
               "column": 4
             },
             "end": {
-              "line": 97,
+              "line": 92,
               "column": 8
-            }
-          }
-        },
-        {
-          "name": "align",
-          "kind": "let",
-          "type": "string",
-          "typeSource": "default",
-          "value": "\"left\"",
-          "defaultValue": {
-            "raw": "\"left\"",
-            "kind": "literal",
-            "value": "left"
-          },
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": false,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 98,
-              "column": 4
-            },
-            "end": {
-              "line": 98,
-              "column": 18
             }
           }
         },
@@ -15143,11 +15469,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 99,
+              "line": 93,
               "column": 4
             },
             "end": {
-              "line": 99,
+              "line": 93,
               "column": 20
             }
           }
@@ -15163,11 +15489,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 100,
+              "line": 94,
               "column": 4
             },
             "end": {
-              "line": 100,
+              "line": 94,
               "column": 12
             }
           }
@@ -15183,11 +15509,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 101,
+              "line": 95,
               "column": 4
             },
             "end": {
-              "line": 101,
+              "line": 95,
               "column": 7
             }
           }
@@ -15203,11 +15529,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 102,
+              "line": 96,
               "column": 4
             },
             "end": {
-              "line": 102,
+              "line": 96,
               "column": 7
             }
           }
@@ -15230,11 +15556,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 103,
+              "line": 97,
               "column": 4
             },
             "end": {
-              "line": 103,
+              "line": 97,
               "column": 18
             }
           }
@@ -15251,11 +15577,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 104,
+              "line": 98,
               "column": 4
             },
             "end": {
-              "line": 104,
+              "line": 98,
               "column": 20
             }
           }
@@ -15275,11 +15601,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 89,
+              "line": 84,
               "column": 4
             },
             "end": {
-              "line": 89,
+              "line": 84,
               "column": 25
             }
           }
@@ -15291,11 +15617,11 @@
           "message": "Prop \"kind\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 90,
+              "line": 85,
               "column": 4
             },
             "end": {
-              "line": 90,
+              "line": 85,
               "column": 8
             }
           }
@@ -15307,11 +15633,11 @@
           "message": "Prop \"uom\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 91,
+              "line": 86,
               "column": 4
             },
             "end": {
-              "line": 91,
+              "line": 86,
               "column": 7
             }
           }
@@ -15323,11 +15649,11 @@
           "message": "Prop \"type_config\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 92,
+              "line": 87,
               "column": 4
             },
             "end": {
-              "line": 92,
+              "line": 87,
               "column": 22
             }
           }
@@ -15339,11 +15665,11 @@
           "message": "Prop \"onChange\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 94,
+              "line": 89,
               "column": 4
             },
             "end": {
-              "line": 94,
+              "line": 89,
               "column": 12
             }
           }
@@ -15355,11 +15681,11 @@
           "message": "Prop \"step\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 97,
+              "line": 92,
               "column": 4
             },
             "end": {
-              "line": 97,
+              "line": 92,
               "column": 8
             }
           }
@@ -15371,11 +15697,11 @@
           "message": "Prop \"unsigned\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 100,
+              "line": 94,
               "column": 4
             },
             "end": {
-              "line": 100,
+              "line": 94,
               "column": 12
             }
           }
@@ -15387,11 +15713,11 @@
           "message": "Prop \"min\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 101,
+              "line": 95,
               "column": 4
             },
             "end": {
-              "line": 101,
+              "line": 95,
               "column": 7
             }
           }
@@ -15403,11 +15729,11 @@
           "message": "Prop \"max\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 102,
+              "line": 96,
               "column": 4
             },
             "end": {
-              "line": 102,
+              "line": 96,
               "column": 7
             }
           }
@@ -15419,11 +15745,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 104,
+              "line": 98,
               "column": 4
             },
             "end": {
-              "line": 104,
+              "line": 98,
               "column": 20
             }
           }
@@ -15663,7 +15989,7 @@
           "column": 0
         },
         "end": {
-          "line": 1310,
+          "line": 1293,
           "column": 0
         }
       },
@@ -15689,11 +16015,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 109,
+              "line": 97,
               "column": 4
             },
             "end": {
-              "line": 109,
+              "line": 97,
               "column": 25
             }
           }
@@ -15710,11 +16036,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 110,
+              "line": 98,
               "column": 4
             },
             "end": {
-              "line": 110,
+              "line": 98,
               "column": 17
             }
           }
@@ -15731,11 +16057,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 111,
+              "line": 99,
               "column": 4
             },
             "end": {
-              "line": 111,
+              "line": 99,
               "column": 17
             }
           }
@@ -15752,11 +16078,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 112,
+              "line": 100,
               "column": 4
             },
             "end": {
-              "line": 112,
+              "line": 100,
               "column": 17
             }
           }
@@ -15773,11 +16099,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 113,
+              "line": 101,
               "column": 4
             },
             "end": {
-              "line": 113,
+              "line": 101,
               "column": 20
             }
           }
@@ -15800,11 +16126,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 114,
+              "line": 102,
               "column": 4
             },
             "end": {
-              "line": 114,
+              "line": 102,
               "column": 20
             }
           }
@@ -15827,11 +16153,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 115,
+              "line": 103,
               "column": 4
             },
             "end": {
-              "line": 115,
+              "line": 103,
               "column": 20
             }
           }
@@ -15848,11 +16174,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 116,
+              "line": 104,
               "column": 4
             },
             "end": {
-              "line": 116,
+              "line": 104,
               "column": 16
             }
           }
@@ -15869,11 +16195,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 117,
+              "line": 105,
               "column": 4
             },
             "end": {
-              "line": 117,
+              "line": 105,
               "column": 12
             }
           }
@@ -15890,11 +16216,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 118,
+              "line": 106,
               "column": 4
             },
             "end": {
-              "line": 118,
+              "line": 106,
               "column": 21
             }
           }
@@ -15911,11 +16237,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 119,
+              "line": 107,
               "column": 4
             },
             "end": {
-              "line": 119,
+              "line": 107,
               "column": 20
             }
           }
@@ -15939,11 +16265,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 119,
+              "line": 107,
               "column": 4
             },
             "end": {
-              "line": 119,
+              "line": 107,
               "column": 20
             }
           }
@@ -15961,7 +16287,7 @@
           "column": 0
         },
         "end": {
-          "line": 302,
+          "line": 296,
           "column": 0
         }
       },
@@ -15980,11 +16306,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 58,
+              "line": 54,
               "column": 8
             },
             "end": {
-              "line": 58,
+              "line": 54,
               "column": 13
             }
           }
@@ -16001,11 +16327,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 58,
+              "line": 54,
               "column": 15
             },
             "end": {
-              "line": 58,
+              "line": 54,
               "column": 28
             }
           }
@@ -16022,11 +16348,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 58,
+              "line": 54,
               "column": 30
             },
             "end": {
-              "line": 58,
+              "line": 54,
               "column": 46
             }
           }
@@ -16050,11 +16376,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 58,
+              "line": 54,
               "column": 30
             },
             "end": {
-              "line": 58,
+              "line": 54,
               "column": 46
             }
           }
@@ -16118,7 +16444,7 @@
           "column": 0
         },
         "end": {
-          "line": 44,
+          "line": 51,
           "column": 0
         }
       },
@@ -16143,11 +16469,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 6,
+              "line": 7,
               "column": 2
             },
             "end": {
-              "line": 6,
+              "line": 7,
               "column": 23
             }
           }
@@ -16170,11 +16496,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 8,
               "column": 2
             },
             "end": {
-              "line": 7,
+              "line": 8,
               "column": 16
             }
           }
@@ -16191,11 +16517,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 8,
+              "line": 9,
               "column": 2
             },
             "end": {
-              "line": 8,
+              "line": 9,
               "column": 18
             }
           }
@@ -16218,11 +16544,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
+              "line": 10,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 10,
               "column": 18
             }
           }
@@ -16246,11 +16572,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 14,
+              "line": 15,
               "column": 2
             },
             "end": {
-              "line": 14,
+              "line": 15,
               "column": 15
             }
           }
@@ -16267,11 +16593,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 15,
+              "line": 16,
               "column": 2
             },
             "end": {
-              "line": 15,
+              "line": 16,
               "column": 13
             }
           }
@@ -16295,11 +16621,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 6,
+              "line": 7,
               "column": 2
             },
             "end": {
-              "line": 6,
+              "line": 7,
               "column": 23
             }
           }
@@ -16311,11 +16637,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 8,
+              "line": 9,
               "column": 2
             },
             "end": {
-              "line": 8,
+              "line": 9,
               "column": 18
             }
           }
@@ -17456,6 +17782,259 @@
     }
   },
   {
+    "file": "src/lib/components/revive-interval-input/revive-interval-input.svelte",
+    "component": "revive-interval-input",
+    "data": {
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 336,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "value",
+          "kind": "let",
+          "bindable": true,
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "''",
+          "defaultValue": {
+            "raw": "''",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 66,
+              "column": 4
+            },
+            "end": {
+              "line": 66,
+              "column": 25
+            }
+          }
+        },
+        {
+          "name": "literal",
+          "kind": "let",
+          "type": "'at' | 'until'",
+          "typeSource": "typescript",
+          "value": "'at'",
+          "defaultValue": {
+            "raw": "'at'",
+            "kind": "literal",
+            "value": "at"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 67,
+              "column": 4
+            },
+            "end": {
+              "line": 67,
+              "column": 18
+            }
+          }
+        },
+        {
+          "name": "id",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 68,
+              "column": 4
+            },
+            "end": {
+              "line": 68,
+              "column": 6
+            }
+          }
+        },
+        {
+          "name": "name",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 69,
+              "column": 4
+            },
+            "end": {
+              "line": 69,
+              "column": 8
+            }
+          }
+        },
+        {
+          "name": "placeholder",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 70,
+              "column": 4
+            },
+            "end": {
+              "line": 70,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "readonly",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 71,
+              "column": 4
+            },
+            "end": {
+              "line": 71,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "disabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 72,
+              "column": 4
+            },
+            "end": {
+              "line": 72,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "data-testid",
+          "localName": "dataTestId",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "'revive-interval-input'",
+          "defaultValue": {
+            "raw": "'revive-interval-input'",
+            "kind": "literal",
+            "value": "revive-interval-input"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 73,
+              "column": 4
+            },
+            "end": {
+              "line": 73,
+              "column": 55
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 74,
+              "column": 4
+            },
+            "end": {
+              "line": 74,
+              "column": 20
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "rest_props": {
+        "type": "InlineComponent",
+        "name": "TextInput"
+      },
+      "contexts": [],
+      "diagnostics": []
+    }
+  },
+  {
     "file": "src/lib/components/safe-html/safe-html.svelte",
     "component": "safe-html",
     "data": {
@@ -18398,7 +18977,7 @@
           "column": 0
         },
         "end": {
-          "line": 61,
+          "line": 64,
           "column": 0
         }
       },
@@ -18417,11 +18996,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 20,
+              "line": 21,
               "column": 4
             },
             "end": {
-              "line": 20,
+              "line": 21,
               "column": 6
             }
           }
@@ -18444,11 +19023,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 21,
+              "line": 22,
               "column": 4
             },
             "end": {
-              "line": 21,
+              "line": 22,
               "column": 20
             }
           }
@@ -18471,12 +19050,39 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 22,
+              "line": 23,
               "column": 4
             },
             "end": {
-              "line": 22,
+              "line": 23,
               "column": 19
+            }
+          }
+        },
+        {
+          "name": "info",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 24,
+              "column": 4
+            },
+            "end": {
+              "line": 24,
+              "column": 16
             }
           }
         },
@@ -18498,11 +19104,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 23,
+              "line": 25,
               "column": 4
             },
             "end": {
-              "line": 23,
+              "line": 25,
               "column": 20
             }
           }
@@ -18519,11 +19125,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 24,
+              "line": 26,
               "column": 4
             },
             "end": {
-              "line": 24,
+              "line": 26,
               "column": 20
             }
           }
@@ -18547,11 +19153,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 26,
+              "line": 28,
               "column": 4
             },
             "end": {
-              "line": 26,
+              "line": 28,
               "column": 21
             }
           }
@@ -18565,11 +19171,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 59,
+              "line": 62,
               "column": 2
             },
             "end": {
-              "line": 59,
+              "line": 62,
               "column": 22
             }
           }
@@ -18897,6 +19503,641 @@
             "end": {
               "line": 7,
               "column": 18
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "file": "src/lib/components/sequence-input/sequence-input.svelte",
+    "component": "sequence-input",
+    "data": {
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 701,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "value",
+          "kind": "let",
+          "bindable": true,
+          "type": "SequenceDirective | '' | undefined",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 109,
+              "column": 4
+            },
+            "end": {
+              "line": 109,
+              "column": 23
+            }
+          }
+        },
+        {
+          "name": "existing",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 110,
+              "column": 4
+            },
+            "end": {
+              "line": 110,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "seq",
+          "kind": "let",
+          "type": "SequenceInputSeqDecl",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 111,
+              "column": 4
+            },
+            "end": {
+              "line": 111,
+              "column": 7
+            }
+          }
+        },
+        {
+          "name": "service",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 112,
+              "column": 4
+            },
+            "end": {
+              "line": 112,
+              "column": 11
+            }
+          }
+        },
+        {
+          "name": "id",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 113,
+              "column": 4
+            },
+            "end": {
+              "line": 113,
+              "column": 6
+            }
+          }
+        },
+        {
+          "name": "name",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 114,
+              "column": 4
+            },
+            "end": {
+              "line": 114,
+              "column": 8
+            }
+          }
+        },
+        {
+          "name": "placeholder",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 115,
+              "column": 4
+            },
+            "end": {
+              "line": 115,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "readonly",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 116,
+              "column": 4
+            },
+            "end": {
+              "line": 116,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "disabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 117,
+              "column": 4
+            },
+            "end": {
+              "line": 117,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "system_generated",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 118,
+              "column": 4
+            },
+            "end": {
+              "line": 118,
+              "column": 28
+            }
+          }
+        },
+        {
+          "name": "data-testid",
+          "localName": "dataTestId",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "'sequence-input'",
+          "defaultValue": {
+            "raw": "'sequence-input'",
+            "kind": "literal",
+            "value": "sequence-input"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 119,
+              "column": 4
+            },
+            "end": {
+              "line": 119,
+              "column": 48
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 120,
+              "column": 4
+            },
+            "end": {
+              "line": 120,
+              "column": 20
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "rest_props": {
+        "type": "InlineComponent",
+        "name": "TextInput"
+      },
+      "contexts": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "file": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+    "component": "sequence-pattern-input",
+    "data": {
+      "source": {
+        "start": {
+          "line": 1,
+          "column": 0
+        },
+        "end": {
+          "line": 240,
+          "column": 0
+        }
+      },
+      "syntaxMode": "runes",
+      "scriptLanguage": "ts",
+      "props": [
+        {
+          "name": "ref",
+          "kind": "let",
+          "bindable": true,
+          "typeSource": "unknown",
+          "value": "null",
+          "defaultValue": {
+            "raw": "null",
+            "kind": "literal",
+            "value": null
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 51,
+              "column": 4
+            },
+            "end": {
+              "line": 51,
+              "column": 25
+            }
+          }
+        },
+        {
+          "name": "value",
+          "kind": "let",
+          "bindable": true,
+          "type": "string",
+          "typeSource": "default",
+          "value": "\"\"",
+          "defaultValue": {
+            "raw": "\"\"",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": true,
+          "source": {
+            "start": {
+              "line": 52,
+              "column": 4
+            },
+            "end": {
+              "line": 52,
+              "column": 25
+            }
+          }
+        },
+        {
+          "name": "onChange",
+          "kind": "let",
+          "typeSource": "unknown",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 53,
+              "column": 4
+            },
+            "end": {
+              "line": 53,
+              "column": 12
+            }
+          }
+        },
+        {
+          "name": "errors",
+          "kind": "let",
+          "type": "[]",
+          "typeSource": "default",
+          "value": "[]",
+          "defaultValue": {
+            "raw": "[]",
+            "kind": "array",
+            "value": []
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 54,
+              "column": 4
+            },
+            "end": {
+              "line": 54,
+              "column": 15
+            }
+          }
+        },
+        {
+          "name": "readonly",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 55,
+              "column": 4
+            },
+            "end": {
+              "line": 55,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "disabled",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 56,
+              "column": 4
+            },
+            "end": {
+              "line": 56,
+              "column": 20
+            }
+          }
+        },
+        {
+          "name": "on_pick",
+          "kind": "let",
+          "typeSource": "unknown",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 57,
+              "column": 4
+            },
+            "end": {
+              "line": 57,
+              "column": 11
+            }
+          }
+        },
+        {
+          "name": "context",
+          "kind": "let",
+          "typeSource": "unknown",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 58,
+              "column": 4
+            },
+            "end": {
+              "line": 58,
+              "column": 11
+            }
+          }
+        },
+        {
+          "name": "class",
+          "localName": "className",
+          "kind": "let",
+          "typeSource": "unknown",
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": true,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 59,
+              "column": 4
+            },
+            "end": {
+              "line": 59,
+              "column": 20
+            }
+          }
+        }
+      ],
+      "moduleExports": [],
+      "slots": [],
+      "events": [],
+      "typedefs": [],
+      "generics": null,
+      "contexts": [],
+      "diagnostics": [
+        {
+          "component": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "ref",
+          "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 51,
+              "column": 4
+            },
+            "end": {
+              "line": 51,
+              "column": 25
+            }
+          }
+        },
+        {
+          "component": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "onChange",
+          "message": "Prop \"onChange\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 53,
+              "column": 4
+            },
+            "end": {
+              "line": 53,
+              "column": 12
+            }
+          }
+        },
+        {
+          "component": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "on_pick",
+          "message": "Prop \"on_pick\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 57,
+              "column": 4
+            },
+            "end": {
+              "line": 57,
+              "column": 11
+            }
+          }
+        },
+        {
+          "component": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "context",
+          "message": "Prop \"context\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 58,
+              "column": 4
+            },
+            "end": {
+              "line": 58,
+              "column": 11
+            }
+          }
+        },
+        {
+          "component": "src/lib/components/sequence-pattern-input/sequence-pattern-input.svelte",
+          "kind": "prop-unknown-type",
+          "name": "class",
+          "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
+          "source": {
+            "start": {
+              "line": 59,
+              "column": 4
+            },
+            "end": {
+              "line": 59,
+              "column": 20
             }
           }
         }
@@ -19333,7 +20574,7 @@
           "column": 0
         },
         "end": {
-          "line": 67,
+          "line": 71,
           "column": 0
         }
       },
@@ -19358,11 +20599,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 32,
+              "line": 33,
               "column": 2
             },
             "end": {
-              "line": 32,
+              "line": 33,
               "column": 23
             }
           }
@@ -19379,11 +20620,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 33,
+              "line": 34,
               "column": 2
             },
             "end": {
-              "line": 33,
+              "line": 34,
               "column": 18
             }
           }
@@ -19406,11 +20647,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 34,
+              "line": 35,
               "column": 2
             },
             "end": {
-              "line": 34,
+              "line": 35,
               "column": 16
             }
           }
@@ -19433,11 +20674,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 35,
+              "line": 36,
               "column": 2
             },
             "end": {
-              "line": 35,
+              "line": 36,
               "column": 18
             }
           }
@@ -19460,11 +20701,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 36,
+              "line": 37,
               "column": 2
             },
             "end": {
-              "line": 36,
+              "line": 37,
               "column": 14
             }
           }
@@ -19481,11 +20722,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 37,
+              "line": 38,
               "column": 2
             },
             "end": {
-              "line": 37,
+              "line": 38,
               "column": 13
             }
           }
@@ -19496,9 +20737,9 @@
           "name": "sheetVariants",
           "kind": "const",
           "typeSource": "unknown",
-          "value": "tv({\n\t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-100 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n\t\tvariants: {\n\t\t\tside: {\n\t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\",\n\t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\",\n\t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\",\n\t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tside: \"right\",\n\t\t},\n\t})",
+          "value": "tv({\n\t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-130 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\",\n\t\tvariants: {\n\t\t\tside: {\n\t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\",\n\t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\",\n\t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\",\n\t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tside: \"right\",\n\t\t},\n\t})",
           "defaultValue": {
-            "raw": "tv({ \t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-100 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\", \t\tvariants: { \t\t\tside: { \t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\", \t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\", \t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\", \t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\", \t\t\t}, \t\t}, \t\tdefaultVariants: { \t\t\tside: \"right\", \t\t}, \t})",
+            "raw": "tv({ \t\tbase: \"bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-130 gap-4 p-6 transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500\", \t\tvariants: { \t\t\tside: { \t\t\t\ttop: \"data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 border-b\", \t\t\t\tbottom: \"data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 border-t\", \t\t\t\tleft: \"data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm\", \t\t\t\tright: \"data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm\", \t\t\t}, \t\t}, \t\tdefaultVariants: { \t\t\tside: \"right\", \t\t}, \t})",
             "kind": "expression"
           },
           "isFunction": false,
@@ -19525,11 +20766,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 56,
+              "line": 60,
               "column": 2
             },
             "end": {
-              "line": 56,
+              "line": 60,
               "column": 24
             }
           }
@@ -19551,11 +20792,11 @@
           "message": "Prop \"ref\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 32,
+              "line": 33,
               "column": 2
             },
             "end": {
-              "line": 32,
+              "line": 33,
               "column": 23
             }
           }
@@ -19567,11 +20808,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 33,
+              "line": 34,
               "column": 2
             },
             "end": {
-              "line": 33,
+              "line": 34,
               "column": 18
             }
           }
@@ -23270,7 +24511,7 @@
           "column": 0
         },
         "end": {
-          "line": 334,
+          "line": 337,
           "column": 0
         }
       },
@@ -23368,6 +24609,32 @@
               "column": 14
             }
           }
+        },
+        {
+          "name": "dataTestId",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 13,
+              "column": 2
+            },
+            "end": {
+              "line": 13,
+              "column": 24
+            }
+          }
         }
       ],
       "moduleExports": [],
@@ -23378,11 +24645,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 331,
+              "line": 334,
               "column": 2
             },
             "end": {
-              "line": 331,
+              "line": 334,
               "column": 22
             }
           }
@@ -23405,7 +24672,7 @@
           "column": 0
         },
         "end": {
-          "line": 110,
+          "line": 113,
           "column": 0
         }
       },
@@ -23454,6 +24721,32 @@
               "column": 18
             }
           }
+        },
+        {
+          "name": "dataTestId",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "undefined",
+          "defaultValue": {
+            "raw": "undefined",
+            "kind": "expression"
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 11,
+              "column": 2
+            },
+            "end": {
+              "line": 11,
+              "column": 24
+            }
+          }
         }
       ],
       "moduleExports": [],
@@ -23464,11 +24757,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 108,
+              "line": 111,
               "column": 1
             },
             "end": {
-              "line": 108,
+              "line": 111,
               "column": 21
             }
           }

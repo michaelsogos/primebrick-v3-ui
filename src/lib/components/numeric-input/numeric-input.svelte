@@ -23,8 +23,7 @@
   const t = getT();
   import { ChevronDown, Plus, Minus, Eraser } from "@primebrick/ui/vendor/lucide";
 
-  type NumericAlign = "left" | "center" | "right";
-
+import { extJsonParse } from '@primebrick/core';
   type Props = WithElementRef<
     Omit<HTMLInputAttributes, "type" | "files"> & {
       /**
@@ -64,10 +63,6 @@
        *  (number/decimal). Must be non-zero and ≤ (max − min) when both
        *  bounds exist; signed values allowed. */
       step?: string;
-      /** Text alignment of the value — default `"left"`, matching every
-       *  sibling field (placeholder included). `"right"` (spreadsheet
-       *  convention) / `"center"` are opt-in. */
-      align?: NumericAlign;
       /** Eraser trailing CTA — canonical anatomy: always rendered, disabled
        *  when the value is empty. Default `true`. */
       clearable?: boolean;
@@ -95,7 +90,6 @@
     errors = [],
     steppers = true,
     step,
-    align = "left",
     clearable = true,
     unsigned,
     min,
@@ -119,15 +113,34 @@
     min: () => min,
     max: () => max,
     step: () => step,
-    props: () => ({ kind, uom, step, align, min, max, lang, disabled: restProps.disabled }),
+    props: () => ({ kind, uom, step, min, max, lang, disabled: restProps.disabled }),
   });
 
   // ── UoM adornment resolution ─────────────────────────────────────────
   let uomSpec = $derived(uom);
+  // Selected-option label — with a static dropdown and no explicit symbol
+  // the CTA mirrors the dropdown's own rendering (`label_key` translated);
+  // the machine `code` is selection identity, not user-facing prose.
+  let selectedUomLabel = $derived.by(() => {
+    const opts = uomUsesDropdown(uomSpec) ? uomSpec?.options : undefined;
+    if (!opts || !uomSpec?.code) return undefined;
+    const opt = opts.find((o) => o.code === uomSpec?.code);
+    if (!opt) return undefined;
+    return opt.label_key ? $t(opt.label_key) : (opt.symbol ?? opt.code);
+  });
+  let uomLabelFromOption = $derived(uomSpec?.symbol == null && selectedUomLabel !== undefined);
+  // Prose-label dropdowns (`label_key` options) treat units as translated
+  // words — the mono machine-code badge is never user-facing there, even
+  // when the host resolves its own display symbol (e.g. plural-aware).
+  let uomProseLabels = $derived.by(() => {
+    const opts = uomUsesDropdown(uomSpec) ? uomSpec?.options : undefined;
+    return !!opts?.some((o) => o.label_key);
+  });
+  let uomHideCode = $derived(uomLabelFromOption || uomProseLabels);
   let uomSymbol = $derived(
     uomSpec?.kind === "percent"
       ? "%"
-      : (uomSpec?.symbol ?? uomSpec?.code ?? ""),
+      : (uomSpec?.symbol ?? selectedUomLabel ?? uomSpec?.code ?? ""),
   );
   let uomIsPrefix = $derived(
     (uomSpec?.position ?? (uomSpec?.kind === "currency" ? "prefix" : "suffix")) === "prefix",
@@ -232,8 +245,7 @@
     if (!error.includes("|")) return $t(error);
     const [key, jsonParams] = error.split("|", 2);
     try {
-      // standards-exempt: ext-json — `key|{json}` is the plain-JSON translation-params contract
-      const params = JSON.parse(jsonParams);
+      const params = extJsonParse<any>(jsonParams);
       return $t(key, params);
     } catch {
       return $t(key);
@@ -288,9 +300,11 @@
     return Number.isNaN(n) ? undefined : n;
   });
 
-  let alignClass = $derived(
-    align === "center" ? "text-center" : align === "left" ? "text-left" : "text-right",
-  );
+  // Universal RIGHT alignment — user-ratified 2026-11-26 as a hard contract
+  // for EVERY NumericInput (numbers align right by convention), enforced at
+  // construction: the alignment prop is deliberately gone, there is no
+  // opt-out. Do not reintroduce one without a fresh user ratification.
+  const alignClass = "text-right";
 
   let baseTestId = $derived(restProps["data-testid"] ?? "numeric-input");
   let isDisabled = $derived(!!restProps.disabled || !!restProps.readonly);
@@ -335,7 +349,7 @@
             data-testid="{baseTestId}-uom-cta"
           >
             <span class="font-medium">{uomSymbol}</span>
-            {#if uomSpec?.code && uomSpec.code !== uomSymbol}
+            {#if uomSpec?.code && uomSpec.code !== uomSymbol && !uomHideCode}
               <span class="font-mono text-sm ml-1">{uomSpec.code}</span>
             {/if}
             <ChevronDown class="size-3 ml-0.5 opacity-60" />
@@ -384,7 +398,7 @@
             data-testid="{baseTestId}-uom-cta"
           >
             <span class="font-medium">{uomSymbol}</span>
-            {#if uomSpec?.code && uomSpec.code !== uomSymbol}
+            {#if uomSpec?.code && uomSpec.code !== uomSymbol && !uomHideCode}
               <span class="font-mono text-sm ml-1">{uomSpec.code}</span>
             {/if}
             <ChevronDown class="size-3 ml-0.5 opacity-60" />

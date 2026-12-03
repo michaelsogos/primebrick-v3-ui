@@ -19,7 +19,7 @@
  */
 import { get } from 'svelte/store';
 import { getT } from '../../bridges.js';
-import { PAYLOAD_X_SEMANTIC } from '@primebrick/core';
+import { PAYLOAD_X_SEMANTIC, columnSchemaLeaf, type MetaColumn } from '@primebrick/core';
 import type { PropNavNode } from './prop-nav.types.js';
 
 export interface SchemaLike {
@@ -46,6 +46,13 @@ const FORMAT_TYPE_ICONS: Record<string, string> = {
 	phone: 'phone',
 	color_hex: 'palette',
 	lang: 'languages',
+	// cadence family — scheduler and reviver share the ONE glyph
+	// (user-ratified convention: same icon as the widgets' assist CTA).
+	schedule_spec: 'clipboard-clock',
+	revive_interval: 'clipboard-clock',
+	revive_offset: 'clipboard-clock',
+	// i18n vocabulary — the same glyph the key combobox options carry.
+	i18n_key: 'languages',
 };
 /** Runtime type name of a JSON literal — `2`→number, `"x"`→string. */
 function literalKind(v: unknown): string {
@@ -88,6 +95,45 @@ export function schemaTypeIcon(schema: SchemaLike | undefined): {
 	if (!icon && base) icon = TYPE_ICONS[base];
 	if (!icon) icon = 'circle-question-mark';
 	return nullable ? { _icon: icon, _icon_dashed: true } : { _icon: icon };
+}
+
+/** `options_source` vocabularies whose VALUE SEMANTIC owns a type glyph —
+ *  the same icon the vocabulary's option rows carry in the picking
+ *  combobox (`iana.tzones` rows render `globe` in the dispatcher, so the
+ *  column's type icon IS the globe — user-ratified 2026-11-26). A bare
+ *  `text` type glyph would lie about what the value is. */
+const OPTIONS_SOURCE_TYPE_ICONS: Record<string, string> = {
+	'iana.tzones': 'globe',
+	// actor stamps (created_by/revived_by/…) — the ratified actor glyph,
+	// same semantic the prop-navigator assigns actor.uuid leaves.
+	'audit.actors': 'user-cog',
+};
+
+/**
+ * metaColumnIcon — the ONE canonical icon derivation for a metadata column
+ * in a PICKER surface (field selectors, criteria builders, column menus).
+ * Precedence: the declared metadata `icon` wins when the author set one;
+ * a governed `options_source` vocabulary with its own semantic glyph comes
+ * next (the value IS a timezone/a role/…, never bare text); otherwise the
+ * glyph derives from the column's wire shape via `schemaTypeIcon(
+ * columnSchemaLeaf(col))` — format over type, badge vocabularies as tags,
+ * refs as file-keys. Composing the two helpers by hand at every consumer
+ * is exactly how the filters panel shipped without icons (user-reported
+ * 2026-11-26) — the derivation is enforced here at construction.
+ *
+ * In-place decoration (table headers, form labels, criterion summaries)
+ * keeps the declared-only semantic — a type glyph there is noise, not
+ * affordance.
+ */
+export function metaColumnIcon(
+	col: Pick<MetaColumn, 'type' | 'icon'> &
+		Partial<Pick<MetaColumn, 'format' | 'nullable' | 'badge' | 'options_source'>>,
+): string {
+	return (
+		col.icon ??
+		(col.options_source ? OPTIONS_SOURCE_TYPE_ICONS[col.options_source] : undefined) ??
+		schemaTypeIcon(columnSchemaLeaf(col))._icon
+	);
 }
 
 /** Readable type line — honest about the shape, never a bare `string`
