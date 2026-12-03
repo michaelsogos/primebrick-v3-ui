@@ -30,6 +30,86 @@
       "svelte": "./dist/utils/index.js",
       "default": "./dist/utils/index.js"
     },
+    "./components/badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "svelte": "./dist/components/badge/index.js",
+      "default": "./dist/components/badge/index.js"
+    },
+    "./components/button": {
+      "types": "./dist/components/button/index.d.ts",
+      "svelte": "./dist/components/button/index.js",
+      "default": "./dist/components/button/index.js"
+    },
+    "./components/tooltip": {
+      "types": "./dist/components/tooltip/index.d.ts",
+      "svelte": "./dist/components/tooltip/index.js",
+      "default": "./dist/components/tooltip/index.js"
+    },
+    "./components/dialog": {
+      "types": "./dist/components/dialog/index.d.ts",
+      "svelte": "./dist/components/dialog/index.js",
+      "default": "./dist/components/dialog/index.js"
+    },
+    "./components/forms": {
+      "types": "./dist/components/forms/index.d.ts",
+      "svelte": "./dist/components/forms/index.js",
+      "default": "./dist/components/forms/index.js"
+    },
+    "./components/label": {
+      "types": "./dist/components/label/index.d.ts",
+      "svelte": "./dist/components/label/index.js",
+      "default": "./dist/components/label/index.js"
+    },
+    "./components/otp-input": {
+      "types": "./dist/components/otp-input/index.d.ts",
+      "svelte": "./dist/components/otp-input/index.js",
+      "default": "./dist/components/otp-input/index.js"
+    },
+    "./components/dialog-bordered": {
+      "types": "./dist/components/dialog-bordered.svelte.d.ts",
+      "svelte": "./dist/components/dialog-bordered.svelte",
+      "default": "./dist/components/dialog-bordered.svelte"
+    },
+    "./components/input/text-input": {
+      "types": "./dist/components/input/text-input.svelte.d.ts",
+      "svelte": "./dist/components/input/text-input.svelte",
+      "default": "./dist/components/input/text-input.svelte"
+    },
+    "./composables/useOtpInput": {
+      "types": "./dist/composables/useOtpInput.svelte.d.ts",
+      "svelte": "./dist/composables/useOtpInput.svelte.js",
+      "default": "./dist/composables/useOtpInput.svelte.js"
+    },
+    "./components/checkbox": {
+      "types": "./dist/components/checkbox/index.d.ts",
+      "svelte": "./dist/components/checkbox/index.js",
+      "default": "./dist/components/checkbox/index.js"
+    },
+    "./components/copy-button": {
+      "types": "./dist/components/copy-button/index.d.ts",
+      "svelte": "./dist/components/copy-button/index.js",
+      "default": "./dist/components/copy-button/index.js"
+    },
+    "./components/input/input": {
+      "types": "./dist/components/input/input.svelte.d.ts",
+      "svelte": "./dist/components/input/input.svelte",
+      "default": "./dist/components/input/input.svelte"
+    },
+    "./components/menu-row-chrome": {
+      "types": "./dist/components/menu-row-chrome.d.ts",
+      "svelte": "./dist/components/menu-row-chrome.js",
+      "default": "./dist/components/menu-row-chrome.js"
+    },
+    "./components/input/input-chrome": {
+      "types": "./dist/components/input/input-chrome.d.ts",
+      "svelte": "./dist/components/input/input-chrome.js",
+      "default": "./dist/components/input/input-chrome.js"
+    },
+    "./composables/overlay-layer": {
+      "types": "./dist/composables/overlay-layer.svelte.d.ts",
+      "svelte": "./dist/composables/overlay-layer.svelte.js",
+      "default": "./dist/composables/overlay-layer.svelte.js"
+    },
     "./ai": {
       "types": "./dist/ai/index.d.ts",
       "svelte": "./dist/ai/index.js",
