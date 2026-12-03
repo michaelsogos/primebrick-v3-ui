@@ -41,14 +41,26 @@ function applyFix() {
 	} catch {}
 }
 
-try {
-	watch(DIST, { recursive: true }, () => {
-		clearTimeout(timer);
+// Attach-retry: if dist is absent when the watcher starts, watch() throws and
+// without retry the depth fix would NEVER run for the process lifetime — the
+// exact regression measured on broken consumer typecheck. Retry until attached;
+// once attached, the initial watch-build events themselves trigger the fix.
+let watcherAttached = false;
+function attachWatcher() {
+	if (watcherAttached) return;
+	try {
+		watch(DIST, { recursive: true }, () => {
+			clearTimeout(timer);
+			timer = setTimeout(applyFix, 400);
+		});
+		watcherAttached = true;
+		// cover the edge where dist existed already-built-broken before this
+		// process started and no change events fire: one unconditional pass.
 		timer = setTimeout(applyFix, 400);
-	});
-} catch {
-	// dist missing at startup — the first build creates it; the fix runs on
-	// the first change burst afterwards anyway.
-	console.log('[ui-watch] dist not present yet — fix will apply after first build');
+		console.log('[ui-watch] dist watcher attached');
+	} catch {
+		setTimeout(attachWatcher, 1000);
+	}
 }
+attachWatcher();
 console.log('[ui-watch] svelte-package --watch + vendor-depth-fix supervision active');
