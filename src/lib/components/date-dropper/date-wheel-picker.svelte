@@ -3,7 +3,8 @@
 	import Button from '../button/button.svelte';
 	import { Calendar, Clock, CircleAlert } from '@primebrick/ui/vendor/lucide'
 	import { DateFormatter, getLocalTimeZone, today, now, CalendarDate, CalendarDateTime } from "@internationalized/date";
-	import { cn, getResolvedIanaTimeZone } from "../../utils/index.js";
+	import { cn, getIanaTimeZones, getResolvedIanaTimeZone, formatUiDate, formatUiDateTime } from "../../utils/index.js";
+	import Badge from "../badge/badge.svelte";
 	import { isWheelSelectionBelowMin } from "../../utils/date-wheel-bounds.js";
 	import { WheelPicker, WheelPickerItem, WheelPickerGroup } from '../wheel-picker/index.js';
 	import { getT, getLocale } from "../../bridges.js";
@@ -28,7 +29,13 @@
 	let isOpen = $state(false);
 	let activeTab = $state<"date" | "time">("date");
 
-	let df = $derived(new DateFormatter(uiLang(), timeOnly ? { timeStyle: "medium" } : includeTime ? { dateStyle: "long", timeStyle: "medium" } : { dateStyle: "long" }));
+	// The trigger display consumes the SHARED short helpers — the same
+	// vocabulary as table cells (`formatUiDate`/`formatUiDateTime`), never a
+	// hand-rolled long formatter: the compact text leaves room for the IANA
+	// badge. `timeOnly` has no calendar — a plain time formatter is correct.
+	let timeFormatter = $derived(new DateFormatter(uiLang(), { timeStyle: "medium" }));
+	const formatTemporal = (d: Date): string =>
+		timeOnly ? timeFormatter.format(d) : includeTime ? formatUiDateTime(d, uiLang()) : formatUiDate(d, uiLang());
 	let monthFormatter = $derived(new DateFormatter(uiLang(), { month: "short" }));
 
 	// Generate date data
@@ -112,31 +119,7 @@
 	});
 
 	// Get all IANA timezones supported by the browser
-	const allTimezones = $derived(() => {
-		let timezones: string[];
-		try {
-			timezones = Intl.supportedValuesOf('timeZone').sort();
-		} catch {
-			// Fallback to common timezones if Intl.supportedValuesOf is not supported
-			timezones = [
-				"UTC",
-				"Europe/Rome",
-				"Europe/London",
-				"Europe/Paris",
-				"Europe/Berlin",
-				"Europe/Madrid",
-				"America/New_York",
-				"America/Los_Angeles",
-				"America/Chicago",
-				"Asia/Tokyo",
-				"Asia/Shanghai",
-				"Asia/Dubai",
-				"Australia/Sydney",
-				"Australia/Melbourne",
-			];
-		}
-		return timezones;
-	});
+	const allTimezones = $derived(() => getIanaTimeZones());
 
 	// Refresh time to NOW each time the popover opens (if user hasn't interacted and no value set)
 	$effect(() => {
@@ -285,6 +268,19 @@
 	 *   is an interactive control that owns Enter itself.
 	 * - Esc is the native popover dismiss — same as the Close CTA.
 	 */
+	/** Focus is born on the first wheel column, never on the popover chrome:
+	 *  the preselected instant (the field's value or now) is the pending pick
+	 *  from birth, so the very first keystroke — arrows step, Enter confirms —
+	 *  behaves exactly as the user expects, with zero context-dependence.
+	 *  bits-ui's default would land on the first focusable (the Date tab CTA),
+	 *  where Enter is swallowed by the tab guard and arrows hit tab chrome. */
+	let pickerContent = $state<HTMLElement | null>(null);
+	function handleOpenAutoFocus(e: Event) {
+		e.preventDefault();
+		const first = pickerContent?.querySelector<HTMLElement>('[data-slot="wheel-picker-group"]');
+		first?.focus();
+	}
+
 	function handlePickerKeydown(e: KeyboardEvent) {
 		const target = e.target as HTMLElement;
 		if (e.key.startsWith('Arrow')) {
@@ -319,22 +315,30 @@
 				class="w-full justify-between font-normal"
 				data-testid={dataTestId}
 			>
-				<span class={cn(!value && "text-muted-foreground/70 text-xs")}>
-					{value ? df.format(value.toDate(getLocalTimeZone())) : placeholder}
+				<span class={cn("min-w-0 flex-1 truncate text-left", !value && "text-muted-foreground/70 text-xs")}>
+					{value ? formatTemporal(value.toDate(getLocalTimeZone())) : placeholder}
 				</span>
+				{#if includeTime && !timeOnly && timezone}
+					<!-- The selected IANA zone rides the closed trigger — the user
+					     reads it without opening the popover. shrink-0: the text
+					     truncates, the badge never compresses. -->
+					<Badge variant="outline" class="ml-2 shrink-0 px-1.5 text-[10px] font-normal text-muted-foreground" data-testid="date-wheel-picker-iana-badge">{timezone}</Badge>
+				{/if}
 				{#if timeOnly}
-					<Clock class="ml-2 h-4 w-4 opacity-50" />
+					<Clock class="ml-2 h-4 w-4 shrink-0 opacity-50" />
 				{:else}
-					<Calendar class="ml-2 h-4 w-4 opacity-50" />
+					<Calendar class="ml-2 h-4 w-4 shrink-0 opacity-50" />
 				{/if}
 			</Button>
 		{/snippet}
 	</Popover.Trigger>
 
 	<Popover.Content
+		bind:ref={pickerContent}
 		class="w-[440px] p-0 shadow-2xl border-border rounded-none overflow-hidden bg-popover"
 		align="start"
 		onkeydown={handlePickerKeydown}
+		onOpenAutoFocus={handleOpenAutoFocus}
 	>
 		{#if timeOnly}
 			<!-- timeOnly mode: only time wheels, no date, no tabs, no timezone -->
@@ -404,7 +408,7 @@
 							bind:value={selectedTimezone}
 							options={allTimezones()}
 							placeholder={$t("app.common.select_timezone")}
-							dataTestId="date-wheel-picker-timezone"
+							data-testid="date-wheel-picker-timezone"
 						/>
 					</div>
 				{/if}
@@ -493,7 +497,7 @@
 				data-testid={dataTestId ? `${dataTestId}-below-min` : undefined}
 			>
 				<CircleAlert class="size-3.5 shrink-0" />
-				<span>{$t('app.common.validation.datetime_before_min', { min: df.format(minValue) })}</span>
+				<span>{$t('app.common.validation.datetime_before_min', { min: formatTemporal(minValue) })}</span>
 			</div>
 		{/if}
 

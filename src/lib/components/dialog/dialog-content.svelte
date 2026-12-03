@@ -7,6 +7,7 @@
 	import type { ComponentProps } from "svelte";
 	import { Button } from "../button/index.js";
 	import { X as XIcon } from '../../vendor/lucide.js';
+	import { provideOverlayLayer } from '../../composables/overlay-layer.svelte.js';
 
 	let {
 		ref = $bindable(null),
@@ -20,6 +21,8 @@
 		children: Snippet;
 		showCloseButton?: boolean;
 	} = $props();
+
+	const overlayLayer = provideOverlayLayer();
 </script>
 
 <style>
@@ -54,11 +57,12 @@
 		bind:ref
 		data-slot="dialog-content"
 		class={cn(
-			"bg-popover text-popover-foreground ring-foreground/10 grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-4 text-sm ring-1 shadow-2xl sm:max-w-sm fixed top-1/2 left-1/2 z-100 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+			"bg-popover text-popover-foreground ring-foreground/10 grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-4 text-sm ring-1 shadow-2xl sm:max-w-sm fixed top-1/2 left-1/2 z-140 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
 			className
 		)}
 		{...restProps}
 	>
+		<div bind:this={overlayLayer.host} data-slot="dialog-overlay-layer"></div>
 		{@render children?.()}
 		{#if showCloseButton}
 			<DialogPrimitive.Close data-slot="dialog-close">

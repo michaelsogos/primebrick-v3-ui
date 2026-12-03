@@ -9,7 +9,11 @@ export * from './icons/semantic-icons.js';
 
 export * from './bridges.js';
 
+export { provideOverlayLayer, overlayLayerHost } from './composables/overlay-layer.svelte.js';
+export type { OverlayLayerState } from './composables/overlay-layer.svelte.js';
 export { useSelection } from './composables/useSelection.svelte.js';
+export { UseRemoteCheck } from './composables/useRemoteCheck.svelte.js';
+export type { RemoteCheckState, RemoteCheckProbe } from './composables/useRemoteCheck.svelte.js';
 
 export { default as SparklineBars } from './components/SparklineBars.svelte';
 export type { SparklineBucket, SparklineSeries } from './components/SparklineBars.svelte';
@@ -38,11 +42,7 @@ export {
 	DialogTitle,
 	DialogDescription,
 	DialogFooter,
-	DialogContent,
-	DialogTrigger,
 	DialogClose,
-	DialogOverlay,
-	DialogPortal,
 } from './components/dialog/index.js';
 export {
 	TooltipContent,
@@ -65,6 +65,7 @@ export {
 	schemaToNavNodes,
 	schemaLeafSub,
 	schemaTypeIcon,
+	metaColumnIcon,
 } from './components/prop-navigator/index.js';
 export type { SchemaLike } from './components/prop-navigator/index.js';
 export { usePropNavigation } from './composables/use-prop-navigation.svelte.js';
@@ -95,7 +96,7 @@ export {
 export { Separator } from './components/separator/index.js';
 export { StatCard } from './components/stat-card/index.js';
 export { NumberTicker } from './components/number-ticker/index.js';
-export { DeleteDialog, EntityConfirmQuestion, DeletionFilterToggle } from './components/entity-list/index.js';
+export { DeleteDialog, EntityConfirmQuestion, EntityIrreversibleWarning, DeletionFilterToggle } from './components/entity-list/index.js';
 export { getEntitiesNsContext, setEntitiesNsContext } from './components/entity-list/index.js';
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from './components/input-otp/index.js';
 export { OtpInput } from './components/otp-input/index.js';
@@ -160,11 +161,18 @@ export { default as PayloadMapEditor } from './components/payload-map-editor/pay
 export { default as PayloadMapViewer } from './components/payload-map-editor/payload-map-viewer.svelte';
 export { default as AiIcon } from './components/ai-icon/ai-icon.svelte';
 export { default as AiTypingDots } from './components/ai-typing-dots/ai-typing-dots.svelte';
+export { default as SafeHtml } from './components/safe-html/safe-html.svelte';
+export { ReviveIntervalInput } from './components/revive-interval-input/index.js';
 export { ScheduleSpecInput } from './components/schedule-spec-input/index.js';
+export { SequenceInput } from './components/sequence-input/index.js';
+export type { SequenceInputSeqDecl } from './components/sequence-input/index.js';
+export { SequencePatternInput } from './components/sequence-pattern-input/index.js';
+export type { SequencePatternPick } from './components/sequence-pattern-input/index.js';
 export { ScheduleSpecCell } from './components/schedule-spec-cell/index.js';
 export { scheduleDescriptionText, scheduleRunLabel } from './utils/schedule-spec-i18n.js';
 
 export { fieldSpecToZod } from './entity-form/field-spec-to-zod.js';
+export { translateFieldError, type FieldErrorTranslateFn } from './utils/translate-field-error.js';
 
 // CSS-chrome helpers — class-string constants shared by form controls.
 export {

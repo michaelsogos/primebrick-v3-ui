@@ -40,7 +40,7 @@
   });
 
   let segments = $derived.by(() => {
-    const raw = $t(confirm_key ?? `app.common.${action}EntityConfirm`, {
+    const raw = $t(confirm_key ?? `app.common.${action}_entity_confirm`, {
       entity: ENTITY_MARK,
       name: NAME_MARK
     });
@@ -50,4 +50,4 @@
   });
 </script>
 
-{segments.pre}<span class="font-semibold">{entityDefinite}</span>{segments.mid}{#if recordName}&nbsp;<em class="font-semibold">"{recordName}"</em>{/if}{segments.post}{#if action === 'delete' && !confirm_key}<span class="mt-1 block">{$t('app.common.delete_confirm')}</span>{/if}
+{segments.pre}<span class="font-semibold">{entityDefinite}</span>{segments.mid}{#if recordName}&nbsp;<em class="font-semibold">"{recordName}"</em>{/if}{segments.post}

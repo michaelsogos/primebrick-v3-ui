@@ -1,6 +1,6 @@
 {
   "name": "@primebrick/ui",
-  "version": "3.5.1",
+  "version": "3.5.2",
   "description": "Shared Svelte 5 component library for Primebrick v3 — reusable components, composables, primitives and utilities consumed by the core frontend app and remote module pages.",
   "type": "module",
   "license": "MIT",
@@ -112,6 +112,7 @@
     "codemirror": "6.0.2",
     "croner": "10.0.1",
     "cronstrue": "3.35.0",
+    "dompurify": "3.4.17",
     "esm-env": "1.2.2",
     "formsnap": "2.0.1",
     "shiki": "4.5.0",

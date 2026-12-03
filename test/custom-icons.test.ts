@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CUSTOM_ICONS, TRASH_ARROW_UP_NODES, type CustomIconNode } from '../src/lib/icons/custom-icons.js';
+import {
+	CUSTOM_ICONS,
+	TABLE_DICTIONARY_NODES,
+	LIST_DICTIONARY_NODES,
+	SEQUENCE_NUMERIC_RIGHT_NODES,
+	TRASH_ARROW_UP_NODES,
+	type CustomIconNode,
+} from '../src/lib/icons/custom-icons.js';
 
 const LUCIDE_ICON_NAMES = new Set(
 	readdirSync(
@@ -51,6 +58,60 @@ describe('trash-arrow-up authored geometry', () => {
 	it('keeps every coordinate on the integer grid', () => {
 		for (const n of pathNumbers(TRASH_ARROW_UP_NODES)) {
 			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
+		}
+	});
+});
+
+describe('table-dictionary authored geometry', () => {
+	it('keeps the approved path set verbatim (table construction, column split at x=10.5 → 7.5u/10.5u)', () => {
+		expect(TABLE_DICTIONARY_NODES).toEqual([
+			['path', { d: 'M10.5 3v18' }],
+			['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
+			['path', { d: 'M3 9h18' }],
+			['path', { d: 'M3 15h18' }],
+		]);
+	});
+
+	it('keeps every coordinate on the half-unit grid — .5 is upstream-conformant', () => {
+		for (const n of pathNumbers(TABLE_DICTIONARY_NODES)) {
+			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
+		}
+	});
+});
+
+describe('list-dictionary authored geometry', () => {
+	it('keeps the approved path set verbatim (3 detached h=4 rows y=3/10/17, code x3w6 + label x12w9 per row)', () => {
+		expect(LIST_DICTIONARY_NODES).toEqual([
+			['rect', { x: 3, y: 3, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 3, width: 9, height: 4, rx: 1 }],
+			['rect', { x: 3, y: 10, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 10, width: 9, height: 4, rx: 1 }],
+			['rect', { x: 3, y: 17, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 17, width: 9, height: 4, rx: 1 }],
+		]);
+	});
+
+	it('keeps every coordinate on the integer grid', () => {
+		for (const n of pathNumbers(LIST_DICTIONARY_NODES)) {
+			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
+		}
+	});
+});
+
+describe('sequence-numeric-right authored geometry', () => {
+	it('keeps the approved path set verbatim ("1 › N" sequence + layout-arrow-right arrow)', () => {
+		expect(SEQUENCE_NUMERIC_RIGHT_NODES).toEqual([
+			['path', { d: 'm3.5 6.5 1.5-1.5V10' }],
+			['path', { d: 'm9.5 10 2.5-2.5-2.5-2.5' }],
+			['path', { d: 'M16 10V5l4.5 5V5' }],
+			['path', { d: 'M3 18h18' }],
+			['path', { d: 'm18 21 3-3-3-3' }],
+		]);
+	});
+
+	it('keeps every coordinate on the half-unit grid — .5 is upstream-conformant', () => {
+		for (const n of pathNumbers(SEQUENCE_NUMERIC_RIGHT_NODES)) {
+			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
 		}
 	});
 });

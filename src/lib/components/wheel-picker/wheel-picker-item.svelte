@@ -7,11 +7,13 @@
 	let {
 		value,
 		class: className,
-		children
+		children,
+		dataTestId = undefined
 	}: {
 		value: string;
 		class?: string;
 		children: Snippet;
+		dataTestId?: string;
 	} = $props();
 
 	const ITEM_HEIGHT = 32;
@@ -90,6 +92,7 @@
 <div
 	bind:this={ref}
 	data-value={value}
+	data-testid={dataTestId}
 	onclick={handleClick}
 	role="option"
 	aria-selected={Math.abs(parentY + offsetTop) < 16}
