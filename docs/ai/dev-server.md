@@ -64,25 +64,15 @@ console output is primary evidence; the port is only the final consequence.
 4. Wrong-app conflict: same owner test — user-started → ask which project
    owns the port; orphan → kill or escalate. Never steal a port silently.
 
-## Watch build (consumer feedback loop)
+## No watch build — dist is a full-build artifact
 
-`pnpm run watch` runs `scripts/watch.mjs` — a supervision wrapper around
-`svelte-package --watch`. The wrapper exists because plain watch mode
-regenerates `dist/` on every change but NEVER runs the postbuild chain
-— `fix-vendor-depth.mjs` in particular. Without the fix the emitted
-vendor files keep the src-level `../../../node_modules` import depth and
-every consumer resolution breaks (measured: vite dep-optimizer
-UNRESOLVED_IMPORT, consumer typecheck failures on `Tooltip.Trigger`
-snippet props).
-
-The wrapper re-applies the depth fix after each rebuild burst settles
-(debounced, idempotent). The dist watcher attaches with retry: if
-`dist/` is absent when the process starts, `fs.watch` throws and
-without retry no listener would ever exist for the process lifetime —
-the exact regression measured on broken consumer typecheck. One
-unconditional fix pass runs on attach to cover dist already-built-
-broken before the process started.
-
-Consumers: `primebrick-fe-v3`'s `primebrick-lib-watch` vite plugin
-spawns this watcher automatically when the fe dev server starts — never
-run a second copy by hand (dev-server doctrine: no duplicates).
+There is NO watch mode in this repo. Consumers (fe) alias the library to
+`src/lib` directly in dev, so feedback is native vite HMR on sources — no
+dist in the hot path. `dist/` is produced only by full builds (`pnpm build`,
+or `prepare` on install), which always run `fix-vendor-depth.mjs` after
+`svelte-package`. The former `svelte-package --watch` supervision wrapper
+(2026-12-03) was deleted: watch mode regenerates dist WITHOUT the postbuild
+chain, and every repair-after-the-fact left a race window in which consumers
+read broken vendor depth (measured: SSR 500 on first request after boot).
+Rebuild `dist/` explicitly with `pnpm build` when the type surface or the
+vendor plane must observe your changes.
