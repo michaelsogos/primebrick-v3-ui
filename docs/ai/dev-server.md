@@ -19,6 +19,29 @@ repos (FE 5173, BE 3001, US services 3003–3007).
    "I didn't start it".
 3. **Never duplicate, never migrate**: no second process on the same port.
 
+## Startup output observability (MANDATORY)
+
+Never diagnose a service or watcher startup from the process/port alone. The
+console output is primary evidence; the port is only the final consequence.
+
+- For dev-stack-managed services, use the canonical log path printed in the
+  dev-stack output or stored in `temp/dev/<service>.json` — never reconstruct
+  or guess the path by hand.
+- Immediately after every start/restart, inspect the canonical log with
+  `node primebrick-workspace/scripts/dev-stack.mjs logs <service>`; use
+  `--follow` in a background shell when boot output is still streaming.
+  Read output in bounded ≤30s windows.
+- Any fatal output — nonzero exit, `ELIFECYCLE`, failed type/lint/check gate,
+  `Error:`, unhandled rejection — is a STOP anomaly. Never describe it as
+  "booting", "slow", or "maybe not ready".
+- Warnings are not automatically fatal, but they must be surfaced and triaged
+  before proceeding; never silently ignore them.
+- A missing/empty log, or no log growth for >30s while startup should be
+  active, is itself an anomaly.
+- `dev-stack` scans bytes appended after each start for fatal signatures and
+  prints the excerpt inline. That mechanism is a floor, not permission to skip
+  the manual log inspection above.
+
 ## Procedure — before starting or touching a long-lived process
 
 1. Check the port if one is involved (Windows):
@@ -41,25 +64,15 @@ repos (FE 5173, BE 3001, US services 3003–3007).
 4. Wrong-app conflict: same owner test — user-started → ask which project
    owns the port; orphan → kill or escalate. Never steal a port silently.
 
-## Watch build (consumer feedback loop)
+## No watch build — dist is a full-build artifact
 
-`pnpm run watch` runs `scripts/watch.mjs` — a supervision wrapper around
-`svelte-package --watch`. The wrapper exists because plain watch mode
-regenerates `dist/` on every change but NEVER runs the postbuild chain
-— `fix-vendor-depth.mjs` in particular. Without the fix the emitted
-vendor files keep the src-level `../../../node_modules` import depth and
-every consumer resolution breaks (measured: vite dep-optimizer
-UNRESOLVED_IMPORT, consumer typecheck failures on `Tooltip.Trigger`
-snippet props).
-
-The wrapper re-applies the depth fix after each rebuild burst settles
-(debounced, idempotent). The dist watcher attaches with retry: if
-`dist/` is absent when the process starts, `fs.watch` throws and
-without retry no listener would ever exist for the process lifetime —
-the exact regression measured on broken consumer typecheck. One
-unconditional fix pass runs on attach to cover dist already-built-
-broken before the process started.
-
-Consumers: `primebrick-fe-v3`'s `primebrick-lib-watch` vite plugin
-spawns this watcher automatically when the fe dev server starts — never
-run a second copy by hand (dev-server doctrine: no duplicates).
+There is NO watch mode in this repo. Consumers (fe) alias the library to
+`src/lib` directly in dev, so feedback is native vite HMR on sources — no
+dist in the hot path. `dist/` is produced only by full builds (`pnpm build`,
+or `prepare` on install), which always run `fix-vendor-depth.mjs` after
+`svelte-package`. The former `svelte-package --watch` supervision wrapper
+(2026-12-03) was deleted: watch mode regenerates dist WITHOUT the postbuild
+chain, and every repair-after-the-fact left a race window in which consumers
+read broken vendor depth (measured: SSR 500 on first request after boot).
+Rebuild `dist/` explicitly with `pnpm build` when the type surface or the
+vendor plane must observe your changes.
