@@ -76,3 +76,10 @@ chain, and every repair-after-the-fact left a race window in which consumers
 read broken vendor depth (measured: SSR 500 on first request after boot).
 Rebuild `dist/` explicitly with `pnpm build` when the type surface or the
 vendor plane must observe your changes.
+
+Documentation coupling — the same `pnpm build` also regenerates the tracked
+developer-docs extraction artifacts through `prebuild`. Those artifacts are
+part of the branch diff and are never disposable noise; unexpected drift is
+a STOP/report condition, not something to restore silently. See
+[`docs-pipeline.md`](./docs-pipeline.md) before running or cleaning up after
+a build that touches `docs/dev-guide/_extracted/`.

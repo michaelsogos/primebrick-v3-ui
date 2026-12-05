@@ -7673,7 +7673,7 @@
           "column": 0
         },
         "end": {
-          "line": 104,
+          "line": 110,
           "column": 0
         }
       },
@@ -7724,6 +7724,27 @@
           }
         },
         {
+          "name": "onOpenChangeComplete",
+          "kind": "let",
+          "type": "(open: boolean) => void",
+          "typeSource": "typescript",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 20,
+              "column": 2
+            },
+            "end": {
+              "line": 20,
+              "column": 22
+            }
+          }
+        },
+        {
           "name": "severity",
           "kind": "let",
           "type": "DialogSeverity",
@@ -7741,11 +7762,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 20,
+              "line": 21,
               "column": 2
             },
             "end": {
-              "line": 20,
+              "line": 21,
               "column": 22
             }
           }
@@ -7768,11 +7789,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 21,
+              "line": 22,
               "column": 2
             },
             "end": {
-              "line": 21,
+              "line": 22,
               "column": 11
             }
           }
@@ -7795,11 +7816,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 22,
+              "line": 23,
               "column": 2
             },
             "end": {
-              "line": 22,
+              "line": 23,
               "column": 24
             }
           }
@@ -7823,11 +7844,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 23,
+              "line": 24,
               "column": 2
             },
             "end": {
-              "line": 23,
+              "line": 24,
               "column": 23
             }
           }
@@ -7841,11 +7862,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 99,
+              "line": 105,
               "column": 4
             },
             "end": {
-              "line": 99,
+              "line": 105,
               "column": 24
             }
           }
@@ -9097,7 +9118,7 @@
           "column": 0
         },
         "end": {
-          "line": 113,
+          "line": 117,
           "column": 0
         }
       },
@@ -9116,11 +9137,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 50,
+              "line": 53,
               "column": 4
             },
             "end": {
-              "line": 50,
+              "line": 53,
               "column": 10
             }
           }
@@ -9137,11 +9158,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 51,
+              "line": 54,
               "column": 4
             },
             "end": {
-              "line": 51,
+              "line": 54,
               "column": 15
             }
           }
@@ -9158,11 +9179,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 52,
+              "line": 55,
               "column": 4
             },
             "end": {
-              "line": 52,
+              "line": 55,
               "column": 14
             }
           }
@@ -9179,11 +9200,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 53,
+              "line": 56,
               "column": 4
             },
             "end": {
-              "line": 53,
+              "line": 56,
               "column": 10
             }
           }
@@ -9201,11 +9222,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 54,
+              "line": 57,
               "column": 4
             },
             "end": {
-              "line": 54,
+              "line": 57,
               "column": 22
             }
           }
@@ -9222,12 +9243,33 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 55,
+              "line": 58,
               "column": 4
             },
             "end": {
-              "line": 55,
+              "line": 58,
               "column": 16
+            }
+          }
+        },
+        {
+          "name": "onOpenChangeComplete",
+          "kind": "let",
+          "type": "(open: boolean) => void",
+          "typeSource": "typescript",
+          "isFunction": true,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 59,
+              "column": 4
+            },
+            "end": {
+              "line": 59,
+              "column": 24
             }
           }
         },
@@ -9243,11 +9285,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 56,
+              "line": 60,
               "column": 4
             },
             "end": {
-              "line": 56,
+              "line": 60,
               "column": 14
             }
           }
@@ -9264,11 +9306,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 57,
+              "line": 61,
               "column": 4
             },
             "end": {
-              "line": 57,
+              "line": 61,
               "column": 13
             }
           }
@@ -9285,11 +9327,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 58,
+              "line": 62,
               "column": 4
             },
             "end": {
-              "line": 58,
+              "line": 62,
               "column": 12
             }
           }
@@ -9306,11 +9348,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 60,
+              "line": 64,
               "column": 4
             },
             "end": {
-              "line": 60,
+              "line": 64,
               "column": 19
             }
           }
@@ -9333,11 +9375,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 61,
+              "line": 65,
               "column": 4
             },
             "end": {
-              "line": 61,
+              "line": 65,
               "column": 24
             }
           }
@@ -9351,11 +9393,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 82,
+              "line": 86,
               "column": 6
             },
             "end": {
-              "line": 82,
+              "line": 86,
               "column": 26
             }
           }
