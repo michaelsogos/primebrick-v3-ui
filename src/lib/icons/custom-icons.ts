@@ -77,23 +77,6 @@ export const TABLES_DICTIONARY_NODES: CustomIconNode = [
   ['path', { d: 'M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1' }],
 ];
 
-/** list-dictionary — the dict rows DETACHED: the continuous grid of
- *  `table-dictionary` becomes three independent `h=4` rows at y=2/10/18
- *  (4u centerline gaps = 2px visual gaps with stroke 2), each split into
- *  a code cell (`x2 w6`) and a label cell (`x12 w10`). This is the L1
- *  remediation of the rejected 1px-visual-gap construction. Name follows the upstream
- *  `list-*` subject-qualifier family (`list-todo`, `list-music`): a list
- *  of dictionary entries — `table` would misdescribe the detached shape,
- *  `book-*` is a different vocabulary. All-integer coords. Submitted
- *  upstream as PR lucide-icons/lucide#5270. */
-export const LIST_DICTIONARY_NODES: CustomIconNode = [
-  ['rect', { x: 2, y: 2, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 2, width: 10, height: 4, rx: 1 }],
-  ['rect', { x: 2, y: 10, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 10, width: 10, height: 4, rx: 1 }],
-  ['rect', { x: 2, y: 18, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 18, width: 10, height: 4, rx: 1 }],
-];
 
 /** sequence-numeric-right — "1 › N →": an ordered progression from the
  *  first to the nth item — the numeric-sequencer glyph. The
@@ -118,7 +101,6 @@ export const CUSTOM_ICONS: Partial<Record<string, CustomIconNode>> = {
   'trash-arrow-up': TRASH_ARROW_UP_NODES,
   'question-mark': QUESTION_MARK_NODES,
   'table-dictionary': TABLE_DICTIONARY_NODES,
-  'tables-dictionary': TABLES_DICTIONARY_NODES,
-  'list-dictionary': LIST_DICTIONARY_NODES,
+  'tables-dictionary': TABLES_DICTIONARY_NODES,
   'sequence-numeric-right': SEQUENCE_NUMERIC_RIGHT_NODES,
 };

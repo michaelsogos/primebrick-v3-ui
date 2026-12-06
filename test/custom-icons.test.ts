@@ -5,7 +5,6 @@ import {
 	CUSTOM_ICONS,
 	TABLE_DICTIONARY_NODES,
 	TABLES_DICTIONARY_NODES,
-	LIST_DICTIONARY_NODES,
 	SEQUENCE_NUMERIC_RIGHT_NODES,
 	TRASH_ARROW_UP_NODES,
 	type CustomIconNode,
@@ -101,24 +100,6 @@ describe('tables-dictionary authored geometry', () => {
 	});
 });
 
-describe('list-dictionary authored geometry', () => {
-	it('keeps the approved path set verbatim (3 detached h=4 rows y=2/10/18, code x2w6 + label x12w10 per row)', () => {
-		expect(LIST_DICTIONARY_NODES).toEqual([
-			['rect', { x: 2, y: 2, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 2, width: 10, height: 4, rx: 1 }],
-			['rect', { x: 2, y: 10, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 10, width: 10, height: 4, rx: 1 }],
-			['rect', { x: 2, y: 18, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 18, width: 10, height: 4, rx: 1 }],
-		]);
-	});
-
-	it('keeps every coordinate on the integer grid', () => {
-		for (const n of pathNumbers(LIST_DICTIONARY_NODES)) {
-			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
-		}
-	});
-});
 
 describe('sequence-numeric-right authored geometry', () => {
 	it('keeps the approved path set verbatim ("1 › N" sequence + layout-arrow-right arrow)', () => {
