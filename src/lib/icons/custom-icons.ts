@@ -62,6 +62,23 @@ export const TABLE_DICTIONARY_NODES: CustomIconNode = [
   ['path', { d: 'M3 15h18' }],
 ];
 
+/** tables-dictionary — the plural dict-table construction in the upstream
+ *  `files`/`folders` language: the detailed 15×15 dictionary table sits
+ *  top-right (x7/y2, three equal 5u row bands, split at x=13.5 → 6.5u code /
+ *  8.5u label ≈ 43/57), while a same-size rear table peeks out bottom-left
+ *  as an outer silhouette only. The 5u down-left offset keeps the plural
+ *  stack legible at small sizes without doubling the internal grid. Name
+ *  follows the upstream plural-element convention (`message-square` →
+ *  `messages-square`, `user-round` → `users-round`): `tables` is the
+ *  depicted plural element, `dictionary` the qualifier. */
+export const TABLES_DICTIONARY_NODES: CustomIconNode = [
+  ['path', { d: 'M13.5 2v15' }],
+  ['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
+  ['path', { d: 'M7 7h15' }],
+  ['path', { d: 'M7 12h15' }],
+  ['path', { d: 'M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1' }],
+];
+
 /** list-dictionary — the dict rows DETACHED: the continuous grid of
  *  `table-dictionary` becomes three independent `h=4` rows at y=3/10/17
  *  (3px gaps, the only symmetric integer decomposition of the 18u field),
@@ -104,6 +121,7 @@ export const CUSTOM_ICONS: Partial<Record<string, CustomIconNode>> = {
   'trash-arrow-up': TRASH_ARROW_UP_NODES,
   'question-mark': QUESTION_MARK_NODES,
   'table-dictionary': TABLE_DICTIONARY_NODES,
+  'tables-dictionary': TABLES_DICTIONARY_NODES,
   'list-dictionary': LIST_DICTIONARY_NODES,
   'sequence-numeric-right': SEQUENCE_NUMERIC_RIGHT_NODES,
 };

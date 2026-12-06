@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import {
 	CUSTOM_ICONS,
 	TABLE_DICTIONARY_NODES,
+	TABLES_DICTIONARY_NODES,
 	LIST_DICTIONARY_NODES,
 	SEQUENCE_NUMERIC_RIGHT_NODES,
 	TRASH_ARROW_UP_NODES,
@@ -74,6 +75,26 @@ describe('table-dictionary authored geometry', () => {
 
 	it('keeps every coordinate on the half-unit grid — .5 is upstream-conformant', () => {
 		for (const n of pathNumbers(TABLE_DICTIONARY_NODES)) {
+			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
+		}
+	});
+});
+
+describe('tables-dictionary authored geometry', () => {
+	it('keeps the approved plural path set verbatim (15×15 dict table x7/y2 + same-size rear silhouette offset down-left by 5)', () => {
+		expect(TABLES_DICTIONARY_NODES).toEqual([
+			['path', { d: 'M13.5 2v15' }],
+			['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
+			['path', { d: 'M7 7h15' }],
+			['path', { d: 'M7 12h15' }],
+			['path', { d: 'M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1' }],
+		]);
+	});
+
+	it('keeps every coordinate on the half-unit grid except the canonical upstream occlusion arc constant', () => {
+		const numbers = [...pathNumbers(TABLES_DICTIONARY_NODES)];
+		expect(numbers.filter((n) => n === 1.732)).toHaveLength(1);
+		for (const n of numbers.filter((n) => n !== 1.732)) {
 			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
 		}
 	});
