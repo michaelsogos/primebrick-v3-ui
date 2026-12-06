@@ -64,9 +64,9 @@ describe('trash-arrow-up authored geometry', () => {
 });
 
 describe('table-dictionary authored geometry', () => {
-	it('keeps the approved path set verbatim (table construction, column split at x=10.5 → 7.5u/10.5u)', () => {
+	it('keeps the approved path set verbatim (table construction, integer column split at x=11 → 8u/10u)', () => {
 		expect(TABLE_DICTIONARY_NODES).toEqual([
-			['path', { d: 'M10.5 3v18' }],
+			['path', { d: 'M11 3v18' }],
 			['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
 			['path', { d: 'M3 9h18' }],
 			['path', { d: 'M3 15h18' }],
@@ -81,9 +81,9 @@ describe('table-dictionary authored geometry', () => {
 });
 
 describe('tables-dictionary authored geometry', () => {
-	it('keeps the approved plural path set verbatim (15×15 dict table x7/y2 + same-size rear silhouette offset down-left by 5)', () => {
+	it('keeps the approved plural path set verbatim (15×15 T11-scaled dict table x7/y2 + files-style rear silhouette)', () => {
 		expect(TABLES_DICTIONARY_NODES).toEqual([
-			['path', { d: 'M13.5 2v15' }],
+			['path', { d: 'M13.667 2v15' }],
 			['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
 			['path', { d: 'M7 7h15' }],
 			['path', { d: 'M7 12h15' }],
@@ -93,22 +93,23 @@ describe('tables-dictionary authored geometry', () => {
 
 	it('keeps every coordinate on the half-unit grid except the canonical upstream occlusion arc constant', () => {
 		const numbers = [...pathNumbers(TABLES_DICTIONARY_NODES)];
+		expect(numbers.filter((n) => n === 13.667)).toHaveLength(1);
 		expect(numbers.filter((n) => n === 1.732)).toHaveLength(1);
-		for (const n of numbers.filter((n) => n !== 1.732)) {
-			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
+		for (const n of numbers.filter((n) => n !== 13.667 && n !== 1.732)) {
+			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
 		}
 	});
 });
 
 describe('list-dictionary authored geometry', () => {
-	it('keeps the approved path set verbatim (3 detached h=4 rows y=3/10/17, code x3w6 + label x12w9 per row)', () => {
+	it('keeps the approved path set verbatim (3 detached h=4 rows y=2/10/18, code x2w6 + label x12w10 per row)', () => {
 		expect(LIST_DICTIONARY_NODES).toEqual([
-			['rect', { x: 3, y: 3, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 3, width: 9, height: 4, rx: 1 }],
-			['rect', { x: 3, y: 10, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 10, width: 9, height: 4, rx: 1 }],
-			['rect', { x: 3, y: 17, width: 6, height: 4, rx: 1 }],
-			['rect', { x: 12, y: 17, width: 9, height: 4, rx: 1 }],
+			['rect', { x: 2, y: 2, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 2, width: 10, height: 4, rx: 1 }],
+			['rect', { x: 2, y: 10, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 10, width: 10, height: 4, rx: 1 }],
+			['rect', { x: 2, y: 18, width: 6, height: 4, rx: 1 }],
+			['rect', { x: 12, y: 18, width: 10, height: 4, rx: 1 }],
 		]);
 	});
 
@@ -122,8 +123,8 @@ describe('list-dictionary authored geometry', () => {
 describe('sequence-numeric-right authored geometry', () => {
 	it('keeps the approved path set verbatim ("1 › N" sequence + layout-arrow-right arrow)', () => {
 		expect(SEQUENCE_NUMERIC_RIGHT_NODES).toEqual([
-			['path', { d: 'm3.5 6.5 1.5-1.5V10' }],
-			['path', { d: 'm9.5 10 2.5-2.5-2.5-2.5' }],
+			['path', { d: 'M3.5 6.5 5 5v5' }],
+			['path', { d: 'M9.5 10 12 7.5 9.5 5' }],
 			['path', { d: 'M16 10V5l4.5 5V5' }],
 			['path', { d: 'M3 18h18' }],
 			['path', { d: 'm18 21 3-3-3-3' }],

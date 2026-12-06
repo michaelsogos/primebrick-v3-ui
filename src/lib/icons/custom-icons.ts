@@ -50,13 +50,11 @@ export const QUESTION_MARK_NODES: CustomIconNode = [
 ];
 
 /** table-dictionary — the `table` construction (rect + header row + row
- *  divider) with the column split moved to x=10.5: 7.5u narrow `code`
- *  column / 10.5u wide `label` column ≈ 42/58 — the dict row anatomy
- *  (`table` splits 50/50 at x=12, `table-properties` 67/33 at x=15). The
- *  half-pixel coordinate is upstream-conformant — hundreds of lucide
- *  glyphs carry `.5` values. */
+ *  divider) with the integer T11 column split at x=11: 8u narrow `code`
+ *  column / 10u wide `label` column — the dict row anatomy. This is the
+ *  upstream remediation of the rejected off-grid x=10.5 construction. */
 export const TABLE_DICTIONARY_NODES: CustomIconNode = [
-  ['path', { d: 'M10.5 3v18' }],
+  ['path', { d: 'M11 3v18' }],
   ['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
   ['path', { d: 'M3 9h18' }],
   ['path', { d: 'M3 15h18' }],
@@ -64,15 +62,15 @@ export const TABLE_DICTIONARY_NODES: CustomIconNode = [
 
 /** tables-dictionary — the plural dict-table construction in the upstream
  *  `files`/`folders` language: the detailed 15×15 dictionary table sits
- *  top-right (x7/y2, three equal 5u row bands, split at x=13.5 → 6.5u code /
- *  8.5u label ≈ 43/57), while a same-size rear table peeks out bottom-left
+ *  top-right (x7/y2, three equal 5u row bands, split at x=13.667 — the exact
+ *  T11-proportional scale), while a same-size rear table peeks out bottom-left
  *  as an outer silhouette only. The 5u down-left offset keeps the plural
  *  stack legible at small sizes without doubling the internal grid. Name
  *  follows the upstream plural-element convention (`message-square` →
  *  `messages-square`, `user-round` → `users-round`): `tables` is the
  *  depicted plural element, `dictionary` the qualifier. */
 export const TABLES_DICTIONARY_NODES: CustomIconNode = [
-  ['path', { d: 'M13.5 2v15' }],
+  ['path', { d: 'M13.667 2v15' }],
   ['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
   ['path', { d: 'M7 7h15' }],
   ['path', { d: 'M7 12h15' }],
@@ -80,22 +78,21 @@ export const TABLES_DICTIONARY_NODES: CustomIconNode = [
 ];
 
 /** list-dictionary — the dict rows DETACHED: the continuous grid of
- *  `table-dictionary` becomes three independent `h=4` rows at y=3/10/17
- *  (3px gaps, the only symmetric integer decomposition of the 18u field),
- *  each split into a code cell (`x3 w6`) and a label cell (`x12 w9`) with a
- *  real 3px column gap — 6/9 keeps the parent's exact 40/60 split while the
- *  uniform 3px gaps read "rows, not a table". Name follows the upstream
+ *  `table-dictionary` becomes three independent `h=4` rows at y=2/10/18
+ *  (4u centerline gaps = 2px visual gaps with stroke 2), each split into
+ *  a code cell (`x2 w6`) and a label cell (`x12 w10`). This is the L1
+ *  remediation of the rejected 1px-visual-gap construction. Name follows the upstream
  *  `list-*` subject-qualifier family (`list-todo`, `list-music`): a list
  *  of dictionary entries — `table` would misdescribe the detached shape,
  *  `book-*` is a different vocabulary. All-integer coords. Submitted
  *  upstream as PR lucide-icons/lucide#5270. */
 export const LIST_DICTIONARY_NODES: CustomIconNode = [
-  ['rect', { x: 3, y: 3, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 3, width: 9, height: 4, rx: 1 }],
-  ['rect', { x: 3, y: 10, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 10, width: 9, height: 4, rx: 1 }],
-  ['rect', { x: 3, y: 17, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 17, width: 9, height: 4, rx: 1 }],
+  ['rect', { x: 2, y: 2, width: 6, height: 4, rx: 1 }],
+  ['rect', { x: 12, y: 2, width: 10, height: 4, rx: 1 }],
+  ['rect', { x: 2, y: 10, width: 6, height: 4, rx: 1 }],
+  ['rect', { x: 12, y: 10, width: 10, height: 4, rx: 1 }],
+  ['rect', { x: 2, y: 18, width: 6, height: 4, rx: 1 }],
+  ['rect', { x: 12, y: 18, width: 10, height: 4, rx: 1 }],
 ];
 
 /** sequence-numeric-right — "1 › N →": an ordered progression from the
@@ -110,8 +107,8 @@ export const LIST_DICTIONARY_NODES: CustomIconNode = [
  *  Name follows the shape-based upstream convention: subject
  *  (`sequence-numeric`) + direction qualifier (`-right`). */
 export const SEQUENCE_NUMERIC_RIGHT_NODES: CustomIconNode = [
-  ['path', { d: 'm3.5 6.5 1.5-1.5V10' }],
-  ['path', { d: 'm9.5 10 2.5-2.5-2.5-2.5' }],
+  ['path', { d: 'M3.5 6.5 5 5v5' }],
+  ['path', { d: 'M9.5 10 12 7.5 9.5 5' }],
   ['path', { d: 'M16 10V5l4.5 5V5' }],
   ['path', { d: 'M3 18h18' }],
   ['path', { d: 'm18 21 3-3-3-3' }],
