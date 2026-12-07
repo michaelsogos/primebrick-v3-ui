@@ -50,8 +50,8 @@
       horizontal: 'bg-linear-to-r from-emerald-400/50 to-emerald-600/50',
     },
     muted: {
-      vertical: 'bg-linear-to-b from-zinc-400/50 to-zinc-500/50',
-      horizontal: 'bg-linear-to-r from-zinc-400/50 to-zinc-500/50',
+      vertical: 'bg-linear-to-b from-zinc-300/50 to-zinc-600/50',
+      horizontal: 'bg-linear-to-r from-zinc-300/50 to-zinc-600/50',
     },
   };
 </script>
