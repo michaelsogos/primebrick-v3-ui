@@ -18,7 +18,14 @@ at half opacity.
 | `warning` | yellow-300 → yellow-500, 50% | warning zones |
 | `info` | sky-400 → blue-600, 50% | info zones |
 | `success` | emerald-400 → emerald-600, 50% | success zones |
-| `muted` | zinc-400 → zinc-500, 50% | menu-internal separators — grey gradient that preserves the legacy flat-grey visual weight |
+| `muted` | zinc-300 → zinc-600, 50% | overlay-surface separators (menus, dropdowns, panels, dialogs) — the greyscale of the primary gradient, spread wide enough to read the direction |
+
+## Semantic tone law (ratified)
+
+`primary` is for **structural chrome** — toolbars, the topbar, and the
+collapsed sidebar rail acting as a vertical toolbar. `muted` is for
+**overlay surfaces** — menus, dropdowns, panels, dialogs. The tone is chosen
+by chrome-vs-overlay semantics, never by surface shape alone.
 
 ## Props
 
@@ -29,10 +36,16 @@ at half opacity.
 | `class` | `string` | — | surface sizing only: heights (`h-5`, `h-4`), margins (`mx-1`, `-mx-2`), layout (`flex-1`, `hidden`+variant-display) |
 
 Defaults: vertical renders `h-6 w-px` (the ELT toolbar baseline height),
-horizontal renders `h-px w-full`. Override sizing through `class` —
-tailwind-merge resolves conflicts in the consumer's favor. Pass `w-auto`
-when the divider lives in a flex row and must size by `flex-1` instead of
-full width.
+horizontal renders `h-px` with **no width class** — a block element fills
+the parent width net of margins by construction. `w-full` + horizontal
+margins does not compose: `width: 100%` ignores the margins and overflows
+the parent on the right. Override sizing through `class` — tailwind-merge
+resolves conflicts in the consumer's favor.
+
+Dropdown-menu anatomy: menu separators carry `mx-2` so their edges align
+exactly with the option rows' `px-2` content padding. This inset is the
+dropdown-menu surface anatomy (applied centrally inside the host's
+`dropdown-menu-separator` primitive) — it is NOT the component default.
 
 The element is `aria-hidden` (decorative) and carries `data-divider` +
 `data-tone` + `data-orientation` markers — the enforcement surface for the
@@ -49,11 +62,11 @@ import { Divider } from '@primebrick/ui';
 <!-- topbar tighter variant -->
 <Divider class="h-5 min-h-0" />
 
-<!-- horizontal sidebar separator -->
-<Divider orientation="horizontal" class="w-auto mx-2" />
+<!-- horizontal sidebar separator — fills the parent width by construction -->
+<Divider orientation="horizontal" />
 
-<!-- menu-internal separator -->
-<Divider orientation="horizontal" tone="muted" class="my-1" />
+<!-- menu-internal separator — muted, inset aligned with the option rows -->
+<Divider orientation="horizontal" tone="muted" class="my-1 mx-2" />
 ```
 
 ## Architecture — why there is no divider css anywhere
