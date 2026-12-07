@@ -84,7 +84,6 @@ export {
 	ToolbarLink,
 	ToolbarGroup,
 	ToolbarGroupItem,
-	ToolbarDivider,
 } from './components/toolbar/index.js';
 export {
 	ButtonGroup,
@@ -94,6 +93,7 @@ export {
 	type ButtonGroupOrientation,
 } from './components/button-group/index.js';
 export { Separator } from './components/separator/index.js';
+export { Divider } from './components/divider/index.js';
 export { StatCard } from './components/stat-card/index.js';
 export { NumberTicker } from './components/number-ticker/index.js';
 export { DeleteDialog, EntityConfirmQuestion, EntityIrreversibleWarning, DeletionFilterToggle } from './components/entity-list/index.js';

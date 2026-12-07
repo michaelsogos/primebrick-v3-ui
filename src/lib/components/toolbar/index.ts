@@ -1,5 +1,4 @@
 import Root from "./toolbar.svelte";
-import ToolbarDivider from "./toolbar-divider.svelte";
 import { Toolbar as ToolbarPrimitive } from '../../vendor/bits-ui.js';
 
 const ToolbarButton = ToolbarPrimitive.Button;
@@ -13,7 +12,6 @@ export {
   ToolbarLink,
   ToolbarGroup,
   ToolbarGroupItem,
-  ToolbarDivider,
   //
   Root as Toolbar,
 };
