@@ -97,10 +97,25 @@ export const SEQUENCE_NUMERIC_RIGHT_NODES: CustomIconNode = [
   ['path', { d: 'm18 21 3-3-3-3' }],
 ];
 
+/** folder-box — the upstream bottom-right composite construction: the exact
+ *  modern interrupted-folder outline already used by `folder-clock`, plus the
+ *  scan/file isometric cube reused without scaling and translated (+5,+4.5)
+ *  as the bottom-right modifier. The folder opening preserves the required
+ *  visual separation while the cube remains large enough to read at 16/24px.
+ *  Baked coordinates only — no transforms — so the tuple copies verbatim into
+ *  the lucide contribution payload. */
+export const FOLDER_BOX_NODES: CustomIconNode = [
+  ['path', { d: 'M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2' }],
+  ['path', { d: 'M12.264 13.752 17 16.5l4.737-2.748' }],
+  ['path', { d: 'M12.995 13.014A2 2 0 0012 14.744v3.516a2 2 0 00.996 1.73l3 1.74a2 2 0 002.008 0l3-1.74A2 2 0 0022 18.26v-3.517a2 2 0 00-.995-1.73l-3-1.742a2 2 0 00-1.892-.064z' }],
+  ['path', { d: 'M17 16.5V22' }],
+];
+
 export const CUSTOM_ICONS: Partial<Record<string, CustomIconNode>> = {
   'trash-arrow-up': TRASH_ARROW_UP_NODES,
   'question-mark': QUESTION_MARK_NODES,
   'table-dictionary': TABLE_DICTIONARY_NODES,
   'tables-dictionary': TABLES_DICTIONARY_NODES,
   'sequence-numeric-right': SEQUENCE_NUMERIC_RIGHT_NODES,
+  'folder-box': FOLDER_BOX_NODES,
 };

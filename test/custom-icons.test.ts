@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
 	CUSTOM_ICONS,
+	FOLDER_BOX_NODES,
 	TABLE_DICTIONARY_NODES,
 	TABLES_DICTIONARY_NODES,
 	SEQUENCE_NUMERIC_RIGHT_NODES,
@@ -115,6 +116,23 @@ describe('sequence-numeric-right authored geometry', () => {
 	it('keeps every coordinate on the half-unit grid — .5 is upstream-conformant', () => {
 		for (const n of pathNumbers(SEQUENCE_NUMERIC_RIGHT_NODES)) {
 			expect(Number.isInteger(n * 2), `sub-half-pixel coordinate ${n}`).toBe(true);
+		}
+	});
+});
+
+describe('folder-box authored geometry', () => {
+	it('keeps the approved BR100S path set verbatim (folder-clock interruption + scan/file cube translated +5,+4.5)', () => {
+		expect(FOLDER_BOX_NODES).toEqual([
+			['path', { d: 'M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2' }],
+			['path', { d: 'M12.264 13.752 17 16.5l4.737-2.748' }],
+			['path', { d: 'M12.995 13.014A2 2 0 0012 14.744v3.516a2 2 0 00.996 1.73l3 1.74a2 2 0 002.008 0l3-1.74A2 2 0 0022 18.26v-3.517a2 2 0 00-.995-1.73l-3-1.742a2 2 0 00-1.892-.064z' }],
+			['path', { d: 'M17 16.5V22' }],
+		]);
+	});
+
+	it('keeps every coordinate within upstream three-decimal precision — donor decimals are intentional established geometry', () => {
+		for (const n of pathNumbers(FOLDER_BOX_NODES)) {
+			expect(Number.isInteger(n * 1000), `coordinate ${n} exceeds three-decimal upstream precision`).toBe(true);
 		}
 	});
 });
