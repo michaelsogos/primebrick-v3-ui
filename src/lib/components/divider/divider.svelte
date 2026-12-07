@@ -63,7 +63,7 @@
   data-orientation={orientation}
   class={cn(
     'shrink-0',
-    orientation === 'vertical' ? 'h-6 w-px' : 'h-px w-full',
+    orientation === 'vertical' ? 'h-6 w-px' : 'h-px',
     toneClasses[tone][orientation],
     className,
   )}
