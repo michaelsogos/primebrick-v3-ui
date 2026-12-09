@@ -54,7 +54,7 @@ export const QUESTION_MARK_NODES: CustomIconNode = [
  *  column / 10u wide `label` column — the dict row anatomy. This is the
  *  upstream remediation of the rejected off-grid x=10.5 construction. */
 export const TABLE_DICTIONARY_NODES: CustomIconNode = [
-  ['path', { d: 'M11 3v18' }],
+  ['path', { d: 'M9 3v18' }],
   ['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
   ['path', { d: 'M3 9h18' }],
   ['path', { d: 'M3 15h18' }],
@@ -70,7 +70,7 @@ export const TABLE_DICTIONARY_NODES: CustomIconNode = [
  *  `messages-square`, `user-round` → `users-round`): `tables` is the
  *  depicted plural element, `dictionary` the qualifier. */
 export const TABLES_DICTIONARY_NODES: CustomIconNode = [
-  ['path', { d: 'M13.667 2v15' }],
+  ['path', { d: 'M12 2v15' }],
   ['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
   ['path', { d: 'M7 7h15' }],
   ['path', { d: 'M7 12h15' }],

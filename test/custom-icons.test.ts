@@ -64,9 +64,9 @@ describe('trash-arrow-up authored geometry', () => {
 });
 
 describe('table-dictionary authored geometry', () => {
-	it('keeps the approved path set verbatim (table construction, integer column split at x=11 → 8u/10u)', () => {
+	it('keeps the maintainer studio-proposal path set verbatim (user-ratified 2026-12-09 — divider decisively left at x9, distinct from plain-table x12)', () => {
 		expect(TABLE_DICTIONARY_NODES).toEqual([
-			['path', { d: 'M11 3v18' }],
+			['path', { d: 'M9 3v18' }],
 			['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
 			['path', { d: 'M3 9h18' }],
 			['path', { d: 'M3 15h18' }],
@@ -81,9 +81,9 @@ describe('table-dictionary authored geometry', () => {
 });
 
 describe('tables-dictionary authored geometry', () => {
-	it('keeps the approved plural path set verbatim (15×15 T11-scaled dict table x7/y2 + files-style rear silhouette)', () => {
+	it('keeps the re-derived plural path set verbatim (15×15 dict table x7/y2, divider x12 = exact 1/3 scale of the x9/18u singular — integer by construction, files-style rear silhouette)', () => {
 		expect(TABLES_DICTIONARY_NODES).toEqual([
-			['path', { d: 'M13.667 2v15' }],
+			['path', { d: 'M12 2v15' }],
 			['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
 			['path', { d: 'M7 7h15' }],
 			['path', { d: 'M7 12h15' }],
@@ -93,9 +93,8 @@ describe('tables-dictionary authored geometry', () => {
 
 	it('keeps every coordinate on the half-unit grid except the canonical upstream occlusion arc constant', () => {
 		const numbers = [...pathNumbers(TABLES_DICTIONARY_NODES)];
-		expect(numbers.filter((n) => n === 13.667)).toHaveLength(1);
 		expect(numbers.filter((n) => n === 1.732)).toHaveLength(1);
-		for (const n of numbers.filter((n) => n !== 13.667 && n !== 1.732)) {
+		for (const n of numbers.filter((n) => n !== 1.732)) {
 			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
 		}
 	});
