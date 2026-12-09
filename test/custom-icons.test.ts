@@ -45,20 +45,22 @@ describe('CUSTOM_ICONS registry', () => {
 });
 
 describe('trash-arrow-up authored geometry', () => {
-	it('keeps the approved path set verbatim (trash minus inner verticals, 8u baseline gap, canonical up-arrow)', () => {
+	it('keeps the maintainer ALT-1 path set byte-exact (user-ratified 2026-12-09 — circular restore arrow emerging from the trash bin)', () => {
 		expect(TRASH_ARROW_UP_NODES).toEqual([
+			['path', { d: 'M11 12v4h4' }],
+			['path', { d: 'M12 20a5 5 0 009-3 4.5 4.5 0 00-4.5-4.5 4.82 4.82 0 00-3.41 1.41L11 16' }],
+			['path', { d: 'M19 6v3' }],
 			['path', { d: 'M3 6h18' }],
-			['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
-			['path', { d: 'M5 6v14a2 2 0 0 0 2 2h1' }],
-			['path', { d: 'M19 6v14a2 2 0 0 1-2 2h-1' }],
-			['path', { d: 'm9 15 3-3 3 3' }],
-			['path', { d: 'M12 12v10' }],
+			['path', { d: 'M5 6v14a2 2 0 002 2h1.5' }],
+			['path', { d: 'M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2' }],
 		]);
 	});
 
-	it('keeps every coordinate on the integer grid', () => {
-		for (const n of pathNumbers(TRASH_ARROW_UP_NODES)) {
-			expect(Number.isInteger(n), `non-integer coordinate ${n}`).toBe(true);
+	it('keeps maintainer decimals intentional within upstream three-decimal precision', () => {
+		const numbers = [...pathNumbers(TRASH_ARROW_UP_NODES)];
+		expect(numbers.map((n) => Math.abs(n))).toEqual(expect.arrayContaining([4.5, 4.82, 1.41, 3.41]));
+		for (const n of numbers) {
+			expect(Number.isInteger(n * 1000), `coordinate ${n} exceeds three-decimal upstream precision`).toBe(true);
 		}
 	});
 });

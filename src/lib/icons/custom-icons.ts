@@ -20,22 +20,21 @@
  *  same shape `COMPOSED_ICONS.overlay_nodes` already uses). */
 export type CustomIconNode = Array<[string, Record<string, string | number>]>;
 
-/** trash-arrow-up — "restore from deleted": the lucide `trash` bin minus
- *  its two inner verticals, the bottom edge split around x=12 with an
- *  8-unit gap (the `archive-arrow-up`/`square-arrow-*-enter` edge-interrupt
- *  construction), and the canonical lucide up-arrow (`m9 15 3-3 3 3`
- *  chevron + shaft) centered on it — the shaft lands exactly on the
- *  baseline, reading as the row coming back OUT of the bin. Name follows
- *  the upstream convention: lucide deprecated `archive-restore` in favour
- *  of `archive-arrow-up` — icon names describe the shape, tags the
- *  semantics. */
+/** trash-arrow-up — "restore from deleted": maintainer ericfennis' ALT-1
+ *  studio geometry, adopted byte-exact after upstream review. The trash bin
+ *  keeps the canonical rim/handle with an interrupted right wall, while a
+ *  rotate-ccw-style circular restore arrow emerges from the lower-right
+ *  opening (`M11 12v4h4` arrowhead + arc). Maintainer decimals are
+ *  intentional author geometry, not grid drift. Name follows the upstream
+ *  convention: lucide deprecated `archive-restore` in favour of
+ *  `archive-arrow-up` — icon names describe the shape, tags the semantics. */
 export const TRASH_ARROW_UP_NODES: CustomIconNode = [
+  ['path', { d: 'M11 12v4h4' }],
+  ['path', { d: 'M12 20a5 5 0 009-3 4.5 4.5 0 00-4.5-4.5 4.82 4.82 0 00-3.41 1.41L11 16' }],
+  ['path', { d: 'M19 6v3' }],
   ['path', { d: 'M3 6h18' }],
-  ['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
-  ['path', { d: 'M5 6v14a2 2 0 0 0 2 2h1' }],
-  ['path', { d: 'M19 6v14a2 2 0 0 1-2 2h-1' }],
-  ['path', { d: 'm9 15 3-3 3 3' }],
-  ['path', { d: 'M12 12v10' }],
+  ['path', { d: 'M5 6v14a2 2 0 002 2h1.5' }],
+  ['path', { d: 'M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2' }],
 ];
 
 /** question-mark — the bare "?" glyph (arc + dot). Upstream lucide ships
@@ -115,7 +114,8 @@ export const CUSTOM_ICONS: Partial<Record<string, CustomIconNode>> = {
   'trash-arrow-up': TRASH_ARROW_UP_NODES,
   'question-mark': QUESTION_MARK_NODES,
   'table-dictionary': TABLE_DICTIONARY_NODES,
-  'tables-dictionary': TABLES_DICTIONARY_NODES,
+  'tables-dictionary': TABLES_DICTIONARY_NODES,
+
   'sequence-numeric-right': SEQUENCE_NUMERIC_RIGHT_NODES,
   'folder-box': FOLDER_BOX_NODES,
 };
