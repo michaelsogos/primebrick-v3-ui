@@ -21,7 +21,7 @@
 export type CustomIconNode = Array<[string, Record<string, string | number>]>;
 
 /** trash-arrow-up — "restore from deleted": maintainer ericfennis' ALT-1
- *  studio geometry, adopted byte-exact after upstream review. The trash bin
+ *  studio geometry, adopted geometry-exact after upstream review. The trash bin
  *  keeps the canonical rim/handle with an interrupted right wall, while a
  *  rotate-ccw-style circular restore arrow emerges from the lower-right
  *  opening (`M11 12v4h4` arrowhead + arc). Maintainer decimals are
@@ -30,11 +30,11 @@ export type CustomIconNode = Array<[string, Record<string, string | number>]>;
  *  `archive-arrow-up` — icon names describe the shape, tags the semantics. */
 export const TRASH_ARROW_UP_NODES: CustomIconNode = [
   ['path', { d: 'M11 12v4h4' }],
-  ['path', { d: 'M12 20a5 5 0 009-3 4.5 4.5 0 00-4.5-4.5 4.82 4.82 0 00-3.41 1.41L11 16' }],
+  ['path', { d: 'M12 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5 4.82 4.82 0 0 0-3.41 1.41L11 16' }],
   ['path', { d: 'M19 6v3' }],
   ['path', { d: 'M3 6h18' }],
-  ['path', { d: 'M5 6v14a2 2 0 002 2h1.5' }],
-  ['path', { d: 'M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2' }],
+  ['path', { d: 'M5 6v14a2 2 0 0 0 2 2h1.5' }],
+  ['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
 ];
 
 /** question-mark — the bare "?" glyph (arc + dot). Upstream lucide ships
