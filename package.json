@@ -160,11 +160,16 @@
   },
   "files": [
     "dist/",
-    "vendor-map.json"
+    "vendor-map.json",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md",
+    "licensing-manifest.json",
+    "licensing-sbom.spdx.json",
+    "licenses/"
   ],
   "scripts": {
     "version:auto": "node scripts/version-sync.mjs",
-    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs",
+    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs && pnpm generate:licenses",
     "build": "svelte-package && node scripts/fix-vendor-depth.mjs",
     "prepare": "svelte-package && node scripts/fix-vendor-depth.mjs",
     "test": "pnpm check:standards && vitest run",
@@ -172,7 +177,8 @@
     "check": "svelte-check --tsconfig tsconfig.json",
     "extract-docs": "node scripts/extract-component-docs.mjs",
     "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib",
-    "check:types": "svelte-check --tsconfig tsconfig.json"
+    "check:types": "svelte-check --tsconfig tsconfig.json",
+    "generate:licenses": "bun ../primebrick-v3-sdk/tools/licensing/cli.ts --lockfile ../primebrick-workspace/pnpm-lock.yaml --importer ../primebrick-v3-ui --artifact npm-ui --node-modules ../primebrick-workspace/node_modules --out . && node -e \"require('node:fs').copyFileSync('THIRD-PARTY-NOTICES.md','NOTICE')\""
   },
   "peerDependencies": {
     "svelte": "^5.56.4"
