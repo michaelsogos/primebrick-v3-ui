@@ -10,7 +10,79 @@
  */
 import { extJsonStringify, extJsonParse } from '@primebrick/core';
 import { getServiceApi } from '../bridges.js';
-import type { AiCerebellum, AiModel } from './types.js';
+import type { AiCerebellum, AiModel, ExecutionConfig } from './types.js';
+
+/** ext-json carries every integer token as bigint, including values whose
+ *  domain contract is JS number (int4 and float columns that happen to be
+ *  integral). Convert only fields declared `number` by the AI contract —
+ *  bigint-owned fields (`version`, kv bytes, list totals) stay untouched. */
+function asWireNumber<T>(value: T): T {
+	return (typeof value === 'bigint' ? Number(value) : value) as T;
+}
+
+function convertJsonWireNumbers(value: unknown): unknown {
+	if (typeof value === 'bigint') return Number(value);
+	if (Array.isArray(value)) return value.map(convertJsonWireNumbers);
+	if (value && typeof value === 'object') {
+		return Object.fromEntries(
+			Object.entries(value as Record<string, unknown>).map(([key, item]) => [key, convertJsonWireNumbers(item)]),
+		);
+	}
+	return value;
+}
+
+function normalizeExecutionConfig<T extends Partial<ExecutionConfig> | null | undefined>(config: T): T {
+	if (!config) return config;
+	return {
+		...config,
+		max_history_turns: asWireNumber(config.max_history_turns),
+		ort_num_threads: asWireNumber(config.ort_num_threads),
+	};
+}
+
+function normalizeWorkingSetDetail(detail: AiModel['working_set_detail']): AiModel['working_set_detail'] {
+	if (!detail) return detail;
+	return {
+		...detail,
+		weights_mb: asWireNumber(detail.weights_mb),
+		kv_mb: asWireNumber(detail.kv_mb),
+		ctx_ref: asWireNumber(detail.ctx_ref),
+		measured_vram_bytes: asWireNumber(detail.measured_vram_bytes),
+		measured_ctx_tokens: asWireNumber(detail.measured_ctx_tokens),
+	};
+}
+
+function normalizeAiModelRow(row: AiModel): AiModel {
+	return {
+		...row,
+		power_level: asWireNumber(row.power_level),
+		rank: asWireNumber(row.rank),
+		temperature: asWireNumber(row.temperature),
+		top_p: asWireNumber(row.top_p),
+		max_tokens: asWireNumber(row.max_tokens),
+		repetition_penalty: asWireNumber(row.repetition_penalty),
+		sort_order: asWireNumber(row.sort_order),
+		download_size_mb: asWireNumber(row.download_size_mb),
+		vram_mb: asWireNumber(row.vram_mb),
+		flops_per_token: asWireNumber(row.flops_per_token),
+		working_set_mb: asWireNumber(row.working_set_mb),
+		working_set_detail: normalizeWorkingSetDetail(row.working_set_detail),
+		execution_config: normalizeExecutionConfig(row.execution_config),
+		test_scores: convertJsonWireNumbers(row.test_scores) as AiModel['test_scores'],
+	};
+}
+
+function normalizeAiCerebellumRow(row: AiCerebellum): AiCerebellum {
+	return {
+		...row,
+		temperature: asWireNumber(row.temperature),
+		top_p: asWireNumber(row.top_p),
+		max_tokens: asWireNumber(row.max_tokens),
+		repetition_penalty: asWireNumber(row.repetition_penalty),
+		execution_config: normalizeExecutionConfig(row.execution_config),
+		test_scores: convertJsonWireNumbers(row.test_scores) as AiCerebellum['test_scores'],
+	};
+}
 
 export async function fetchAiModels(deletedRecords?: 'EXCLUDED' | 'ONLY' | 'INCLUDED'): Promise<AiModel[]> {
 	// The selector expects the full catalog. page_size is capped at 100 by the
@@ -24,7 +96,7 @@ export async function fetchAiModels(deletedRecords?: 'EXCLUDED' | 'ONLY' | 'INCL
 		const res = await api(`/api/v1/entities/ai_model/list?${params}`);
 		if (!res.ok) throw new Error(`AI models fetch failed (${res.status})`);
 		const data = (await res.text().then((t) => extJsonParse<any>(t))) as { rows: AiModel[]; total?: number };
-		rows.push(...data.rows);
+		rows.push(...data.rows.map(normalizeAiModelRow));
 		if (data.rows.length < 100 || (data.total !== undefined && rows.length >= data.total)) break;
 		page++;
 	}
@@ -55,7 +127,7 @@ export async function fetchAiCerebellum(filters?: {
 	const res = await getServiceApi('ai')(url);
 	if (!res.ok) throw new Error(`AI cerebellum fetch failed (${res.status})`);
 	const data = (await res.text().then((t) => extJsonParse<any>(t))) as { rows: AiCerebellum[] };
-	return data.rows;
+	return data.rows.map(normalizeAiCerebellumRow);
 }
 
 // ─── Module config entries (ai-schema-owned config rows) ────────────────────
