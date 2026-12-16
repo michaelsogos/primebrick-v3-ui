@@ -94,14 +94,24 @@ export function invalidateVocabEntityMeta(service: string, entity: string): void
 /** The COMPLETE row set of a dict-sized entity — fetched once per
  *  service+entity, paginating the capped `/list` until exhausted. Rows are
  *  wire-shaped (`Record<string, unknown>`): the engine reads only the
- *  columns the declaration names, never a hand-maintained type. */
-export function fetchVocabRows(service: string, entity: string): Promise<Record<string, unknown>[]> {
+ *  columns the declaration names, never a hand-maintained type.
+ *
+ *  `apiOverride` — the HOST realm passes its own authenticated fetch
+ *  (service slots are bound only for a handful of services at boot, while
+ *  the host can reach every service through its apiFetch plumbing); the
+ *  cache key is unchanged, so host and remote realms still share the one
+ *  row set per service+entity. */
+export function fetchVocabRows(
+	service: string,
+	entity: string,
+	apiOverride?: (path: string, init?: RequestInit) => Promise<Response>,
+): Promise<Record<string, unknown>[]> {
 	const key = `${service}/${entity}`;
 	const entry = rowsStore().get(key) ?? {};
 	if (entry.rows) return Promise.resolve(entry.rows);
 	if (entry.inFlight) return entry.inFlight;
 	const inFlight = (async () => {
-		const api = getServiceApi(service);
+		const api = apiOverride ?? getServiceApi(service);
 		const rows: Record<string, unknown>[] = [];
 		let page = 1;
 		for (;;) {
