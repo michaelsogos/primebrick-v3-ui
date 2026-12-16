@@ -143,6 +143,52 @@ export function invalidateVocabRows(service: string, entity: string): void {
  *  the ComboSelect `options` prop typing directly, no consumer cast. */
 export type VocabFieldOption = Record<string, unknown> & { value: string; label: string };
 
+function scalarString(v: unknown): string {
+	if (v === undefined || v === null) return '';
+	if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || typeof v === 'bigint') {
+		return String(v);
+	}
+	return '';
+}
+
+/**
+ * `deriveVocabOptions` — THE pure derivation shared by every surface:
+ * the vendored engine (remote sheets) and the host form dispatcher
+ * consume the same semantics, never two copies.
+ *
+ *   - rows are scoped client-side when a `depends_on.filter_field` edge
+ *     applies: only source rows whose filter column equals the pivot
+ *     value survive; an EMPTY pivot yields an empty scope (the control
+ *     is disabled then anyway — the popover never opens);
+ *   - options are the DISTINCT values of `source.value_field` across the
+ *     scoped rows, first-occurrence order (the source entity's own list
+ *     ordering is the truthful presentation order);
+ *   - labels default to the value itself (self-describing natural keys);
+ *     `label_field` opts into another source-row column.
+ */
+export function deriveVocabOptions(
+	rows: readonly Record<string, unknown>[],
+	source: { entity: string; value_field: string; label_field?: string },
+	scope?: { filter_field: string; pivot_value: unknown },
+): VocabFieldOption[] {
+	let scoped = rows;
+	if (scope !== undefined) {
+		const pv = scalarString(scope.pivot_value);
+		if (pv === '') return [];
+		scoped = rows.filter((row) => scalarString(row[scope.filter_field]) === pv);
+	}
+	const seen = new Set<string>();
+	const out: VocabFieldOption[] = [];
+	for (const row of scoped) {
+		const v = scalarString(row[source.value_field]);
+		if (!v || seen.has(v)) continue;
+		seen.add(v);
+		const label = source.label_field ? scalarString(row[source.label_field]) : '';
+		out.push({ value: v, label: label || v });
+	}
+	return out;
+}
+
 export interface VocabFieldApi {
 	/** The field value — bindable (`bind:value={field.value}`). */
 	value: string;
@@ -166,14 +212,6 @@ export interface UseVocabFieldOptions {
 	 *  column declares `depends_on` (construction misuse otherwise). Pass
 	 *  `() => pivotField.value` for vocab pivots, or any record accessor. */
 	pivot?: () => unknown;
-}
-
-function scalarString(v: unknown): string {
-	if (v === undefined || v === null) return '';
-	if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || typeof v === 'bigint') {
-		return String(v);
-	}
-	return '';
 }
 
 function devTrace(message: string, ...rest: unknown[]): void {
@@ -246,33 +284,15 @@ export function useVocabField(opts: UseVocabFieldOptions): VocabFieldApi {
 		}
 	});
 
-	// Scoped rows: the complete cached set filtered client-side by the
-	// pivot edge. Pivot empty → empty scope (the control is disabled then
-	// anyway — the popover never opens on a disabled trigger).
-	const scopedRows = $derived.by((): Record<string, unknown>[] => {
-		if (!rows || !source) return [];
-		if (dep?.filter_field !== undefined) {
-			if (pivotEmpty) return [];
-			const pv = scalarString(pivotValue);
-			return rows.filter((row) => scalarString(row[dep.filter_field as string]) === pv);
-		}
-		return rows;
-	});
-
-	// Distinct-by-value derivation — first-occurrence order (the source
-	// entity's own list ordering is the truthful presentation order).
+	// Scoped + distinct derivation — THE shared pure function, same
+	// semantics the host dispatcher consumes (never two copies).
 	const options = $derived.by((): VocabFieldOption[] => {
-		if (!source) return [];
-		const seen = new Set<string>();
-		const out: VocabFieldOption[] = [];
-		for (const row of scopedRows) {
-			const v = scalarString(row[source.value_field]);
-			if (!v || seen.has(v)) continue;
-			seen.add(v);
-			const label = source.label_field ? scalarString(row[source.label_field]) : '';
-			out.push({ value: v, label: label || v });
-		}
-		return out;
+		if (!rows || !source) return [];
+		return deriveVocabOptions(
+			rows,
+			source,
+			dep?.filter_field !== undefined ? { filter_field: dep.filter_field as string, pivot_value: pivotValue } : undefined,
+		);
 	});
 
 	const disabled = $derived(
