@@ -139,12 +139,14 @@ export function invalidateVocabRows(service: string, entity: string): void {
 
 // ─── the field engine ───
 
-export type VocabFieldOption = { value: string; label: string };
+/** Option shape — intersected with `Record<string, unknown>` so it feeds
+ *  the ComboSelect `options` prop typing directly, no consumer cast. */
+export type VocabFieldOption = Record<string, unknown> & { value: string; label: string };
 
 export interface VocabFieldApi {
 	/** The field value — bindable (`bind:value={field.value}`). */
 	value: string;
-	readonly options: readonly VocabFieldOption[];
+	readonly options: VocabFieldOption[];
 	/** Governed disabled state — true while a declared pivot carries no
 	 *  value, or when the declaration resolution failed closed. */
 	readonly disabled: boolean;
