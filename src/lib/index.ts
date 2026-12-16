@@ -26,6 +26,21 @@ export { default as SheetPanelLayout } from './components/sheet/SheetPanelLayout
 export { default as SheetPanelFooter } from './components/sheet/SheetPanelFooter.svelte';
 export { default as SheetHeader } from './components/sheet/SheetHeader.svelte';
 
+// Split-pane primitive — the resizable multi-pane layout machine (agentic
+// page, explorer, any split surface). Pure algebra in split-pane-logic.ts,
+// thin DOM in split-pane-view.svelte.
+export { default as SplitPaneView } from './components/split-pane/split-pane-view.svelte';
+export {
+	createSplitState,
+	applyDrag,
+	collapsePane,
+	expandPane,
+	redistributeVisible,
+	serializeSizes,
+	parseSizes,
+} from './components/split-pane/split-pane-logic.js';
+export type { PaneSpec, SplitPaneState } from './components/split-pane/split-pane-logic.js';
+
 // Widget primitives — namespace exports mirror the FE `import * as X`
 // shape (`<Accordion.Root>`/`<Command.Item>`/…).
 export * as Accordion from './components/accordion/index.js';
