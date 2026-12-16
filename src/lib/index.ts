@@ -27,6 +27,16 @@ export { default as SheetPanelFooter } from './components/sheet/SheetPanelFooter
 export { default as SheetHeader } from './components/sheet/SheetHeader.svelte';
 
 // Split-pane primitive — the resizable multi-pane layout machine (agentic
+// ── ai-chat: vendored AI Elements chrome (upstream SikandarJODD/ai-elements,
+// MIT copy-in, adapted: no mode-watcher, vendor-plane bits-ui/lucide, relative
+// imports — the one conversation chrome for every surface) ──────────────────
+export * as Conversation from './components/ai-chat/conversation/index.js';
+export * as AiMessage from './components/ai-chat/message/index.js';
+export * as AiResponse from './components/ai-chat/response/index.js';
+export * as PromptInput from './components/ai-chat/prompt-input/index.js';
+export * as AiShimmer from './components/ai-chat/shimmer/index.js';
+export * as AiLoader from './components/ai-chat/loader/index.js';
+
 // page, explorer, any split surface). Pure algebra in split-pane-logic.ts,
 // thin DOM in split-pane-view.svelte.
 export { default as SplitPaneView } from './components/split-pane/split-pane-view.svelte';
