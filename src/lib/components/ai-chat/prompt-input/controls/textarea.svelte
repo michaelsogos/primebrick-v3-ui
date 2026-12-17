@@ -5,7 +5,12 @@
 	import { getPromptInputProvider } from "../context/provider.svelte.js";
 	import { getPromptInputTextRegistration } from "../context/text-registration.svelte.js";
 
-	interface Props {
+	import type { HTMLTextareaAttributes } from "svelte/elements";
+
+	// Extends the native textarea attribute set (upstream gap — the spread
+	// already forwarded them, the type just didn't admit them): consumers
+	// can pass disabled/rows/aria-* exactly like on a bare textarea.
+	interface Props extends HTMLTextareaAttributes {
 		ref?: HTMLTextAreaElement | null;
 		class?: string;
 		placeholder?: string;
