@@ -36,6 +36,8 @@ export * as AiResponse from './components/ai-chat/response/index.js';
 export * as PromptInput from './components/ai-chat/prompt-input/index.js';
 export * as AiShimmer from './components/ai-chat/shimmer/index.js';
 export * as AiLoader from './components/ai-chat/loader/index.js';
+export * as AiTool from './components/ai-chat/tool/index.js';
+export * as AiConfirmation from './components/ai-chat/confirmation/index.js';
 
 // page, explorer, any split surface). Pure algebra in split-pane-logic.ts,
 // thin DOM in split-pane-view.svelte.
@@ -81,6 +83,8 @@ export { Button, buttonVariants } from './components/button/index.js';
 export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './components/button/index.js';
 export { Badge, badgeVariants } from './components/badge/index.js';
 export type { BadgeVariant } from './components/badge/index.js';
+export * as Collapsible from './components/collapsible/index.js';
+export * as Alert from './components/alert/index.js';
 export { Checkbox, checkboxBaseClass, checkboxVisualOnlyClass, checkboxInteractiveClass } from './components/checkbox/index.js';
 export type { CheckboxTone } from './components/checkbox/index.js';
 export { ComboSelect } from './components/combo-select/index.js';
