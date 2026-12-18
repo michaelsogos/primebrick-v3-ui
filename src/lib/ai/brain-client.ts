@@ -91,8 +91,11 @@ interface WorkerOutMessage {
 	[key: string]: unknown;
 }
 
+/** Factory-injected worker client — the caller owns the instantiation
+ *  contract because it is context-dependent: vite `?worker` in the host,
+ *  a module-assets URL in remote chunks. The client never guesses. */
 export function createBrainClient(
-	WorkerCtor: new () => Worker,
+	createWorker: () => Worker,
 	events: BrainClientEvents = {},
 ): BrainClient {
 	let worker: Worker | null = null;
@@ -181,7 +184,7 @@ export function createBrainClient(
 
 	function ensureWorker(): Worker {
 		if (worker) return worker;
-		worker = new WorkerCtor();
+		worker = createWorker();
 		worker.addEventListener('message', onMessage as EventListener);
 		worker.addEventListener('error', onError);
 		return worker;
