@@ -45,6 +45,20 @@ export interface BrainGenerateParams {
 	do_sample?: boolean;
 	enable_thinking?: boolean;
 	tools?: unknown[];
+	/** Mechanical constraint (L1-brain-tools): the JSON schema the
+	 *  generation is physically forced into. Passthrough to the worker —
+	 *  the client never interprets it. */
+	constraint_schema?: Record<string, unknown>;
+}
+
+/** The semantic outcome of one generation round. `text` is always the
+ *  user-visible truth (in constrained mode: the decoded text-field
+ *  content, never the JSON machinery). `tool_call` is present when the
+ *  brain committed to a complete, parseable call — the caller owns the
+ *  confirmation machine; execution is never the worker's business. */
+export interface BrainGenerateResult {
+	text: string;
+	tool_call?: { tool: string; args: Record<string, unknown> };
 }
 
 export interface BrainChatMessage {
@@ -69,7 +83,7 @@ export interface BrainClient {
 		messages: BrainChatMessage[],
 		params: BrainGenerateParams,
 		onToken: (token: string) => void,
-	) => Promise<{ text: string }>;
+	) => Promise<BrainGenerateResult>;
 	/** Whether a model finished loading and the worker is alive. */
 	readonly ready: boolean;
 	/** Deterministic shutdown — dispose then terminate. */
@@ -102,7 +116,8 @@ export function createBrainClient(
 	let is_ready = false;
 	let load_resolve: (() => void) | null = null;
 	let load_reject: ((err: Error) => void) | null = null;
-	let gen_resolve: ((result: { text: string }) => void) | null = null;
+	let gen_resolve: ((result: BrainGenerateResult) => void) | null = null;
+	let gen_tool_call: { tool: string; args: Record<string, unknown> } | undefined;
 	let gen_reject: ((err: Error) => void) | null = null;
 	let gen_on_token: ((token: string) => void) | null = null;
 	let gen_text = '';
@@ -157,12 +172,25 @@ export function createBrainClient(
 					gen_on_token?.(msg.token);
 				}
 				break;
+			case 'tool_call':
+				// Posted by the worker before stream_complete when the constrained
+				// output committed to a complete call — captured, surfaced in the
+				// resolution. Never executed here: consent is the caller's machine.
+				if (typeof msg.tool === 'string') {
+					gen_tool_call = {
+						tool: msg.tool,
+						args: (msg.args && typeof msg.args === 'object') ? msg.args as Record<string, unknown> : {},
+					};
+				}
+				break;
 			case 'stream_complete': {
 				const resolve = gen_resolve;
+				const tool_call = gen_tool_call;
 				gen_resolve = null;
 				gen_reject = null;
 				gen_on_token = null;
-				resolve?.({ text: msg.text ?? gen_text });
+				gen_tool_call = undefined;
+				resolve?.({ text: msg.text ?? gen_text, ...(tool_call ? { tool_call } : {}) });
 				break;
 			}
 			case 'stream_error':
@@ -214,7 +242,8 @@ export function createBrainClient(
 			if (!w || !is_ready) return Promise.reject(new Error('brain not loaded'));
 			if (gen_reject) return Promise.reject(new Error('generation already in progress'));
 			gen_text = '';
-			return new Promise<{ text: string }>((resolve, reject) => {
+			gen_tool_call = undefined;
+			return new Promise<BrainGenerateResult>((resolve, reject) => {
 				gen_resolve = resolve;
 				gen_reject = reject;
 				gen_on_token = onToken;

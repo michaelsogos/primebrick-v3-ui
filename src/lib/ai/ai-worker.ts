@@ -883,7 +883,7 @@ async function generate(payload: GeneratePayload): Promise<void> {
       interface ConstrainedOutcome { action?: unknown; tool?: unknown; args?: unknown }
       let parsed: ConstrainedOutcome | null = null;
       try {
-        const candidate: unknown = JSON.parse(fullText);
+        const candidate: unknown = extJsonParse(fullText);
         if (candidate && typeof candidate === 'object') parsed = candidate as ConstrainedOutcome;
       } catch { /* truncation or malformation — degrades to respond below */ }
       if (parsed && parsed.action === 'call' && typeof parsed.tool === 'string') {
