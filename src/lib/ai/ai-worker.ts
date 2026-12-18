@@ -33,6 +33,9 @@ import {
 import { resumableFetch, setByteReporter } from './resumable-fetch.js';
 import { extJsonParse } from '@primebrick/core';
 import { toDisplayString } from '../utils/index.js';
+import { createConstraintProcessor, warmupConstraintProcessor } from './structured-output.js';
+import type { ConstraintSchema } from './structured-output.js';
+import { extractBrainStream } from './brain-stream-extract.js';
 
 // ─── TEMP: WebGPU kernel profiling instrumentation ───────────────────────
 // Collects per-kernel GPU execution time via onnxruntime-web's
@@ -100,6 +103,12 @@ interface GenerateParams {
   enable_thinking?: boolean;
   /** Agentic loop: tool schemas forwarded to the chat template. */
   tools?: unknown[];
+  /** Mechanical constraint (L1-brain-tools slice): when present, the
+   *  generation is physically forced into this JSON schema by the
+   *  vendored StructuredOutputProcessor — the model CANNOT emit malformed
+   *  output. Streaming becomes semantic: only the decoded text-field
+   *  content reaches the stream channel, never the JSON machinery. */
+  constraint_schema?: ConstraintSchema;
 }
 
 interface LoadPayload {
@@ -424,6 +433,9 @@ async function loadModel(payload: LoadPayload): Promise<void> {
       mdl.__fwd_wrapped = true;
     }
     tokenizer = pipeline_generator.tokenizer;
+    // Pay the constraint-processor tokenizer-table cost NOW (hundreds of
+    // ms on large vocabularies) — never inside the first user turn.
+    try { warmupConstraintProcessor(tokenizer); } catch { /* warmup is a perf optimization, never a load blocker */ }
     model = pipeline_generator.model;
 
     if (seq !== load_seq) {
@@ -626,6 +638,19 @@ async function generate(payload: GeneratePayload): Promise<void> {
     const interruptable = new InterruptableStoppingCriteria();
     current_stopping = interruptable;
 
+    // Mechanical constraint (L1-brain-tools): when a schema arrives, the
+    // generation is physically forced into it. The processor is STATEFUL
+    // and single-use — constructed fresh per generation, never reused.
+    const constraint_schema = payload.params.constraint_schema;
+    const constraint_processor = constraint_schema
+      ? createConstraintProcessor(tokenizer, constraint_schema)
+      : undefined;
+    // Semantic streaming: in constrained mode the raw output is JSON
+    // machinery the user must never see — the stream channel carries only
+    // the decoded text-field content, re-extracted incrementally at every
+    // callback (the scan is a few KB — trivially cheap).
+    let visible_posted_len = 0;
+
     // Shared streamer
     const streamer = new TextStreamer(tokenizer, {
       skip_prompt: true,
@@ -634,7 +659,15 @@ async function generate(payload: GeneratePayload): Promise<void> {
         if (firstTokenTime === 0) firstTokenTime = performance.now() - genStart;
         tokenCount += 1;
         fullText += text;
-        post({ type: 'stream', token: text });
+        if (constraint_schema) {
+          const extraction = extractBrainStream(fullText);
+          if (extraction.visibleText.length > visible_posted_len) {
+            post({ type: 'stream', token: extraction.visibleText.slice(visible_posted_len) });
+            visible_posted_len = extraction.visibleText.length;
+          }
+        } else {
+          post({ type: 'stream', token: text });
+        }
         if (STOP_STRINGS.some((s) => fullText.includes(s))) {
           interruptable.interrupt();
         }
@@ -731,6 +764,10 @@ async function generate(payload: GeneratePayload): Promise<void> {
           ...(payload.params.tools ? { tools: payload.params.tools } : {}),
         },
         stopping_criteria: interruptable,
+        // The mechanical straitjacket — battery-proven as the ONLY way a
+        // 4B-class local model uses tools reliably (arm-C: 100% schema
+        // compliance; prompt-only arms collapse).
+        ...(constraint_processor ? { logits_processor: constraint_processor } : {}),
         // Always pass past_key_values when kv_cache_reuse is enabled, even on T1
         // with an empty cache. The library's getPastKeyValues() mutates the
         // shared DynamicCache in-place via .update(), populating it. If we
@@ -834,7 +871,40 @@ async function generate(payload: GeneratePayload): Promise<void> {
 
     cache_len_before_gen = past_key_values ? past_key_values.get_seq_length() : 0;
 
-    post({ type: 'stream_complete', text: fullText, model_id: current_model_id, dtype: current_dtype });
+    // Constrained completion: the raw output is the constraint's JSON.
+    // The contract downstream is semantic — stream_complete.text is what
+    // the user saw (the decoded text field), and a committed complete
+    // call travels in its own message. A truncated/unparseable output
+    // degrades honestly to respond: NEVER execute half a call.
+    let completion_text = fullText;
+    if (constraint_schema) {
+      const final_extraction = extractBrainStream(fullText);
+      completion_text = final_extraction.visibleText;
+      interface ConstrainedOutcome { action?: unknown; tool?: unknown; args?: unknown }
+      let parsed: ConstrainedOutcome | null = null;
+      try {
+        const candidate: unknown = JSON.parse(fullText);
+        if (candidate && typeof candidate === 'object') parsed = candidate as ConstrainedOutcome;
+      } catch { /* truncation or malformation — degrades to respond below */ }
+      if (parsed && parsed.action === 'call' && typeof parsed.tool === 'string') {
+        post({
+          type: 'tool_call',
+          tool: parsed.tool,
+          args: (parsed.args && typeof parsed.args === 'object') ? parsed.args : {},
+          visible_text: completion_text,
+        });
+      } else {
+        post({
+          type: 'debug',
+          step: 'constrained_outcome',
+          action: parsed?.action ?? null,
+          parse_ok: parsed !== null,
+          object_complete: final_extraction.objectComplete,
+        });
+      }
+    }
+
+    post({ type: 'stream_complete', text: completion_text, model_id: current_model_id, dtype: current_dtype });
     post({
       type: 'measure',
       data: {
