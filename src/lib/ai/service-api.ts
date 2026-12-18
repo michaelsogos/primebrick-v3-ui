@@ -220,7 +220,7 @@ export interface DocsIndexStatus {
 }
 
 export async function fetchDocsIndexStatus(probe = false): Promise<DocsIndexStatus> {
-	const res = await getServiceApi('ai')(`/api/v1/ai/docs/index-status${probe ? '?probe=1' : ''}`);
+	const res = await getServiceApi('ai')(`/api/v1/actions/ai_docs_index_status${probe ? '?probe=1' : ''}`);
 	if (!res.ok) throw new Error(`Docs index status failed (${res.status})`);
 	return (await res.text().then((t) => extJsonParse<any>(t))) as DocsIndexStatus;
 }
@@ -234,7 +234,7 @@ export interface DocsReindexResult {
 }
 
 export async function reindexDocsPacks(repo?: string): Promise<DocsReindexResult[]> {
-	const res = await getServiceApi('ai')('/api/v1/ai/reindex', {
+	const res = await getServiceApi('ai')('/api/v1/actions/ai_docs_reindex', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: extJsonStringify({ mode: 'packs', ...(repo ? { repo } : {}) }),
