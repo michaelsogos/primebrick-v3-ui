@@ -68,6 +68,26 @@ type BridgeStore = {
 	mfaStepUp?: MfaStepUpFn;
 	notify?: NotifyFn;
 	serviceApis: Map<string, ServiceApiFn>;
+	/** Host-realm step-up driver for entity ops — written ONLY by the host
+	 *  boot, NEVER by bindRemoteCtx. The shared `mfaStepUp` slot is rebound
+	 *  per remote mount (per-mount dialog instances), so entity-op execution
+	 *  cannot read it: host ops would surface their step-up dialog inside a
+	 *  remote mount's markup (or nowhere, once unmounted). This slot is
+	 *  overwrite-immune by construction. */
+	hostStepUp?: MfaStepUpFn;
+	/** Entity-op delegation — bound ONLY by bindRemoteCtx from
+	 *  `ctx.components.entityOp`. The host-provided target is the LOCAL
+	 *  executor (never the delegation-aware entry), so even though this
+	 *  store is shared across realms a delegation chain can never recurse:
+	 *  the target bypasses the delegate check by construction. */
+	entityOp?: (args: unknown) => Promise<boolean>;
+	/** Census-backed entity→service ownership — written ONLY by the host
+	 *  boot. Remotes never bind it: they pass an explicit `service` (the
+	 *  requireUnambiguous doctrine) and the census never engages. */
+	entityOwnership?: {
+		serviceOf: (entity: string) => string | undefined;
+		isMultiService: (entity: string) => boolean;
+	};
 };
 
 const GLOBAL_KEY = '__primebrick_ui_bridges__';
@@ -141,6 +161,46 @@ export function getStepUp(): MfaStepUpFn {
 	return _store.mfaStepUp;
 }
 
+/** Bind the HOST-realm entity-op step-up driver — host boot only. */
+export function bindHostStepUp(fn: MfaStepUpFn): void {
+	_store.hostStepUp = fn;
+}
+
+/** The overwrite-immune host step-up driver — throws when unbound. */
+export function getHostStepUp(): MfaStepUpFn {
+	if (!_store.hostStepUp) unbound('hostStepUp');
+	return _store.hostStepUp;
+}
+
+/** Bind the entity-op delegation target — remote realm only (bindRemoteCtx). */
+export function bindEntityOpDelegate(fn: (args: unknown) => Promise<boolean>): void {
+	_store.entityOp = fn;
+}
+
+/** The bound delegation target, or null when unbound (host realm — the
+ *  public runner executes locally). Soft-read by design: delegation is a
+ *  realm probe, never a hard requirement. */
+export function getEntityOpDelegate(): ((args: unknown) => Promise<boolean>) | null {
+	return _store.entityOp ?? null;
+}
+
+/** Bind the census-backed entity ownership resolver — host boot only. */
+export function bindEntityOwnership(ownership: {
+	serviceOf: (entity: string) => string | undefined;
+	isMultiService: (entity: string) => boolean;
+}): void {
+	_store.entityOwnership = ownership;
+}
+
+/** The bound ownership resolver, or null — null is a legitimate answer for
+ *  explicit-service callers, the census simply never engages. */
+export function getEntityOwnership(): {
+	serviceOf: (entity: string) => string | undefined;
+	isMultiService: (entity: string) => boolean;
+} | null {
+	return _store.entityOwnership ?? null;
+}
+
 /**
  * Bind a named service-api slot. `'host'` = raw authenticated fetch
  * (BE-owned `/api/v1/…` paths); a service code (`'ai'`, `'job'`, …) =
@@ -177,5 +237,7 @@ export function bindRemoteCtx(ctx: ModuleHostBase, opts?: { service?: string }):
 	if (ctx.components?.mfaStepUp) bindStepUp(ctx.components.mfaStepUp);
 	const hostApi = ctx.components?.hostApi as ServiceApiFn | undefined;
 	if (hostApi) bindServiceApi('host', hostApi);
+	const entityOp = ctx.components?.entityOp as ((args: unknown) => Promise<boolean>) | undefined;
+	if (entityOp) bindEntityOpDelegate(entityOp);
 	if (opts?.service) bindServiceApi(opts.service, ctx.api);
 }

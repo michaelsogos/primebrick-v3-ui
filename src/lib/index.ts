@@ -247,3 +247,25 @@ export { default as ModelCachePanel } from './components/ai/ModelCachePanel.svel
 export { useAiModels } from './composables/useAiModels.svelte.js';
 export { useAiCerebellum } from './composables/useAiCerebellum.svelte.js';
 export { useModelCache, friendlyModelName } from './composables/useModelCache.svelte.js';
+
+// ── entity-op machinery (Batch E2 — moved from fe-v3 $lib/entity-list) ──
+export {
+  runEntityOp,
+  runEntityOpLocal,
+  entityOpState,
+  settleEntityOpConfirm,
+  teardownEntityOpConfirm,
+  findActionEndpoint,
+  fillActionPath,
+  isCustomActionVisible,
+  entityApiBase,
+  serviceApiPrefix,
+  interpolateTemplate,
+} from './entity-op/index.js';
+export type {
+  EntityOpChrome,
+  EntityOpFamily,
+  EntityOpScope,
+  EntityOpConfirmRequest,
+  RunEntityOpArgs,
+} from './entity-op/index.js';
