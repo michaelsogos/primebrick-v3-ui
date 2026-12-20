@@ -21,10 +21,47 @@ export type { SparklineBucket, SparklineSeries } from './components/SparklineBar
 // Sheet primitive — the bits-ui Dialog-based surface the sheet engine and
 // remote sheet consumers share (`import { Sheet } from '@primebrick/ui'` →
 // `<Sheet.Root>`/`<Sheet.Content>`/…).
+// Tree-view primitive — vendored shadcn-svelte-extras file-tree (user-ratified
+// explorer candidate): Root/Folder/File composition, open-bindable for lazy branches.
+export * as TreeView from './components/tree-view/index.js';
+
+// Stepper primitive — the guided-flow rail (vendored-adapted more-shadcn-svelte,
+// MIT): Wizard is the declarative arch component (steps prop + per-step content
+// snippet — the package can never know what a step IS), Root/Item/… the
+// composition primitives for custom rails.
+export * as Stepper from './components/stepper/index.js';
+
 export * as Sheet from './components/sheet/index.js';
 export { default as SheetPanelLayout } from './components/sheet/SheetPanelLayout.svelte';
 export { default as SheetPanelFooter } from './components/sheet/SheetPanelFooter.svelte';
 export { default as SheetHeader } from './components/sheet/SheetHeader.svelte';
+
+// Split-pane primitive — the resizable multi-pane layout machine (agentic
+// ── ai-chat: vendored AI Elements chrome (upstream SikandarJODD/ai-elements,
+// MIT copy-in, adapted: no mode-watcher, vendor-plane bits-ui/lucide, relative
+// imports — the one conversation chrome for every surface) ──────────────────
+export * as Conversation from './components/ai-chat/conversation/index.js';
+export * as AiMessage from './components/ai-chat/message/index.js';
+export * as AiResponse from './components/ai-chat/response/index.js';
+export * as PromptInput from './components/ai-chat/prompt-input/index.js';
+export * as AiShimmer from './components/ai-chat/shimmer/index.js';
+export * as AiLoader from './components/ai-chat/loader/index.js';
+export * as AiTool from './components/ai-chat/tool/index.js';
+export * as AiConfirmation from './components/ai-chat/confirmation/index.js';
+
+// page, explorer, any split surface). Pure algebra in split-pane-logic.ts,
+// thin DOM in split-pane-view.svelte.
+export { default as SplitPaneView } from './components/split-pane/split-pane-view.svelte';
+export {
+	createSplitState,
+	applyDrag,
+	collapsePane,
+	expandPane,
+	redistributeVisible,
+	serializeSizes,
+	parseSizes,
+} from './components/split-pane/split-pane-logic.js';
+export type { PaneSpec, SplitPaneState } from './components/split-pane/split-pane-logic.js';
 
 // Widget primitives — namespace exports mirror the FE `import * as X`
 // shape (`<Accordion.Root>`/`<Command.Item>`/…).
@@ -56,6 +93,8 @@ export { Button, buttonVariants } from './components/button/index.js';
 export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './components/button/index.js';
 export { Badge, badgeVariants } from './components/badge/index.js';
 export type { BadgeVariant } from './components/badge/index.js';
+export * as Collapsible from './components/collapsible/index.js';
+export * as Alert from './components/alert/index.js';
 export { Checkbox, checkboxBaseClass, checkboxVisualOnlyClass, checkboxInteractiveClass } from './components/checkbox/index.js';
 export type { CheckboxTone } from './components/checkbox/index.js';
 export { ComboSelect } from './components/combo-select/index.js';
@@ -84,7 +123,6 @@ export {
 	ToolbarLink,
 	ToolbarGroup,
 	ToolbarGroupItem,
-	ToolbarDivider,
 } from './components/toolbar/index.js';
 export {
 	ButtonGroup,
@@ -94,6 +132,7 @@ export {
 	type ButtonGroupOrientation,
 } from './components/button-group/index.js';
 export { Separator } from './components/separator/index.js';
+export { Divider } from './components/divider/index.js';
 export { StatCard } from './components/stat-card/index.js';
 export { NumberTicker } from './components/number-ticker/index.js';
 export { DeleteDialog, EntityConfirmQuestion, EntityIrreversibleWarning, DeletionFilterToggle } from './components/entity-list/index.js';
@@ -172,6 +211,8 @@ export { ScheduleSpecCell } from './components/schedule-spec-cell/index.js';
 export { scheduleDescriptionText, scheduleRunLabel } from './utils/schedule-spec-i18n.js';
 
 export { fieldSpecToZod } from './entity-form/field-spec-to-zod.js';
+export { useVocabField, deriveVocabOptions, fetchVocabEntityMeta, fetchVocabRows, invalidateVocabRows, invalidateVocabEntityMeta } from './entity-form/vocab-field.svelte.js';
+export type { VocabFieldApi, VocabFieldOption, UseVocabFieldOptions } from './entity-form/vocab-field.svelte.js';
 export { translateFieldError, type FieldErrorTranslateFn } from './utils/translate-field-error.js';
 
 // CSS-chrome helpers — class-string constants shared by form controls.
@@ -216,3 +257,25 @@ export { default as ModelCachePanel } from './components/ai/ModelCachePanel.svel
 export { useAiModels } from './composables/useAiModels.svelte.js';
 export { useAiCerebellum } from './composables/useAiCerebellum.svelte.js';
 export { useModelCache, friendlyModelName } from './composables/useModelCache.svelte.js';
+
+// ── entity-op machinery (Batch E2 — moved from fe-v3 $lib/entity-list) ──
+export {
+  runEntityOp,
+  runEntityOpLocal,
+  entityOpState,
+  settleEntityOpConfirm,
+  teardownEntityOpConfirm,
+  findActionEndpoint,
+  fillActionPath,
+  isCustomActionVisible,
+  entityApiBase,
+  serviceApiPrefix,
+  interpolateTemplate,
+} from './entity-op/index.js';
+export type {
+  EntityOpChrome,
+  EntityOpFamily,
+  EntityOpScope,
+  EntityOpConfirmRequest,
+  RunEntityOpArgs,
+} from './entity-op/index.js';

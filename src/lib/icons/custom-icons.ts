@@ -20,22 +20,21 @@
  *  same shape `COMPOSED_ICONS.overlay_nodes` already uses). */
 export type CustomIconNode = Array<[string, Record<string, string | number>]>;
 
-/** trash-arrow-up — "restore from deleted": the lucide `trash` bin minus
- *  its two inner verticals, the bottom edge split around x=12 with an
- *  8-unit gap (the `archive-arrow-up`/`square-arrow-*-enter` edge-interrupt
- *  construction), and the canonical lucide up-arrow (`m9 15 3-3 3 3`
- *  chevron + shaft) centered on it — the shaft lands exactly on the
- *  baseline, reading as the row coming back OUT of the bin. Name follows
- *  the upstream convention: lucide deprecated `archive-restore` in favour
- *  of `archive-arrow-up` — icon names describe the shape, tags the
- *  semantics. */
+/** trash-arrow-up — "restore from deleted": maintainer ericfennis' ALT-1
+ *  studio geometry, adopted geometry-exact after upstream review. The trash bin
+ *  keeps the canonical rim/handle with an interrupted right wall, while a
+ *  rotate-ccw-style circular restore arrow emerges from the lower-right
+ *  opening (`M11 12v4h4` arrowhead + arc). Maintainer decimals are
+ *  intentional author geometry, not grid drift. Name follows the upstream
+ *  convention: lucide deprecated `archive-restore` in favour of
+ *  `archive-arrow-up` — icon names describe the shape, tags the semantics. */
 export const TRASH_ARROW_UP_NODES: CustomIconNode = [
+  ['path', { d: 'M11 12v4h4' }],
+  ['path', { d: 'M12 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5 4.82 4.82 0 0 0-3.41 1.41L11 16' }],
+  ['path', { d: 'M19 6v3' }],
   ['path', { d: 'M3 6h18' }],
+  ['path', { d: 'M5 6v14a2 2 0 0 0 2 2h1.5' }],
   ['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
-  ['path', { d: 'M5 6v14a2 2 0 0 0 2 2h1' }],
-  ['path', { d: 'M19 6v14a2 2 0 0 1-2 2h-1' }],
-  ['path', { d: 'm9 15 3-3 3 3' }],
-  ['path', { d: 'M12 12v10' }],
 ];
 
 /** question-mark — the bare "?" glyph (arc + dot). Upstream lucide ships
@@ -50,36 +49,33 @@ export const QUESTION_MARK_NODES: CustomIconNode = [
 ];
 
 /** table-dictionary — the `table` construction (rect + header row + row
- *  divider) with the column split moved to x=10.5: 7.5u narrow `code`
- *  column / 10.5u wide `label` column ≈ 42/58 — the dict row anatomy
- *  (`table` splits 50/50 at x=12, `table-properties` 67/33 at x=15). The
- *  half-pixel coordinate is upstream-conformant — hundreds of lucide
- *  glyphs carry `.5` values. */
+ *  divider) with the integer T11 column split at x=11: 8u narrow `code`
+ *  column / 10u wide `label` column — the dict row anatomy. This is the
+ *  upstream remediation of the rejected off-grid x=10.5 construction. */
 export const TABLE_DICTIONARY_NODES: CustomIconNode = [
-  ['path', { d: 'M10.5 3v18' }],
+  ['path', { d: 'M9 3v18' }],
   ['rect', { width: 18, height: 18, x: 3, y: 3, rx: 2 }],
   ['path', { d: 'M3 9h18' }],
   ['path', { d: 'M3 15h18' }],
 ];
 
-/** list-dictionary — the dict rows DETACHED: the continuous grid of
- *  `table-dictionary` becomes three independent `h=4` rows at y=3/10/17
- *  (3px gaps, the only symmetric integer decomposition of the 18u field),
- *  each split into a code cell (`x3 w6`) and a label cell (`x12 w9`) with a
- *  real 3px column gap — 6/9 keeps the parent's exact 40/60 split while the
- *  uniform 3px gaps read "rows, not a table". Name follows the upstream
- *  `list-*` subject-qualifier family (`list-todo`, `list-music`): a list
- *  of dictionary entries — `table` would misdescribe the detached shape,
- *  `book-*` is a different vocabulary. All-integer coords. Submitted
- *  upstream as PR lucide-icons/lucide#5270. */
-export const LIST_DICTIONARY_NODES: CustomIconNode = [
-  ['rect', { x: 3, y: 3, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 3, width: 9, height: 4, rx: 1 }],
-  ['rect', { x: 3, y: 10, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 10, width: 9, height: 4, rx: 1 }],
-  ['rect', { x: 3, y: 17, width: 6, height: 4, rx: 1 }],
-  ['rect', { x: 12, y: 17, width: 9, height: 4, rx: 1 }],
+/** tables-dictionary — the plural dict-table construction in the upstream
+ *  `files`/`folders` language: the detailed 15×15 dictionary table sits
+ *  top-right (x7/y2, three equal 5u row bands, split at x=13.667 — the exact
+ *  T11-proportional scale), while a same-size rear table peeks out bottom-left
+ *  as an outer silhouette only. The 5u down-left offset keeps the plural
+ *  stack legible at small sizes without doubling the internal grid. Name
+ *  follows the upstream plural-element convention (`message-square` →
+ *  `messages-square`, `user-round` → `users-round`): `tables` is the
+ *  depicted plural element, `dictionary` the qualifier. */
+export const TABLES_DICTIONARY_NODES: CustomIconNode = [
+  ['path', { d: 'M12 2v15' }],
+  ['rect', { width: 15, height: 15, x: 7, y: 2, rx: 2 }],
+  ['path', { d: 'M7 7h15' }],
+  ['path', { d: 'M7 12h15' }],
+  ['path', { d: 'M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1' }],
 ];
+
 
 /** sequence-numeric-right — "1 › N →": an ordered progression from the
  *  first to the nth item — the numeric-sequencer glyph. The
@@ -93,17 +89,33 @@ export const LIST_DICTIONARY_NODES: CustomIconNode = [
  *  Name follows the shape-based upstream convention: subject
  *  (`sequence-numeric`) + direction qualifier (`-right`). */
 export const SEQUENCE_NUMERIC_RIGHT_NODES: CustomIconNode = [
-  ['path', { d: 'm3.5 6.5 1.5-1.5V10' }],
-  ['path', { d: 'm9.5 10 2.5-2.5-2.5-2.5' }],
+  ['path', { d: 'M3.5 6.5 5 5v5' }],
+  ['path', { d: 'M9.5 10 12 7.5 9.5 5' }],
   ['path', { d: 'M16 10V5l4.5 5V5' }],
   ['path', { d: 'M3 18h18' }],
   ['path', { d: 'm18 21 3-3-3-3' }],
+];
+
+/** folder-box — the upstream bottom-right composite construction: the exact
+ *  modern interrupted-folder outline already used by `folder-clock`, plus the
+ *  scan/file isometric cube reused without scaling and translated (+5,+4.5)
+ *  as the bottom-right modifier. The folder opening preserves the required
+ *  visual separation while the cube remains large enough to read at 16/24px.
+ *  Baked coordinates only — no transforms — so the tuple copies verbatim into
+ *  the lucide contribution payload. */
+export const FOLDER_BOX_NODES: CustomIconNode = [
+  ['path', { d: 'M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2' }],
+  ['path', { d: 'M12.264 13.752 17 16.5l4.737-2.748' }],
+  ['path', { d: 'M12.995 13.014a2 2 0 0 0-.995 1.73v3.516a2 2 0 0 0 .996 1.73l3 1.74a2 2 0 0 0 2.008 0l3-1.74A2 2 0 0 0 22 18.26v-3.517a2 2 0 0 0-.995-1.73l-3-1.742a2 2 0 0 0-1.892-.064z' }],
+  ['path', { d: 'M17 16.5V22' }],
 ];
 
 export const CUSTOM_ICONS: Partial<Record<string, CustomIconNode>> = {
   'trash-arrow-up': TRASH_ARROW_UP_NODES,
   'question-mark': QUESTION_MARK_NODES,
   'table-dictionary': TABLE_DICTIONARY_NODES,
-  'list-dictionary': LIST_DICTIONARY_NODES,
+  'tables-dictionary': TABLES_DICTIONARY_NODES,
+
   'sequence-numeric-right': SEQUENCE_NUMERIC_RIGHT_NODES,
+  'folder-box': FOLDER_BOX_NODES,
 };

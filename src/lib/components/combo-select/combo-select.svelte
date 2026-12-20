@@ -107,6 +107,12 @@
     /** display='detailed': option field rendered between label and
      *  secondary — small italic muted line (e.g. a translated description). */
     descriptionField?: string;
+    /** Option field carrying the human-language reason WHY the option is
+     *  disabled — rendered as a small italic muted line under the label/badge
+     *  when (and only when) the option is disabled. Display-agnostic: works in
+     *  default, badge and detailed rows. Never wire jargon — the reason is
+     *  end-user copy. */
+    disabledReasonField?: string;
     /**
      * Standard option template line toggles (the ICON + bold display name /
      * italic description / tech-name anatomy). All default ON — turning all
@@ -118,6 +124,8 @@
     showTechName?: boolean;
     /** The descriptionField value is an i18n key — translate via $t. */
     isDescriptionTranslated?: boolean;
+    /** The disabledReasonField value is an i18n key — translate via $t. */
+    isDisabledReasonTranslated?: boolean;
     /** The secondaryField value is an i18n key — translate via $t. */
     isSecondaryTranslated?: boolean;
     /**
@@ -316,10 +324,12 @@
     colorField = 'color',
     secondaryField,
     descriptionField,
+    disabledReasonField,
     showIcons = true,
     showDescription = true,
     showTechName = true,
     isDescriptionTranslated = false,
+    isDisabledReasonTranslated = false,
     isSecondaryTranslated = false,
     iconField,
     iconColorField,
@@ -1228,6 +1238,8 @@
         {:else if visibleOptions.length > 0}
           {#each renderedOptions as opt (opt.value)}
             {@const isDisabled = isOptionDisabled ? isOptionDisabled(opt.raw) : false}
+            {@const reasonRaw = isDisabled && disabledReasonField ? getByPath(opt.raw as Record<string, unknown>, disabledReasonField) : null}
+            {@const hasReason = reasonRaw != null && reasonRaw !== ''}
             {@const isSelected = mode === "single" ? (value as string) === opt.value : selectedValues.includes(opt.value)}
             {#if separatorBeforeField && (opt.raw as Record<string, unknown>)[separatorBeforeField]}
               <div class="mx-1 my-1 h-px bg-border" role="separator"></div>
@@ -1301,9 +1313,20 @@
                   {/if}
                   {#if display === 'badge'}
                     {@const c = badgeClassesFromToken(getByPath(opt.raw as Record<string, unknown>, colorField) as string ?? null)}
-                    <Badge class="shadow-none" style="background-color:{c.bgColor};color:{c.textColor};border-color:{c.borderColor};">
-                      {opt.label}
-                    </Badge>
+                    {#if hasReason}
+                      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <Badge class="shadow-none self-start" style="background-color:{c.bgColor};color:{c.textColor};border-color:{c.borderColor};">
+                          {opt.label}
+                        </Badge>
+                        <span class="text-xs italic text-muted-foreground">
+                          {isDisabledReasonTranslated ? $t(String(reasonRaw)) : String(reasonRaw)}
+                        </span>
+                      </div>
+                    {:else}
+                      <Badge class="shadow-none" style="background-color:{c.bgColor};color:{c.textColor};border-color:{c.borderColor};">
+                        {opt.label}
+                      </Badge>
+                    {/if}
                   {:else if display === 'detailed'}
                     {@const descRaw = showDescription && descriptionField ? getByPath(opt.raw as Record<string, unknown>, descriptionField) : null}
                     {@const hasDesc = descRaw != null && descRaw !== ''}
@@ -1322,9 +1345,23 @@
                           {isSecondaryTranslated ? $t(String(techRaw)) : String(techRaw)}
                         </span>
                       {/if}
+                      {#if hasReason}
+                        <span class="text-xs italic text-muted-foreground">
+                          {isDisabledReasonTranslated ? $t(String(reasonRaw)) : String(reasonRaw)}
+                        </span>
+                      {/if}
                     </div>
                   {:else}
-                    <span class={cn("flex-1 text-left", truncateFrom === 'start' ? 'truncate-start' : 'truncate')}>{opt.label}</span>
+                    {#if hasReason}
+                      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span class={cn("text-left", truncateFrom === 'start' ? 'truncate-start' : 'truncate')}>{opt.label}</span>
+                        <span class="text-xs italic text-muted-foreground">
+                          {isDisabledReasonTranslated ? $t(String(reasonRaw)) : String(reasonRaw)}
+                        </span>
+                      </div>
+                    {:else}
+                      <span class={cn("flex-1 text-left", truncateFrom === 'start' ? 'truncate-start' : 'truncate')}>{opt.label}</span>
+                    {/if}
                   {/if}
                 {/if}
               </div>

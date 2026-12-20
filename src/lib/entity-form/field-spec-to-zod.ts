@@ -70,6 +70,15 @@ export function fieldSpecToZod(
 		);
 	}
 	if (format === 'json' || pg === 'jsonb' || pg === 'json') {
+		// badge+json(b) — the column IS a value set with a declared closed
+		// vocabulary: the badge_multi control binds a STRING ARRAY directly
+		// (never a JSON text), and the shared predicate already validates
+		// array-valued badge columns element-wise.
+		if (type === 'badge' && col.badge?.values) {
+			let arr = z.array(z.string());
+			if (opts.required) arr = arr.min(1, { message: 'app.common.validation.required' });
+			return arr.superRefine((v, ctx) => emitIssues(col, v, ctx));
+		}
 		// The control binds a JSON string; the parsed value is checked by
 		// the shared predicate (json_schema + friends). Parsed at submit.
 		let s = z.string();

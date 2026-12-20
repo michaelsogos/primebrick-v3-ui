@@ -115,6 +115,11 @@
       "svelte": "./dist/ai/index.js",
       "default": "./dist/ai/index.js"
     },
+    "./ai/ai-worker": {
+      "types": "./dist/ai/ai-worker.d.ts",
+      "svelte": "./dist/ai/ai-worker.js",
+      "default": "./dist/ai/ai-worker.js"
+    },
     "./cache": {
       "types": "./dist/cache/etag-store.d.ts",
       "svelte": "./dist/cache/etag-store.js",
@@ -160,11 +165,16 @@
   },
   "files": [
     "dist/",
-    "vendor-map.json"
+    "vendor-map.json",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES.md",
+    "licensing-manifest.json",
+    "licensing-sbom.spdx.json",
+    "licenses/"
   ],
   "scripts": {
     "version:auto": "node scripts/version-sync.mjs",
-    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs",
+    "prebuild": "node scripts/version-sync.mjs && pnpm check:standards && pnpm extract-docs && pnpm generate:licenses",
     "build": "svelte-package && node scripts/fix-vendor-depth.mjs",
     "prepare": "svelte-package && node scripts/fix-vendor-depth.mjs",
     "test": "pnpm check:standards && vitest run",
@@ -172,7 +182,8 @@
     "check": "svelte-check --tsconfig tsconfig.json",
     "extract-docs": "node scripts/extract-component-docs.mjs",
     "check:standards": "bun ../primebrick-v3-sdk/tools/check-standards.ts src --profile=lib",
-    "check:types": "svelte-check --tsconfig tsconfig.json"
+    "check:types": "svelte-check --tsconfig tsconfig.json",
+    "generate:licenses": "bun ../primebrick-v3-sdk/tools/licensing/cli.ts --lockfile ../primebrick-workspace/pnpm-lock.yaml --importer ../primebrick-v3-ui --artifact npm-ui --node-modules ../primebrick-workspace/node_modules --out . && node -e \"require('node:fs').copyFileSync('THIRD-PARTY-NOTICES.md','NOTICE')\""
   },
   "peerDependencies": {
     "svelte": "^5.56.4"
@@ -188,6 +199,7 @@
     "@lezer/highlight": "1.2.5",
     "@lucide/svelte": "1.70.0",
     "@primebrick/core": "workspace:*",
+    "@shikijs/themes": "4.6.1",
     "bits-ui": "2.19.5",
     "clsx": "2.1.1",
     "codemirror": "6.0.2",
@@ -196,7 +208,9 @@
     "dompurify": "3.4.17",
     "esm-env": "1.2.2",
     "formsnap": "2.0.1",
+    "runed": "0.38.0",
     "shiki": "4.5.0",
+    "streamdown-svelte": "3.0.6",
     "sveltekit-superforms": "2.30.2",
     "tailwind-merge": "3.7.0",
     "tailwind-variants": "3.3.1",

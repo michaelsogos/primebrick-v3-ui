@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from "../../utils/index.js";
 	import { Popover as PopoverPrimitive } from '../../vendor/bits-ui.js';
-	import { overlayLayerHost } from '../../composables/overlay-layer.svelte.js';
+	import { discoverOverlayLayerHost } from '../../composables/overlay-layer.svelte.js';
 
 	let {
 		ref = $bindable(null),
@@ -22,10 +22,22 @@
 
 	/** Layer-relative portaling: inside a layer owner (sheet/dialog) the
 	 *  content portals into the owner's stacking context — the owner's layer
-	 *  decides, never the root z-scale. An explicit consumer `portalProps.to`
-	 *  always wins; outside any owner the body default is byte-identical. */
-	const layer = overlayLayerHost();
+	 *  decides, never the root z-scale. Discovery walks the DOM from the
+	 *  inline probe below — the one contract that crosses bundle boundaries
+	 *  (remote sheets cannot receive host Svelte context). An explicit
+	 *  consumer `portalProps.to` always wins; outside any owner the body
+	 *  default is byte-identical. */
+	let probeEl = $state<HTMLElement>();
+	let layerHost = $state<HTMLElement | null | undefined>(undefined);
+
+	$effect(() => {
+		if (probeEl) layerHost = discoverOverlayLayerHost(probeEl) ?? null;
+	});
+
+	const portalTarget = $derived(portalProps?.to ?? layerHost ?? undefined);
 </script>
+
+<span bind:this={probeEl} style="display:contents" data-slot="popover-layer-probe"></span>
 
 {#snippet content()}
 	<PopoverPrimitive.Content
@@ -41,10 +53,12 @@
 	/>
 {/snippet}
 
-{#if portal}
-	<PopoverPrimitive.Portal {...portalProps} to={portalProps?.to ?? layer?.host}>
+{#if layerHost !== undefined}
+	{#if portal}
+		<PopoverPrimitive.Portal {...portalProps} to={portalTarget}>
+			{@render content()}
+		</PopoverPrimitive.Portal>
+	{:else}
 		{@render content()}
-	</PopoverPrimitive.Portal>
-{:else}
-	{@render content()}
+	{/if}
 {/if}

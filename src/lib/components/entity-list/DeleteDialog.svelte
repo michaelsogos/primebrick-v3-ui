@@ -105,6 +105,7 @@
       class="hover:scale-105 transition-all"
       onclick={onConfirm}
       disabled={isDeleting || confirmDisabled === true}
+      data-testid="entity-op-confirm"
     >
       {#if isDeleting}
         {$t(chrome?.busy_key ?? 'app.common.deleting')}
