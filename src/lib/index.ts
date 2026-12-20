@@ -21,6 +21,10 @@ export type { SparklineBucket, SparklineSeries } from './components/SparklineBar
 // Sheet primitive — the bits-ui Dialog-based surface the sheet engine and
 // remote sheet consumers share (`import { Sheet } from '@primebrick/ui'` →
 // `<Sheet.Root>`/`<Sheet.Content>`/…).
+// Tree-view primitive — vendored shadcn-svelte-extras file-tree (user-ratified
+// explorer candidate): Root/Folder/File composition, open-bindable for lazy branches.
+export * as TreeView from './components/tree-view/index.js';
+
 export * as Sheet from './components/sheet/index.js';
 export { default as SheetPanelLayout } from './components/sheet/SheetPanelLayout.svelte';
 export { default as SheetPanelFooter } from './components/sheet/SheetPanelFooter.svelte';
