@@ -25,6 +25,12 @@ export type { SparklineBucket, SparklineSeries } from './components/SparklineBar
 // explorer candidate): Root/Folder/File composition, open-bindable for lazy branches.
 export * as TreeView from './components/tree-view/index.js';
 
+// Stepper primitive — the guided-flow rail (vendored-adapted more-shadcn-svelte,
+// MIT): Wizard is the declarative arch component (steps prop + per-step content
+// snippet — the package can never know what a step IS), Root/Item/… the
+// composition primitives for custom rails.
+export * as Stepper from './components/stepper/index.js';
+
 export * as Sheet from './components/sheet/index.js';
 export { default as SheetPanelLayout } from './components/sheet/SheetPanelLayout.svelte';
 export { default as SheetPanelFooter } from './components/sheet/SheetPanelFooter.svelte';

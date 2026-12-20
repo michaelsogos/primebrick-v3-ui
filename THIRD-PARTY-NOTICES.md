@@ -6,7 +6,16 @@ PrimeBrick is MIT-licensed open source. The third-party components listed below 
 
 ## Optional platform-specific packages
 
-Optional packages constrained to specific operating systems or CPU architectures are selected by the consuming platform at install time. Because this artifact is platform-neutral, 25 optional platform-specific dependency roots — and dependencies reachable only through them — are not listed as part of the artifact-independent closure. Each selected package carries its own npm license metadata and license files.
+Optional packages constrained to specific operating systems or CPU architectures are selected by the consuming platform at install time. Because this artifact is platform-neutral, 78 optional platform-specific dependency roots — and dependencies reachable only through them — are not listed as part of the artifact-independent closure. Each selected package carries its own npm license metadata and license files.
+
+## Copyleft-licensed components and source directions
+
+### lightningcss@1.33.0 — MPL-2.0
+
+This component is used unmodified. Its license permits use and redistribution within this MIT-licensed product under the conditions of the license text included in `licenses/`.
+
+Corresponding source (exact versions):
+- https://github.com/parcel-bundler/lightningcss
 
 ## License elections for dual-licensed components
 
@@ -58,6 +67,9 @@ Optional packages constrained to specific operating systems or CPU architectures
 | @lucide/svelte@1.70.0 | ISC | permissive |
 | @marijn/find-cluster-break@1.0.4 | MIT | permissive |
 | @mermaid-js/parser@1.2.0 | MIT | permissive |
+| @opentelemetry/api@1.9.1 | Apache-2.0 | permissive |
+| @oxc-project/types@0.154.0 | MIT | permissive |
+| @polka/url@1.0.0-next.29 | MIT | permissive |
 | @poppinss/macroable@1.1.2 | MIT | permissive |
 | @protobufjs/aspromise@1.1.2 | BSD-3-Clause | permissive |
 | @protobufjs/base64@1.1.2 | BSD-3-Clause | permissive |
@@ -68,6 +80,7 @@ Optional packages constrained to specific operating systems or CPU architectures
 | @protobufjs/path@1.1.2 | BSD-3-Clause | permissive |
 | @protobufjs/pool@1.1.0 | BSD-3-Clause | permissive |
 | @protobufjs/utf8@1.1.2 | BSD-3-Clause | permissive |
+| @rolldown/pluginutils@1.0.1 | MIT | permissive |
 | @shikijs/core@3.23.0 | MIT | permissive |
 | @shikijs/core@4.5.0 | MIT | permissive |
 | @shikijs/engine-javascript@3.23.0 | MIT | permissive |
@@ -92,7 +105,10 @@ Optional packages constrained to specific operating systems or CPU architectures
 | @streamdown-svelte/plugin-core@1.0.0 | MIT | permissive |
 | @streamdown-svelte/remend@1.3.0 | Apache-2.0 | permissive |
 | @sveltejs/acorn-typescript@1.0.13 | MIT | permissive |
+| @sveltejs/kit@2.69.2 | MIT | permissive |
+| @sveltejs/vite-plugin-svelte@7.3.1 | MIT | permissive |
 | @swc/helpers@0.5.23 | Apache-2.0 | permissive |
+| @types/cookie@0.6.0 | MIT | permissive |
 | @types/d3-array@3.2.2 | MIT | permissive |
 | @types/d3-axis@3.0.6 | MIT | permissive |
 | @types/d3-brush@3.0.6 | MIT | permissive |
@@ -133,6 +149,7 @@ Optional packages constrained to specific operating systems or CPU architectures
 | @types/mdast@4.0.4 | MIT | permissive |
 | @types/ms@2.1.0 | MIT | permissive |
 | @types/node@24.13.3 | MIT | permissive |
+| @types/node@24.19.4 | MIT | permissive |
 | @types/trusted-types@2.0.7 | MIT | permissive |
 | @types/unist@3.0.3 | MIT | permissive |
 | @types/validator@13.15.10 | MIT | permissive |
@@ -165,6 +182,7 @@ Optional packages constrained to specific operating systems or CPU architectures
 | comma-separated-tokens@2.0.3 | MIT | permissive |
 | commander@7.2.0 | MIT | permissive |
 | commander@8.3.0 | MIT | permissive |
+| cookie@0.6.0 | MIT | permissive |
 | cose-base@1.0.3 | MIT | permissive |
 | cose-base@2.2.0 | MIT | permissive |
 | crelt@1.0.7 | MIT | permissive |
@@ -212,6 +230,7 @@ Optional packages constrained to specific operating systems or CPU architectures
 | dayjs@1.11.21 | MIT | permissive |
 | debug@4.4.3 | MIT | permissive |
 | decode-named-character-reference@1.3.0 | MIT | permissive |
+| deepmerge@4.3.1 | MIT | permissive |
 | define-data-property@1.1.4 | MIT | permissive |
 | define-properties@1.2.1 | MIT | permissive |
 | delaunator@5.1.0 | ISC | permissive |
@@ -227,12 +246,14 @@ Optional packages constrained to specific operating systems or CPU architectures
 | es-define-property@1.0.1 | MIT | permissive |
 | es-errors@1.3.0 | MIT | permissive |
 | es-toolkit@1.49.0 | MIT | permissive |
+| esbuild@0.28.2 | MIT | permissive |
 | escape-string-regexp@4.0.0 | MIT | permissive |
 | escape-string-regexp@5.0.0 | MIT | permissive |
 | esm-env@1.2.2 | MIT | permissive |
 | esrap@2.4.0 | MIT | permissive |
 | extend@3.0.2 | MIT | permissive |
 | fast-check@3.23.2 | MIT | permissive |
+| fdir@6.5.0 | MIT | permissive |
 | flatbuffers@25.9.23 | Apache-2.0 | permissive |
 | formsnap@2.0.1 | MIT | permissive |
 | get-east-asian-width@1.7.0 | MIT | permissive |
@@ -262,21 +283,25 @@ Optional packages constrained to specific operating systems or CPU architectures
 | internmap@2.0.3 | ISC | permissive |
 | is-plain-obj@4.1.0 | MIT | permissive |
 | is-reference@3.0.3 | MIT | permissive |
+| jiti@2.7.0 | MIT | permissive |
 | joi@17.13.4 | BSD-3-Clause | permissive |
 | json-bigint@1.0.0 | MIT | permissive |
 | json-schema-to-ts@3.1.1 | MIT | permissive |
 | jsonc-parser@3.3.1 | MIT | permissive |
 | katex@0.16.47 | MIT | permissive |
 | khroma@2.1.0 | MIT | permissive |
+| kleur@4.1.5 | MIT | permissive |
 | layout-base@1.0.2 | MIT | permissive |
 | layout-base@2.0.1 | MIT | permissive |
 | libphonenumber-js@1.13.15 | MIT | permissive |
+| lightningcss@1.33.0 | MPL-2.0 | weak-copyleft |
 | locate-character@3.0.0 | MIT | permissive |
 | lodash-es@4.18.1 | MIT | permissive |
 | long@5.3.2 | Apache-2.0 | permissive |
 | longest-streak@3.1.0 | MIT | permissive |
 | lz-string@1.5.0 | MIT | permissive |
 | magic-string@0.30.21 | MIT | permissive |
+| magic-string@1.4.3 | MIT | permissive |
 | markdown-table@3.0.4 | MIT | permissive |
 | marked@16.4.2 | MIT | permissive |
 | matcher@4.0.0 | MIT | permissive |
@@ -330,9 +355,12 @@ Optional packages constrained to specific operating systems or CPU architectures
 | micromark-util-symbol@2.0.1 | MIT | permissive |
 | micromark-util-types@2.0.2 | MIT | permissive |
 | micromark@4.0.2 | MIT | permissive |
+| mrmime@2.0.1 | MIT | permissive |
 | ms@2.1.3 | MIT | permissive |
+| nanoid@3.3.20 | MIT | permissive |
 | normalize-url@8.1.1 | MIT | permissive |
 | object-keys@1.1.1 | MIT | permissive |
+| obug@2.2.1 | MIT | permissive |
 | oniguruma-parser@0.12.2 | MIT | permissive |
 | oniguruma-to-es@4.3.6 | MIT | permissive |
 | onnxruntime-common@1.30.0 | MIT | permissive |
@@ -343,9 +371,12 @@ Optional packages constrained to specific operating systems or CPU architectures
 | parse5@7.3.0 | MIT | permissive |
 | parse5@8.1.1 | MIT | permissive |
 | path-data-parser@0.1.0 | MIT | permissive |
+| picocolors@1.1.1 | ISC | permissive |
+| picomatch@4.0.7 | MIT | permissive |
 | platform@1.3.6 | MIT | permissive |
 | points-on-curve@0.2.0 | MIT | permissive |
 | points-on-path@0.2.1 | MIT | permissive |
+| postcss@8.5.31 | MIT | permissive |
 | property-expr@2.0.6 | MIT | permissive |
 | property-information@7.2.0 | MIT | permissive |
 | protobufjs@7.6.6 | BSD-3-Clause | permissive |
@@ -366,6 +397,7 @@ Optional packages constrained to specific operating systems or CPU architectures
 | remark-rehype@11.1.2 | MIT | permissive |
 | remark-stringify@11.0.0 | MIT | permissive |
 | robust-predicates@3.0.3 | Unlicense | permissive |
+| rolldown@1.2.14 | MIT | permissive |
 | roughjs@4.6.6 | MIT | permissive |
 | runed@0.35.1 | MIT | permissive |
 | runed@0.38.0 | MIT | permissive |
@@ -373,9 +405,12 @@ Optional packages constrained to specific operating systems or CPU architectures
 | safer-buffer@2.1.2 | MIT | permissive |
 | semver@7.8.5 | ISC | permissive |
 | serialize-error@8.1.0 | MIT | permissive |
+| set-cookie-parser@3.1.1 | MIT | permissive |
 | sharp@0.35.5 | Apache-2.0 | permissive |
 | shiki@3.23.0 | MIT | permissive |
 | shiki@4.5.0 | MIT | permissive |
+| sirv@3.0.2 | MIT | permissive |
+| source-map-js@1.2.2 | BSD-3-Clause | permissive |
 | space-separated-tokens@2.0.2 | MIT | permissive |
 | streamdown-svelte@3.0.6 | Apache-2.0 | permissive |
 | stringify-entities@4.0.4 | MIT | permissive |
@@ -393,18 +428,22 @@ Optional packages constrained to specific operating systems or CPU architectures
 | tailwindcss@4.3.3 | MIT | permissive |
 | tiny-case@1.0.3 | MIT | permissive |
 | tinyexec@1.2.4 | MIT | permissive |
+| tinyglobby@0.2.17 | MIT | permissive |
 | toposort@2.0.2 | MIT | permissive |
+| totalist@3.0.1 | MIT | permissive |
 | trim-lines@3.0.1 | MIT | permissive |
 | trough@2.2.0 | MIT | permissive |
 | ts-algebra@2.0.0 | MIT | permissive |
 | ts-dedent@2.3.0 | MIT | permissive |
 | ts-deepmerge@8.0.0 | ISC | permissive |
 | tslib@2.8.1 | 0BSD | permissive |
+| tsx@4.23.15 | MIT | permissive |
 | type-fest@0.20.2 | MIT | permissive |
 | type-fest@2.19.0 | MIT | permissive |
 | typebox@1.3.4 | MIT | permissive |
 | typescript@6.0.3 | Apache-2.0 | permissive |
 | undici-types@7.18.2 | MIT | permissive |
+| undici-types@7.24.6 | MIT | permissive |
 | unified@11.0.5 | MIT | permissive |
 | unist-util-is@6.0.1 | MIT | permissive |
 | unist-util-position@5.0.0 | MIT | permissive |
@@ -420,12 +459,15 @@ Optional packages constrained to specific operating systems or CPU architectures
 | vfile-location@5.0.3 | MIT | permissive |
 | vfile-message@4.0.3 | MIT | permissive |
 | vfile@6.0.3 | MIT | permissive |
+| vite@8.3.4 | MIT | permissive |
+| vitefu@1.1.3 | MIT | permissive |
 | vscode-json-languageservice@5.7.2 | MIT | permissive |
 | vscode-languageserver-textdocument@1.0.15 | MIT | permissive |
 | vscode-languageserver-types@3.18.3 | MIT | permissive |
 | vscode-uri@3.2.0 | MIT | permissive |
 | w3c-keyname@2.2.8 | MIT | permissive |
 | web-namespaces@2.0.1 | MIT | permissive |
+| yaml@2.9.0 | ISC | permissive |
 | yup@1.7.1 | MIT | permissive |
 | zimmerframe@1.1.4 | MIT | permissive |
 | zod-v3-to-json-schema@4.0.0 | ISC | permissive |
@@ -441,4 +483,5 @@ The following license texts accompany this distribution in `licenses/`:
 - BSD-3-Clause license text → `licenses/BSD-3-Clause.txt`
 - ISC license text → `licenses/ISC.txt`
 - MIT license text → `licenses/MIT.txt`
+- MPL-2.0 license text → `licenses/MPL-2.0.txt`
 - Unlicense license text → `licenses/Unlicense.txt`
