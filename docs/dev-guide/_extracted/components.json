@@ -33555,7 +33555,7 @@
           "column": 0
         },
         "end": {
-          "line": 38,
+          "line": 69,
           "column": 0
         }
       },
@@ -33660,11 +33660,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 33,
+              "line": 64,
               "column": 4
             },
             "end": {
-              "line": 33,
+              "line": 64,
               "column": 26
             }
           }
@@ -33675,12 +33675,12 @@
           "slot_props": "{\n  name: any;\n  open: boolean;\n}",
           "source": {
             "start": {
-              "line": 21,
-              "column": 3
+              "line": 50,
+              "column": 5
             },
             "end": {
-              "line": 21,
-              "column": 33
+              "line": 50,
+              "column": 35
             }
           }
         }
