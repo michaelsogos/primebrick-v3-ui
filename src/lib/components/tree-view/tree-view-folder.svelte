@@ -4,9 +4,11 @@
 	//  - CHEVRON carries the open/closed state (Windows-Explorer chrome, user-
 	//    ratified 2026-12-23): no vertical guide lines anywhere, the folder
 	//    glyph stays static — chevron-right rotated 90° when open
-	//  - the chevron is the collapse hit-target: click toggles expansion and
-	//    NEVER selects (stopPropagation before the row gesture); the row
-	//    click stays select+expand, never collapse
+	//  - round-6 semantics: the toggle lives on the WHOLE row — chevron glyph
+	//    included, it is pure decoration inside the row button, never a
+	//    stopPropagation carve-out (svelte delegation voids it anyway —
+	//    measured 2026-12-23). Every click toggles expansion exactly once AND
+	//    fires the consumer select/filter — no exceptions
 	//  - no border-l / w-px guide lines in the content — hierarchy reads
 	//    through indentation alone (compressed pl-3 per level)
 	//  - bigger icons (size-5 = 20px default, user ratification "icons were
@@ -72,19 +74,11 @@
 					}
 				}}
 			>
-				{#if onclick && children}
-					<!-- the chevron is a pointer sub-target of the row button: the row owns the keyboard semantics, the chevron only refines the pointer hit (collapse must never select); it exists ONLY when the node carries expandable content — a leaf folder never fakes affordance (Windows semantics) -->
-					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<span
-						class="flex shrink-0 place-items-center"
-						onclick={(e) => {
-							e.stopPropagation();
-							open = !open;
-						}}
-					>
-						<ChevronRight class={chevronClass} />
-					</span>
-				{:else if children}
+				{#if children}
+					<!-- the chevron exists ONLY when the node carries expandable
+					     content — a leaf folder never fakes affordance (Windows
+					     semantics, round-6). It is pure decoration: the row button
+					     owns the single toggle+filter gesture, pointer and keyboard. -->
 					<ChevronRight class={chevronClass} />
 				{/if}
 				{#if icon}
