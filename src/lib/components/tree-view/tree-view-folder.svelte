@@ -51,17 +51,21 @@
 				title={name}
 				class={cn('flex min-w-0 place-items-center gap-1', className)}
 				onclick={(e) => {
-					if (onclick) {
-						open = true;
-						onclick(e);
-					} else {
-						props.onclick?.(e);
-					}
+					// round-6 ratification: the toggle lives on the WHOLE item —
+					// the native collapsible gesture fires first (open<->closed,
+					// collapse included), then the consumer select/filter fires
+					// at EVERY click, even the collapsing one. The native toggle
+					// exists ONLY when the node carries expandable content: a
+					// leaf row never flips aria-expanded or the folder glyph
+					// over an empty content region — the same no-fake-affordance
+					// contract as the chevron
+					if (children) props.onclick?.(e);
+					onclick?.(e);
 				}}
 				onkeydown={(e) => {
 					if (onclick && (e.key === ' ' || e.key === 'Enter')) {
 						e.preventDefault();
-						open = true;
+						if (children) open = !open;
 						onclick(e as unknown as MouseEvent);
 					} else {
 						props.onkeydown?.(e);
