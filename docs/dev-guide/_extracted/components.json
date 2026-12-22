@@ -33407,7 +33407,7 @@
           "column": 0
         },
         "end": {
-          "line": 18,
+          "line": 20,
           "column": 0
         }
       },
@@ -33425,11 +33425,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 9,
               "column": 7
             },
             "end": {
-              "line": 7,
+              "line": 9,
               "column": 11
             }
           }
@@ -33452,11 +33452,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 9,
               "column": 19
             },
             "end": {
-              "line": 7,
+              "line": 9,
               "column": 34
             }
           }
@@ -33473,11 +33473,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 7,
+              "line": 9,
               "column": 36
             },
             "end": {
-              "line": 7,
+              "line": 9,
               "column": 52
             }
           }
@@ -33491,11 +33491,11 @@
           "slot_props": "{ name: any }",
           "source": {
             "start": {
-              "line": 12,
+              "line": 14,
               "column": 2
             },
             "end": {
-              "line": 12,
+              "line": 14,
               "column": 26
             }
           }
@@ -33517,11 +33517,11 @@
           "message": "Prop \"name\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 7,
+              "line": 9,
               "column": 7
             },
             "end": {
-              "line": 7,
+              "line": 9,
               "column": 11
             }
           }
@@ -33533,11 +33533,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 7,
+              "line": 9,
               "column": 36
             },
             "end": {
-              "line": 7,
+              "line": 9,
               "column": 52
             }
           }
@@ -33555,7 +33555,7 @@
           "column": 0
         },
         "end": {
-          "line": 69,
+          "line": 93,
           "column": 0
         }
       },
@@ -33573,11 +33573,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 9,
+              "line": 20,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 20,
               "column": 6
             }
           }
@@ -33601,11 +33601,11 @@
           "reactive": true,
           "source": {
             "start": {
-              "line": 10,
+              "line": 21,
               "column": 2
             },
             "end": {
-              "line": 10,
+              "line": 21,
               "column": 24
             }
           }
@@ -33622,11 +33622,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 11,
+              "line": 22,
               "column": 2
             },
             "end": {
-              "line": 11,
+              "line": 22,
               "column": 18
             }
           }
@@ -33642,11 +33642,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 13,
+              "line": 24,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 24,
               "column": 9
             }
           }
@@ -33660,12 +33660,12 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 64,
-              "column": 4
+              "line": 89,
+              "column": 3
             },
             "end": {
-              "line": 64,
-              "column": 26
+              "line": 89,
+              "column": 25
             }
           }
         },
@@ -33675,11 +33675,11 @@
           "slot_props": "{\n  name: any;\n  open: boolean;\n}",
           "source": {
             "start": {
-              "line": 50,
+              "line": 77,
               "column": 5
             },
             "end": {
-              "line": 50,
+              "line": 77,
               "column": 35
             }
           }
@@ -33697,11 +33697,11 @@
           "message": "Prop \"name\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 9,
+              "line": 20,
               "column": 2
             },
             "end": {
-              "line": 9,
+              "line": 20,
               "column": 6
             }
           }
@@ -33713,11 +33713,11 @@
           "message": "Prop \"class\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 11,
+              "line": 22,
               "column": 2
             },
             "end": {
-              "line": 11,
+              "line": 22,
               "column": 18
             }
           }
@@ -33729,11 +33729,11 @@
           "message": "Prop \"onclick\" type could not be inferred; falling back to \"any\".",
           "source": {
             "start": {
-              "line": 13,
+              "line": 24,
               "column": 2
             },
             "end": {
-              "line": 13,
+              "line": 24,
               "column": 9
             }
           }
