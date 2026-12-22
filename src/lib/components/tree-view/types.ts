@@ -13,6 +13,10 @@ export type TreeViewFolderProps = WithChildren<{
 	/** Forwarded to the trigger — primebrick adaptation for select-on-click
 	 *  tree semantics (the explorer filter-controller gesture). */
 	onclick?: (e: MouseEvent) => void;
+	/** Selection state — primebrick adaptation: the chevron of a SELECTED and
+	 *  OPEN row wears the foreground emphasis like the text (user ratification
+	 *  2026-12-23: "la chevron deve essere black o bold come il testo"). */
+	selected?: boolean;
 }>;
 
 export type TreeViewFilePropsWithoutHTML = WithChildren<{

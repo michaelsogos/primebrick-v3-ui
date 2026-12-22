@@ -33555,7 +33555,7 @@
           "column": 0
         },
         "end": {
-          "line": 93,
+          "line": 103,
           "column": 0
         }
       },
@@ -33650,6 +33650,33 @@
               "column": 9
             }
           }
+        },
+        {
+          "name": "selected",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "default",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 25,
+              "column": 2
+            },
+            "end": {
+              "line": 25,
+              "column": 18
+            }
+          }
         }
       ],
       "moduleExports": [],
@@ -33660,11 +33687,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 89,
+              "line": 99,
               "column": 3
             },
             "end": {
-              "line": 89,
+              "line": 99,
               "column": 25
             }
           }
@@ -33675,11 +33702,11 @@
           "slot_props": "{\n  name: any;\n  open: boolean;\n}",
           "source": {
             "start": {
-              "line": 77,
+              "line": 87,
               "column": 5
             },
             "end": {
-              "line": 77,
+              "line": 87,
               "column": 35
             }
           }

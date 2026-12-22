@@ -22,8 +22,18 @@
 		class: className,
 		icon,
 		onclick,
+		selected = false,
 		children
 	}: TreeViewFolderProps = $props();
+
+	// the chevron emphasis — selected AND open rows carry it in foreground
+	// with a bolder stroke, exactly like the selected text (user ratification);
+	// every other state stays muted chrome
+	const chevronClass = $derived(
+		selected && open
+			? 'size-4 shrink-0 text-foreground stroke-[2.5] transition-transform rotate-90'
+			: cn('size-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-90'),
+	);
 </script>
 
 <Collapsible.Root bind:open>
@@ -68,10 +78,10 @@
 							open = !open;
 						}}
 					>
-						<ChevronRight class={cn('size-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-90')} />
+						<ChevronRight class={chevronClass} />
 					</span>
 				{:else if children}
-					<ChevronRight class={cn('size-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-90')} />
+					<ChevronRight class={chevronClass} />
 				{/if}
 				{#if icon}
 					{@render icon({ name, open })}
