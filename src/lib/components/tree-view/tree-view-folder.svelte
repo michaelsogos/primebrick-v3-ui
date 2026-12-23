@@ -80,6 +80,13 @@
 					     semantics, round-6). It is pure decoration: the row button
 					     owns the single toggle+filter gesture, pointer and keyboard. -->
 					<ChevronRight class={chevronClass} />
+				{:else}
+					<!-- alignment contract (round-7, user verbatim): a leaf row
+					     RESERVES the chevron slot — an invisible spacer with the
+					     exact chevron box (size-4 shrink-0 inside the same gap-1
+					     flex) — so names align at equal depth regardless of the
+					     chevron. Never a visible glyph: no fake affordance stands. -->
+					<span class="size-4 shrink-0" aria-hidden="true"></span>
 				{/if}
 				{#if icon}
 					{@render icon({ name, open })}
