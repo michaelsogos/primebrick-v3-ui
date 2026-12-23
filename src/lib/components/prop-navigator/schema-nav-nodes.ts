@@ -131,7 +131,7 @@ export function metaColumnIcon(
 ): string {
 	return (
 		col.icon ??
-		(col.options_source ? OPTIONS_SOURCE_TYPE_ICONS[col.options_source] : undefined) ??
+		(typeof col.options_source === "string" ? OPTIONS_SOURCE_TYPE_ICONS[col.options_source] : undefined) ??
 		schemaTypeIcon(columnSchemaLeaf(col))._icon
 	);
 }

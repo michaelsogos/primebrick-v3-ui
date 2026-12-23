@@ -26,7 +26,7 @@
   import { cn, type WithElementRef } from '../../utils/index.js';
   import type { Snippet } from 'svelte';
   import { RefreshButton } from '../refresh-button/index.js';
-  import ToolbarDivider from './toolbar-divider.svelte';
+  import { Divider } from '../divider/index.js';
 
   let {
     ref = $bindable(null),
@@ -119,14 +119,14 @@
 
     {#each groups as group, i (i)}
       {#if children || i > 0}
-        <ToolbarDivider />
+        <Divider />
       {/if}
       {@render group()}
     {/each}
 
     {#if refresh}
       {#if children || groups.length > 0}
-        <ToolbarDivider />
+        <Divider />
       {/if}
       <RefreshButton
         onclick={refresh.onclick}
@@ -137,7 +137,7 @@
 
     {#if primary}
       {#if children || groups.length > 0 || refresh}
-        <ToolbarDivider />
+        <Divider />
       {/if}
       {@render primary()}
     {/if}

@@ -22,6 +22,10 @@ writes generated artifacts     docs land on main         SHA drift → sync → 
    artifacts via `prebuild` — never run extract/generate scripts "to be safe";
    running a normal build IS the regeneration. Commit the regenerated
    artifacts together with the code change (they are part of the diff).
+   For library repos this is the same full-build boundary documented in
+   [`dev-server.md`](./dev-server.md): there is no dist watch mode. If a
+   build exposes unexpected tracked regeneration drift, stop and repair it
+   on a governed branch; never discard it silently.
    - Libraries (dal, sdk, fe, decimal): `extract-docs` → TypeDoc/sveld →
      `docs/dev-guide/_extracted/*.json` + rendered `api-reference.mdx`.
    - Services (BE, US/*): `generate:docs` → `docs/user-guide/generated/*.mdx`

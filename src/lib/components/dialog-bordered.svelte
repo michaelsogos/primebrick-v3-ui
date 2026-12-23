@@ -17,6 +17,7 @@
 	let {
 		open = $bindable(),
 		onOpenChange,
+		onOpenChangeComplete,
 		severity = 'primary',
 		tone = '',
 		showCloseButton = true,
@@ -26,6 +27,11 @@
 	}: {
 		open?: boolean;
 		onOpenChange?: (open: boolean) => void;
+		/** bits-ui completion callback — fires AFTER the enter/exit animation
+		 *  fully settles. THE canonical teardown hook for conditionally-mounted
+		 *  dialogs: clearing the mount state here (never at the click) lets the
+		 *  exit animation play completely before destruction. */
+		onOpenChangeComplete?: (open: boolean) => void;
 		severity?: DialogSeverity;
 		tone?: DialogTone;
 		showCloseButton?: boolean;
@@ -77,7 +83,7 @@
 	const isSoft = $derived(tone === 'soft');
 </script>
 
-<Dialog.Root {open} onOpenChange={(e) => { open = e; onOpenChange?.(e); }}>
+<Dialog.Root {open} onOpenChange={(e) => { open = e; onOpenChange?.(e); }} {onOpenChangeComplete}>
 	{#if isSoft}
 		<!-- tone="soft": full-around gradient border on Dialog.Content (no top strip) -->
 		<Dialog.Content

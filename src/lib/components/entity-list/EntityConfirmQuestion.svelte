@@ -50,4 +50,4 @@
   });
 </script>
 
-{segments.pre}<span class="font-semibold">{entityDefinite}</span>{segments.mid}{#if recordName}&nbsp;<em class="font-semibold">"{recordName}"</em>{/if}{segments.post}
+{segments.pre}<span class="font-semibold">{entityDefinite}</span>{segments.mid}{#if recordName}&nbsp;<em class="font-semibold [overflow-wrap:anywhere]">"{recordName}"</em>{/if}{segments.post}
