@@ -3,9 +3,9 @@
   "platform": "any",
   "generator": "@primebrick/licensing-engine",
   "counts": {
-    "total": 446,
+    "total": 447,
     "families": {
-      "permissive": 445,
+      "permissive": 446,
       "weak-copyleft": 1
     }
   },
@@ -116,103 +116,103 @@
     },
     {
       "name": "@img/sharp-darwin-arm64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-darwin-x64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-freebsd-wasm32",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-libvips-darwin-arm64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-darwin-x64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-arm",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-arm64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-ppc64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-riscv64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-s390x",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linux-x64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linuxmusl-arm64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-libvips-linuxmusl-x64",
-      "version": "1.3.4"
+      "version": "1.3.5"
     },
     {
       "name": "@img/sharp-linux-arm",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linux-arm64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linux-ppc64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linux-riscv64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linux-s390x",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linux-x64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linuxmusl-arm64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-linuxmusl-x64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-webcontainers-wasm32",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-win32-arm64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-win32-ia32",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@img/sharp-win32-x64",
-      "version": "0.35.5"
+      "version": "0.35.6"
     },
     {
       "name": "@rolldown/binding-android-arm-eabi",
@@ -6350,6 +6350,22 @@
       ]
     },
     {
+      "packageKey": "semver@7.8.6",
+      "name": "semver",
+      "version": "7.8.6",
+      "licenseDeclared": "ISC",
+      "licenseConcluded": "ISC",
+      "family": "permissive",
+      "overlay": false,
+      "resolution": "declared",
+      "copyright": "Copyright (c) Isaac Z. Schlueter and Contributors",
+      "upstreamUrl": "https://github.com/npm/node-semver",
+      "obligations": [
+        "notice",
+        "license-text"
+      ]
+    },
+    {
       "packageKey": "serialize-error@8.1.0",
       "name": "serialize-error",
       "version": "8.1.0",
@@ -6382,9 +6398,9 @@
       ]
     },
     {
-      "packageKey": "sharp@0.35.5",
+      "packageKey": "sharp@0.35.6",
       "name": "sharp",
-      "version": "0.35.5",
+      "version": "0.35.6",
       "licenseDeclared": "Apache-2.0",
       "licenseConcluded": "Apache-2.0",
       "family": "permissive",

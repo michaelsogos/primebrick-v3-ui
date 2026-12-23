@@ -3405,6 +3405,15 @@
       "copyrightText": "Copyright (c) Isaac Z. Schlueter and Contributors"
     },
     {
+      "SPDXID": "SPDXRef-Package-semver-7.8.6",
+      "name": "semver",
+      "versionInfo": "7.8.6",
+      "downloadLocation": "https://github.com/npm/node-semver",
+      "licenseConcluded": "ISC",
+      "licenseDeclared": "ISC",
+      "copyrightText": "Copyright (c) Isaac Z. Schlueter and Contributors"
+    },
+    {
       "SPDXID": "SPDXRef-Package-serialize-error-8.1.0",
       "name": "serialize-error",
       "versionInfo": "8.1.0",
@@ -3423,9 +3432,9 @@
       "copyrightText": "Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/)"
     },
     {
-      "SPDXID": "SPDXRef-Package-sharp-0.35.5",
+      "SPDXID": "SPDXRef-Package-sharp-0.35.6",
       "name": "sharp",
-      "versionInfo": "0.35.5",
+      "versionInfo": "0.35.6",
       "downloadLocation": "https://sharp.pixelplumbing.com",
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",

@@ -404,9 +404,10 @@ Corresponding source (exact versions):
 | rw@1.3.3 | BSD-3-Clause | permissive |
 | safer-buffer@2.1.2 | MIT | permissive |
 | semver@7.8.5 | ISC | permissive |
+| semver@7.8.6 | ISC | permissive |
 | serialize-error@8.1.0 | MIT | permissive |
 | set-cookie-parser@3.1.1 | MIT | permissive |
-| sharp@0.35.5 | Apache-2.0 | permissive |
+| sharp@0.35.6 | Apache-2.0 | permissive |
 | shiki@3.23.0 | MIT | permissive |
 | shiki@4.5.0 | MIT | permissive |
 | sirv@3.0.2 | MIT | permissive |
