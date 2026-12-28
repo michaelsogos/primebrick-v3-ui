@@ -91,14 +91,9 @@
 				{#if icon}
 					{@render icon({ name, open })}
 				{:else if open}
-					<!-- filled colored folders (user verbatim 2026-12-28: stroke-only
-					     is illegible — "farle con il fill"): solid amber body, darker
-					     amber edge — the file-manager folder grammar, never monochrome.
-					     Tailwind fill-/stroke- classes beat the lucide presentation
-					     attributes (CSS wins over fill="none" stroke="currentColor"). -->
-					<FolderOpenIcon class="size-5 shrink-0 fill-amber-400 stroke-amber-600" />
+					<FolderOpenIcon class="size-5 shrink-0" />
 				{:else}
-					<FolderIcon class="size-5 shrink-0 fill-amber-400 stroke-amber-600" />
+					<FolderIcon class="size-5 shrink-0" />
 				{/if}
 				<span class="truncate">{name}</span>
 			</button>

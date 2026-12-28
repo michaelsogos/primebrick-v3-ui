@@ -7099,7 +7099,7 @@
           "column": 0
         },
         "end": {
-          "line": 115,
+          "line": 122,
           "column": 0
         }
       },
@@ -7218,7 +7218,7 @@
           }
         },
         {
-          "name": "show_used_text",
+          "name": "hide_zero_segments",
           "kind": "let",
           "type": "boolean",
           "typeSource": "typescript",
@@ -7240,6 +7240,33 @@
             },
             "end": {
               "line": 46,
+              "column": 29
+            }
+          }
+        },
+        {
+          "name": "show_used_text",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "true",
+          "defaultValue": {
+            "raw": "true",
+            "kind": "literal",
+            "value": true
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 47,
+              "column": 4
+            },
+            "end": {
+              "line": 47,
               "column": 25
             }
           }
@@ -7262,11 +7289,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 47,
+              "line": 48,
               "column": 4
             },
             "end": {
-              "line": 47,
+              "line": 48,
               "column": 26
             }
           }
@@ -7289,11 +7316,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 48,
+              "line": 49,
               "column": 4
             },
             "end": {
-              "line": 48,
+              "line": 49,
               "column": 22
             }
           }
@@ -7307,11 +7334,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 82,
+              "line": 89,
               "column": 17
             },
             "end": {
-              "line": 82,
+              "line": 89,
               "column": 36
             }
           }
@@ -7322,11 +7349,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 110,
+              "line": 117,
               "column": 30
             },
             "end": {
-              "line": 110,
+              "line": 117,
               "column": 54
             }
           }
@@ -7337,11 +7364,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 95,
+              "line": 102,
               "column": 18
             },
             "end": {
-              "line": 95,
+              "line": 102,
               "column": 38
             }
           }
@@ -33624,7 +33651,7 @@
           "column": 0
         },
         "end": {
-          "line": 113,
+          "line": 108,
           "column": 0
         }
       },
@@ -33756,11 +33783,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 109,
+              "line": 104,
               "column": 3
             },
             "end": {
-              "line": 109,
+              "line": 104,
               "column": 25
             }
           }

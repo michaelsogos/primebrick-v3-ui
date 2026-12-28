@@ -43,6 +43,7 @@
     segments,
     used_text,
     compact = false,
+    hide_zero_segments = true,
     show_used_text = true,
     show_percentage = true,
     show_legend = true,
@@ -57,6 +58,12 @@
     used_text: string;
     /** Compact = thinner bar + smaller legend text (popover variant). */
     compact?: boolean;
+    /** Zero-byte segments vanish from bar+legend when true (the AI-cache
+     *  original). Consumers whose categories are structurally meaningful —
+     *  the drive's current/history pair — pass false: a zero category stays
+     *  in the legend reading "0 B" (user verbatim 2026-12-28: "se e' zero
+     *  non deve sparire, deve apparire con zero"). */
+    hide_zero_segments?: boolean;
     show_used_text?: boolean;
     show_percentage?: boolean;
     show_legend?: boolean;
@@ -67,7 +74,7 @@
     trailing?: Snippet;
   } = $props();
 
-  const visible = $derived(segments.filter((s) => s.bytes > 0));
+  const visible = $derived(hide_zero_segments ? segments.filter((s) => s.bytes > 0) : segments);
   const usedPct = $derived(quota > 0 ? Math.min(100, (usage / quota) * 100) : 0);
 </script>
 
