@@ -21,6 +21,12 @@
 </script>
 
 {#if type === "file"}
+	<!-- NEVER bind:value on a file input — the browser forbids programmatic
+	     writes of non-empty values (InvalidStateError). The binding reads the
+	     fakepath into the var on change, then the reset of the DOM element
+	     (consumers clear inputs after upload) diverges and svelte's write-back
+	     throws at every single upload — measured in the drivex lane explorer
+	     2026-12-28 (spec-q6 U1). bind:files is the honest channel. -->
 	<input
 		bind:this={ref}
 		data-slot={dataSlot}
@@ -33,7 +39,6 @@
 		)}
 		type="file"
 		bind:files
-		bind:value
 		{...restProps}
 	/>
 {:else}

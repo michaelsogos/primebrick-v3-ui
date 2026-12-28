@@ -7099,7 +7099,7 @@
           "column": 0
         },
         "end": {
-          "line": 122,
+          "line": 153,
           "column": 0
         }
       },
@@ -7118,11 +7118,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 41,
+              "line": 42,
               "column": 4
             },
             "end": {
-              "line": 41,
+              "line": 42,
               "column": 9
             }
           }
@@ -7139,11 +7139,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 42,
+              "line": 43,
               "column": 4
             },
             "end": {
-              "line": 42,
+              "line": 43,
               "column": 9
             }
           }
@@ -7160,11 +7160,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 43,
+              "line": 44,
               "column": 4
             },
             "end": {
-              "line": 43,
+              "line": 44,
               "column": 12
             }
           }
@@ -7181,11 +7181,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 44,
+              "line": 45,
               "column": 4
             },
             "end": {
-              "line": 44,
+              "line": 45,
               "column": 13
             }
           }
@@ -7208,11 +7208,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 45,
+              "line": 46,
               "column": 4
             },
             "end": {
-              "line": 45,
+              "line": 46,
               "column": 19
             }
           }
@@ -7235,12 +7235,66 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 46,
+              "line": 47,
               "column": 4
             },
             "end": {
-              "line": 46,
+              "line": 47,
               "column": 29
+            }
+          }
+        },
+        {
+          "name": "collapsible_legend",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "false",
+          "defaultValue": {
+            "raw": "false",
+            "kind": "literal",
+            "value": false
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 48,
+              "column": 4
+            },
+            "end": {
+              "line": 48,
+              "column": 30
+            }
+          }
+        },
+        {
+          "name": "legend_toggle_label",
+          "kind": "let",
+          "type": "string",
+          "typeSource": "typescript",
+          "value": "''",
+          "defaultValue": {
+            "raw": "''",
+            "kind": "literal",
+            "value": ""
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 49,
+              "column": 4
+            },
+            "end": {
+              "line": 49,
+              "column": 28
             }
           }
         },
@@ -7262,11 +7316,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 47,
+              "line": 50,
               "column": 4
             },
             "end": {
-              "line": 47,
+              "line": 50,
               "column": 25
             }
           }
@@ -7289,11 +7343,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 48,
+              "line": 51,
               "column": 4
             },
             "end": {
-              "line": 48,
+              "line": 51,
               "column": 26
             }
           }
@@ -7316,11 +7370,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 49,
+              "line": 52,
               "column": 4
             },
             "end": {
-              "line": 49,
+              "line": 52,
               "column": 22
             }
           }
@@ -7334,11 +7388,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 89,
+              "line": 120,
               "column": 17
             },
             "end": {
-              "line": 89,
+              "line": 120,
               "column": 36
             }
           }
@@ -7349,11 +7403,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 117,
+              "line": 148,
               "column": 30
             },
             "end": {
-              "line": 117,
+              "line": 148,
               "column": 54
             }
           }
@@ -7364,11 +7418,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 102,
+              "line": 133,
               "column": 18
             },
             "end": {
-              "line": 102,
+              "line": 133,
               "column": 38
             }
           }
@@ -21297,7 +21351,7 @@
           "column": 0
         },
         "end": {
-          "line": 57,
+          "line": 62,
           "column": 0
         }
       },
