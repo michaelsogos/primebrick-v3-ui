@@ -6425,7 +6425,7 @@
           "column": 0
         },
         "end": {
-          "line": 205,
+          "line": 208,
           "column": 0
         }
       },
@@ -6494,7 +6494,7 @@
           "column": 0
         },
         "end": {
-          "line": 450,
+          "line": 453,
           "column": 0
         }
       },
@@ -7099,7 +7099,7 @@
           "column": 0
         },
         "end": {
-          "line": 88,
+          "line": 115,
           "column": 0
         }
       },
@@ -7118,11 +7118,11 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 20,
+              "line": 41,
               "column": 4
             },
             "end": {
-              "line": 20,
+              "line": 41,
               "column": 9
             }
           }
@@ -7139,19 +7139,19 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 21,
+              "line": 42,
               "column": 4
             },
             "end": {
-              "line": 21,
+              "line": 42,
               "column": 9
             }
           }
         },
         {
-          "name": "cataloged_bytes",
+          "name": "segments",
           "kind": "let",
-          "type": "number",
+          "type": "BreakdownSegment[]",
           "typeSource": "typescript",
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -7160,19 +7160,19 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 22,
+              "line": 43,
               "column": 4
             },
             "end": {
-              "line": 22,
-              "column": 19
+              "line": 43,
+              "column": 12
             }
           }
         },
         {
-          "name": "orphaned_bytes",
+          "name": "used_text",
           "kind": "let",
-          "type": "number",
+          "type": "string",
           "typeSource": "typescript",
           "isFunction": false,
           "isFunctionDeclaration": false,
@@ -7181,54 +7181,12 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 23,
+              "line": 44,
               "column": 4
             },
             "end": {
-              "line": 23,
-              "column": 18
-            }
-          }
-        },
-        {
-          "name": "other_cache_bytes",
-          "kind": "let",
-          "type": "number",
-          "typeSource": "typescript",
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": true,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 24,
-              "column": 4
-            },
-            "end": {
-              "line": 24,
-              "column": 21
-            }
-          }
-        },
-        {
-          "name": "other_storage_bytes",
-          "kind": "let",
-          "type": "number",
-          "typeSource": "typescript",
-          "isFunction": false,
-          "isFunctionDeclaration": false,
-          "isRequired": true,
-          "constant": false,
-          "reactive": false,
-          "source": {
-            "start": {
-              "line": 25,
-              "column": 4
-            },
-            "end": {
-              "line": 25,
-              "column": 23
+              "line": 44,
+              "column": 13
             }
           }
         },
@@ -7250,12 +7208,93 @@
           "reactive": false,
           "source": {
             "start": {
-              "line": 26,
+              "line": 45,
               "column": 4
             },
             "end": {
-              "line": 26,
+              "line": 45,
               "column": 19
+            }
+          }
+        },
+        {
+          "name": "show_used_text",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "true",
+          "defaultValue": {
+            "raw": "true",
+            "kind": "literal",
+            "value": true
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 46,
+              "column": 4
+            },
+            "end": {
+              "line": 46,
+              "column": 25
+            }
+          }
+        },
+        {
+          "name": "show_percentage",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "true",
+          "defaultValue": {
+            "raw": "true",
+            "kind": "literal",
+            "value": true
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 47,
+              "column": 4
+            },
+            "end": {
+              "line": 47,
+              "column": 26
+            }
+          }
+        },
+        {
+          "name": "show_legend",
+          "kind": "let",
+          "type": "boolean",
+          "typeSource": "typescript",
+          "value": "true",
+          "defaultValue": {
+            "raw": "true",
+            "kind": "literal",
+            "value": true
+          },
+          "isFunction": false,
+          "isFunctionDeclaration": false,
+          "isRequired": false,
+          "constant": false,
+          "reactive": false,
+          "source": {
+            "start": {
+              "line": 48,
+              "column": 4
+            },
+            "end": {
+              "line": 48,
+              "column": 22
             }
           }
         }
@@ -7263,17 +7302,47 @@
       "moduleExports": [],
       "slots": [
         {
+          "name": "leading",
+          "default": false,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 82,
+              "column": 17
+            },
+            "end": {
+              "line": 82,
+              "column": 36
+            }
+          }
+        },
+        {
           "name": "legendAction",
           "default": false,
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 83,
+              "line": 110,
               "column": 30
             },
             "end": {
-              "line": 83,
+              "line": 110,
               "column": 54
+            }
+          }
+        },
+        {
+          "name": "trailing",
+          "default": false,
+          "slot_props": "Record<string, never>",
+          "source": {
+            "start": {
+              "line": 95,
+              "column": 18
+            },
+            "end": {
+              "line": 95,
+              "column": 38
             }
           }
         }
@@ -33555,7 +33624,7 @@
           "column": 0
         },
         "end": {
-          "line": 108,
+          "line": 113,
           "column": 0
         }
       },
@@ -33687,11 +33756,11 @@
           "slot_props": "Record<string, never>",
           "source": {
             "start": {
-              "line": 104,
+              "line": 109,
               "column": 3
             },
             "end": {
-              "line": 104,
+              "line": 109,
               "column": 25
             }
           }

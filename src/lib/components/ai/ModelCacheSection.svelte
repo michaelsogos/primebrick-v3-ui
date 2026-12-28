@@ -204,10 +204,13 @@
     <StorageBreakdownBar
       usage={cache.state.storage_usage}
       quota={cache.state.storage_quota}
-      cataloged_bytes={cache.state.cataloged_bytes}
-      orphaned_bytes={orphanedBytes}
-      other_cache_bytes={cache.state.non_model_cache_bytes}
-      other_storage_bytes={cache.state.other_storage_bytes}
+      segments={[
+        { key: 'cataloged', label: $t('app.smart.regex.ai.cache.seg_cataloged'), bytes: cache.state.cataloged_bytes, color: '#38bdf8' },
+        { key: 'orphaned', label: $t('app.smart.regex.ai.cache.seg_orphaned'), bytes: orphanedBytes, color: '#f59e0b' },
+        { key: 'other_cache', label: $t('app.smart.regex.ai.cache.seg_other_cache'), bytes: cache.state.non_model_cache_bytes, color: '#a78bfa' },
+        { key: 'other_storage', label: $t('app.smart.regex.ai.cache.seg_other_storage'), bytes: cache.state.other_storage_bytes, color: '#a1a1aa' },
+      ]}
+      used_text={$t('app.smart.regex.ai.cache.storage_used', { used: formatBytes(cache.state.storage_usage), quota: formatBytes(cache.state.storage_quota) })}
     >
       {#snippet legendAction()}
         <RefreshButton
