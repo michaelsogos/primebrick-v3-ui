@@ -57,12 +57,16 @@
     stroke="url(#{gradient_id})"
     stroke-width={stroke_width}
   />
-  <!-- rear shadow person: lightest tip of the gradient -->
-  <path
-    d="M22 22A4 4 0 0 0 20.24 18.686 1 1 0 0 1 20.1 17.143 3 3 0 0 0 19.5 12.402"
-    fill="#fbbf24"
-    stroke="none"
-  />
+  <!-- rear shadow person: a COMPLETE filled person in the lightest tip,
+       drawn BEFORE the front one — the front person covers her partially
+       and what stays visible is the proper filled silhouette. Never fill
+       the lucide open partial path: closing a thin open stroke produces a
+       sliver that reads as a folder-edge artifact, not a person (measured
+       2026-12-28 — user: "non sembra neanche un omino"). Geometry derived
+       from the lucide arcs: head circle(17,14,3), shoulders dome centered
+       (18,22) r4 — the person shifted (+4,-1) behind the front one. -->
+  <circle cx="17" cy="14" r="3" fill="#fbbf24" stroke="none" />
+  <path d="M22 22a4 4 0 0 0-8 0" fill="#fbbf24" stroke="none" />
   <!-- front person: strongest tip of the gradient — shoulders dome + head disc -->
   <path d="M17 22a4 4 0 0 0-8 0" fill="#fb923c" stroke="none" />
   <circle cx="13" cy="15" r="3" fill="#fb923c" stroke="none" />
