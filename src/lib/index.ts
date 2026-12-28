@@ -199,6 +199,8 @@ export { default as JsonValueEditor } from './components/json-value-editor/json-
 export { default as PayloadMapEditor } from './components/payload-map-editor/payload-map-editor.svelte';
 export { default as PayloadMapViewer } from './components/payload-map-editor/payload-map-viewer.svelte';
 export { default as AiIcon } from './components/ai-icon/ai-icon.svelte';
+export { default as FolderUserGradientIcon } from './components/folder-user-gradient-icon/folder-user-gradient-icon.svelte';
+export { default as FolderUsersGradientIcon } from './components/folder-users-gradient-icon/folder-users-gradient-icon.svelte';
 export { default as AiTypingDots } from './components/ai-typing-dots/ai-typing-dots.svelte';
 export { default as SafeHtml } from './components/safe-html/safe-html.svelte';
 export { ReviveIntervalInput } from './components/revive-interval-input/index.js';
