@@ -68,12 +68,14 @@
      *  non deve sparire, deve apparire con zero"). */
     hide_zero_segments?: boolean;
     /** Opt-in (user ratification 2026-12-28, drivex lane — "opzione B"):
-     *  the legend occupies NOTHING at rest and lives behind a small chevron
-     *  toggle in the top row; one click expands it in place, a second
-     *  collapses it back. State is mount-local on purpose — never persisted:
-     *  rest means zero occupation. Requires the top row to be visible (the
-     *  toggle lives there) — combining this with hidden text+percentage is
-     *  a contradictory configuration. Default false: every existing consumer
+     *  the legend occupies NOTHING at rest and lives behind a toggle in the
+     *  top row; one click expands it in place, a second collapses it back.
+     *  The toggle is ONE control spanning chevron+measure text (verbatim
+     *  2026-12-28 sera: both clickable) — never two adjacent buttons.
+     *  State is mount-local on purpose — never persisted: rest means zero
+     *  occupation. Requires the top row to be visible (the toggle lives
+     *  there) — combining this with hidden text+percentage is a
+     *  contradictory configuration. Default false: every existing consumer
      *  keeps the always-visible legend, byte-identical behavior. */
     collapsible_legend?: boolean;
     /** aria-label of the collapse toggle, ALREADY TRANSLATED by the caller —
@@ -100,18 +102,27 @@
     <div class="flex justify-between {compact ? 'text-[9px]' : 'text-xs'} text-muted-foreground">
       <span class="inline-flex items-center gap-1">
         {#if collapsible_legend && show_legend}
+          <!-- ONE control, never two: the chevron AND the measure text live
+               inside the same button (user verbatim 2026-12-28: "sia la
+               Chevron che la label di misura siano entrambi cliccabili") —
+               the hit area is the whole group, adjacent duplicate controls
+               would read twice in the accessibility tree. The negative
+               margin keeps the visual footprint identical to the split
+               shape while the hover tint covers the full clickable zone. -->
           <button
             type="button"
             data-testid="legend-toggle"
             aria-label={legend_toggle_label}
             aria-expanded={legend_open}
-            class="inline-flex items-center justify-center rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1 rounded px-1 -mx-1 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
             onclick={() => (legend_open = !legend_open)}
           >
-            <ChevronDown class="size-3.5 transition-transform duration-150 {legend_open ? 'rotate-180' : ''}" />
+            <ChevronDown class="size-3.5 shrink-0 transition-transform duration-150 {legend_open ? 'rotate-180' : ''}" />
+            {#if show_used_text}<span>{used_text}</span>{/if}
           </button>
+        {:else if show_used_text}
+          {used_text}
         {/if}
-        {#if show_used_text}{used_text}{/if}
       </span>
       <span>{#if show_percentage}{usedPct.toFixed(0)}%{/if}</span>
     </div>
