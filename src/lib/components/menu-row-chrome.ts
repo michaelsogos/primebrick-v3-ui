@@ -1,15 +1,15 @@
 /**
  * Shared menu list chrome (dropdown, command palette, sidebar items):
  * - **Hover / keyboard highlight**: neutral pill — `zinc-200` light, `zinc-700` on dark surfaces
- * - **Selected**: Button `outline`-style surface — `border-primary-gradient`,
+ * - **Selected**: Button `outline`-style surface — `border-left-primary-gradient`,
  *   white/`input` background, `font-semibold`, `shadow-selected-primary`
- *   (outer drop + subtle sky→indigo inner glow).
+ *   (outer drop + subtle sky→indigo inner glow), squared corners.
  * Inactive rows keep `border border-transparent` so highlight/selection does not reflow.
  */
 
 /** `DropdownMenu.Item` when selected (unprefixed; merged last on the item). */
 export const menuListSelectedSurfaceDropdownClasses = [
-	'border-primary-gradient bg-background font-semibold text-foreground shadow-selected-primary',
+	'border-left-primary-gradient rounded-none bg-background font-semibold text-foreground shadow-selected-primary',
 	'data-highlighted:brightness-105',
 	'dark:bg-input/30 dark:text-foreground',
 ].join(' ');
@@ -46,7 +46,7 @@ export const menuSoftFocusKeyboard = [
 ].join(' ');
 
 export const menuSoftAriaSelected = [
-	'aria-selected:border-primary-gradient aria-selected:bg-background aria-selected:font-semibold aria-selected:text-foreground aria-selected:shadow-selected-primary',
+	'aria-selected:border-left-primary-gradient aria-selected:rounded-none aria-selected:bg-background aria-selected:font-semibold aria-selected:text-foreground aria-selected:shadow-selected-primary',
 	'dark:aria-selected:bg-input/30 dark:aria-selected:text-foreground',
 	'aria-selected:data-highlighted:brightness-105',
 ].join(' ');
@@ -62,7 +62,7 @@ export const commandMenuItemClassName = [
 
 /** Sidebar: active route row — same selected surface as dropdowns / command list */
 export const menuSidebarActiveChrome = [
-	'data-[active=true]:border-primary-gradient data-[active=true]:bg-background data-[active=true]:font-semibold data-[active=true]:text-foreground data-[active=true]:shadow-selected-primary',
+	'data-[active=true]:border-left-primary-gradient data-[active=true]:rounded-none data-[active=true]:bg-background data-[active=true]:font-semibold data-[active=true]:text-foreground data-[active=true]:shadow-selected-primary',
 	'dark:data-[active=true]:bg-input/30 dark:data-[active=true]:text-foreground',
 	'data-[active=true]:hover:brightness-105',
 ].join(' ');
