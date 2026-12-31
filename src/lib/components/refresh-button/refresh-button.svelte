@@ -46,5 +46,5 @@
 	class={compact ? 'h-5 gap-1 px-1 text-[10px] text-muted-foreground' : undefined}
 >
 	<RefreshCw class={compact ? (loading ? 'size-3 animate-spin' : 'size-3') : (loading ? 'size-4 animate-spin' : 'size-4')} />
-	<span class={compact ? 'hidden uppercase tracking-wide lg:inline' : 'hidden lg:inline'}>{resolvedLabel}</span>
+	<span class={compact ? 'hidden uppercase tracking-wide lg:inline' : 'hidden @4xl:inline'}>{resolvedLabel}</span>
 </Button>

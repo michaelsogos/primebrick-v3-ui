@@ -94,7 +94,7 @@
   bind:ref
   data-slot="toolbar"
   class={cn(
-    'relative flex min-w-0 flex-nowrap items-center gap-2 rounded-md',
+    '@container relative flex min-w-0 flex-nowrap items-center gap-2 rounded-md',
     card ? 'border border-border/60 bg-muted/30 px-2.5 py-1' : 'bg-muted/30 px-3 py-1.5',
     className
   )}

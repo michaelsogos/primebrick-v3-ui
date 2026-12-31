@@ -6,6 +6,12 @@
 		onclick: () => void;
 		/** aria-label override — defaults to `label`. */
 		aria_label?: string;
+		/** Lucide icon basename (e.g. `type`) — when set, the icon REPLACES the
+		 *  label below the `@4xl` container width (never coexistence: wide =
+		 *  label-only, narrow = icon-only). Requires an `@container` ancestor
+		 *  (the ELT toolbar is one); outside any container the label never
+		 *  shows, so only pass `icon` where a container exists. */
+		icon?: string;
 		"data-testid"?: string;
 	};
 </script>
@@ -177,8 +183,18 @@
 			onclick={trailing_button.onclick}
 			aria-label={trailing_button.aria_label ?? trailing_button.label}
 			data-testid={trailing_button['data-testid']}
+			title={trailing_button.aria_label ?? trailing_button.label}
 		>
-			{trailing_button.label}
+			{#if trailing_button.icon}
+				<!-- responsive REPLACEMENT, never coexistence (user ratification
+				     2026-12-31: icon and label together were never asked): wide
+				     shows the label alone — the original anatomy — narrow shows the
+				     icon alone. -->
+				<span class="@4xl:hidden"><DynamicIcon name={trailing_button.icon} size={16} /></span>
+				<span class="hidden @4xl:inline">{trailing_button.label}</span>
+			{:else}
+				{trailing_button.label}
+			{/if}
 		</InputGroupButton>
 	{/if}
 </InputGroup>
