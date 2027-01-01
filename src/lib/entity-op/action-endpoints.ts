@@ -46,6 +46,23 @@ export function isCustomActionVisible(
 }
 
 /**
+ * Per-row disabled predicate — the mirror axis of `isCustomActionVisible`
+ * (D3 ratificata 2027-01-01: disabled, never hidden). `disabled_on` pins an
+ * action to inert rendering whenever the row field matches: the CTA stays in
+ * the menu — greyed, non-clickable — because seeing it off is exactly what
+ * leads the user to the explanation. Absent → never disabled by row state.
+ */
+export function isCustomActionDisabled(
+  action: RowCustomAction,
+  row: Record<string, unknown>
+): boolean {
+  const cond = action.disabled_on;
+  if (!cond) return false;
+  const value = row[cond.field] ?? null;
+  return (cond.values as unknown[]).includes(value);
+}
+
+/**
  * Substitute `:param` placeholders in an endpoint path.
  *
  * `:uuid` resolves from `row[uid]` (the meta-declared uid field — usually

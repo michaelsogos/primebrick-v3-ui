@@ -6,6 +6,6 @@
  */
 export { runEntityOp, runEntityOpLocal, entityOpState, settleEntityOpConfirm, teardownEntityOpConfirm } from './use-entity-op.svelte.js';
 export type { EntityOpChrome, EntityOpFamily, EntityOpScope, EntityOpConfirmRequest, RunEntityOpArgs } from './use-entity-op.svelte.js';
-export { findActionEndpoint, fillActionPath, isCustomActionVisible } from './action-endpoints.js';
+export { findActionEndpoint, fillActionPath, isCustomActionVisible, isCustomActionDisabled } from './action-endpoints.js';
 export { entityApiBase, serviceApiPrefix } from './entity-api-paths.js';
 export { interpolateTemplate } from './interpolate-template.js';
