@@ -294,8 +294,13 @@
      *   `ghost`   — the FORMALIZED ghost chrome: subtle always-visible
      *               `border-foreground/25` on transparent bg (same as the
      *               toolbar SearchBar). Shared via `inputGhostChromeClasses`.
+     *   `embedded` — the trigger lives INSIDE an InputGroup chrome as the
+     *               trailing element (the ELT search-scope CTA anatomy:
+     *               full height, own width, left hairline separator, never
+     *               its own border box — the group carries the chrome and
+     *               the focus ring). NEVER use outside an InputGroup.
      */
-    variant?: "default" | "toolbar" | "ghost";
+    variant?: "default" | "toolbar" | "ghost" | "embedded";
     class?: string;
     "aria-invalid"?: boolean | "true" | "false";
     "aria-describedby"?: string;
@@ -855,13 +860,17 @@
         tabindex={disabled ? -1 : 0}
         data-animated-border
         class={cn(
-          "relative min-h-9 w-full rounded-md px-3 py-1 text-sm ring-offset-background outline-hidden transition-all",
+          variant === "embedded"
+            ? "relative h-full min-h-0 w-auto max-w-40 shrink-0 rounded-l-none rounded-r-md px-2.5 text-sm outline-hidden transition-all"
+            : "relative min-h-9 w-full rounded-md px-3 py-1 text-sm ring-offset-background outline-hidden transition-all",
           variant === "toolbar"
             ? "border border-foreground/25 bg-transparent hover:border-foreground/40 focus-within:border-foreground/50"
             : variant === "ghost"
               ? inputGhostChromeClasses
-              : "border-primary-gradient bg-background hover:brightness-105",
-          "focus-visible:ring-ring/50 focus-visible:ring-[3px]",
+              : variant === "embedded"
+                ? "border-l border-foreground/25 bg-foreground/5 hover:bg-foreground/10"
+                : "border-primary-gradient bg-background hover:brightness-105",
+          variant !== "embedded" && "focus-visible:ring-ring/50 focus-visible:ring-[3px]",
           disabled
             ? "pointer-events-none cursor-not-allowed border-disabled"
             : "cursor-pointer",
