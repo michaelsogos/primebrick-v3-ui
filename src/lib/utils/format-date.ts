@@ -1,4 +1,5 @@
 import { extJsonStringify, numericKindOf, UNIT_CATEGORIES, type MetaColumn } from '@primebrick/core';
+import { formatBytes } from './format-bytes.js';
 
 
 const dateOnlyFmt = new Map<string, Intl.DateTimeFormat>();
@@ -188,6 +189,34 @@ function formatUnit(n: number | bigint, tag: string, unit: string, maxFrac: numb
  *   `style:"unit"` when it happens to be sanctioned, as a plain suffix
  *   otherwise.
  */
+
+/** digital-unit exponents — the Intl identifiers of the `digital` category
+ *  mapped to their 1024-power over the base unit (byte or bit). bit-family
+ *  values convert through /8 into bytes. */
+const DIGITAL_EXPONENTS: Record<string, { bits: boolean; exp: number }> = {
+  bit: { bits: true, exp: 0 },
+  kilobit: { bits: true, exp: 1 },
+  megabit: { bits: true, exp: 2 },
+  gigabit: { bits: true, exp: 3 },
+  terabit: { bits: true, exp: 4 },
+  byte: { bits: false, exp: 0 },
+  kilobyte: { bits: false, exp: 1 },
+  megabyte: { bits: false, exp: 2 },
+  gigabyte: { bits: false, exp: 3 },
+  terabyte: { bits: false, exp: 4 },
+  petabyte: { bits: false, exp: 5 },
+};
+
+/** Normalize a digital quantity into bytes — undefined when the unit is
+ *  outside the sanctioned digital vocabulary (the caller degrades to the
+ *  Intl fixed-unit anatomy, never throws). */
+function digitalToBytes(n: number, unit: string): number | undefined {
+  const spec = DIGITAL_EXPONENTS[unit];
+  if (!spec) return undefined;
+  const scaled = n * Math.pow(1024, spec.exp);
+  return spec.bits ? scaled / 8 : scaled;
+}
+
 export function formatListNumberValue(
   column: Pick<MetaColumn, 'uom' | 'type' | 'format' | 'pg_type'>,
   raw: unknown,
@@ -228,6 +257,20 @@ export function formatListNumberValue(
     // without the unit degrades to decimal + code text (never throws).
     const unit = 'unit' in uom ? uom.unit : 'field' in uom ? toDisplayString(row?.[uom.field]).trim() : '';
     if (unit) {
+      // digital is the auto-scaling category BY CONTRACT (wave 2027-01-01,
+      // ordine utente): Intl style:"unit" never scales — "2048 byte" is not
+      // how any human reads a file size. The byte/bit quantities normalize
+      // to bytes and ride the ONE canonical scaler (formatBytes — the
+      // platform byte formatting doctrine), never a second display
+      // vocabulary. Everything else keeps the Intl fixed-unit anatomy.
+      if (uom.kind === 'digital') {
+        // wire-bigint boundary: display scaling is float arithmetic — the
+        // coercion is honest because byte quantities fit the Number safe
+        // range by many orders of magnitude; without it the bigint wire
+        // crashes the mixed arithmetic (measured live 2027-01-01).
+        const scaled = digitalToBytes(Number(n), unit);
+        if (scaled !== undefined) return formatBytes(scaled);
+      }
       if (INTL_UNITS.has(unit)) return formatUnit(n, tag, unit, maxFrac);
       return `${formatDecimal(n, tag, maxFrac)} ${unit}`;
     }
