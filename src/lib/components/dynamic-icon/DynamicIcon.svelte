@@ -111,6 +111,7 @@ import { extJsonParse } from '@primebrick/core';
   const semantic = $derived(SEMANTIC_ICONS[parsed.name]);
 
   let IconComp = $state<any>(null);
+  let filledNodes = $state<Array<[string, Record<string, string | number>]> | null>(null);
   let baseNodes = $state<Array<[string, Record<string, string | number>]> | null>(null);
   let overlayNodes = $state<Array<[string, Record<string, string | number>]> | null>(null);
   let missing = $state(false);
@@ -138,6 +139,24 @@ import { extJsonParse } from '@primebrick/core';
       }
       return () => { cancelled = true; };
     }
+    if (parsed.filled) {
+      // the ratified filled anatomy (2026-12-28 verbatim: "stroke bianco e
+      // fill in quello che è") can never come from a fill attribute on the
+      // root svg — that fills EVERY subpath uniformly, the inner glyph
+      // becoming an invisible/artifact blob (misura 2027-01-01: il "tick
+      // strano" dell'utente). The nodes render split: the first node is the
+      // body and takes the color fill, every later node is the inner glyph
+      // and takes the white stroke.
+      IconComp = null;
+      filledNodes = null;
+      loadIconNodes(parsed.name).then((n) => {
+        if (cancelled) return;
+        filledNodes = n;
+        missing = n === null;
+      });
+      return () => { cancelled = true; };
+    }
+    filledNodes = null;
     loadIcon(parsed.name).then((comp) => {
       if (cancelled) return;
       IconComp = comp;
@@ -216,8 +235,33 @@ import { extJsonParse } from '@primebrick/core';
     <!-- Placeholder while the icon nodes load — keeps layout stable -->
     <span style="display:inline-block;width:{size}px;height:{size}px" class={className}></span>
   {/if}
+{:else if filledNodes}
+  <!-- filled anatomy ratificata: primo nodo = corpo (fill colore, stroke
+       colore per definizione del bordo), nodi interni = glifo bianco mai
+       riempito — la spunta/linea si legge sopra il riempimento, mai un
+       blob di fill-artifact. -->
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class={cn(className)}
+    {style}
+  >
+    {#each filledNodes as node, i (i)}
+      {#if i === 0}
+        <svelte:element this={node[0]} {...node[1]} fill="currentColor" stroke="currentColor" />
+      {:else}
+        <svelte:element this={node[0]} {...node[1]} fill="none" stroke="white" />
+      {/if}
+    {/each}
+  </svg>
 {:else if IconComp}
-  <IconComp {size} class={cn(className)} {style} fill={parsed.filled ? 'currentColor' : 'none'} />
+  <IconComp {size} class={cn(className)} {style} fill="none" />
 {:else if missing}
   <span
     role="img"
