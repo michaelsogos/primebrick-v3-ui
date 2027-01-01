@@ -270,6 +270,7 @@ export {
   findActionEndpoint,
   fillActionPath,
   isCustomActionVisible,
+  isCustomActionDisabled,
   entityApiBase,
   serviceApiPrefix,
   interpolateTemplate,
