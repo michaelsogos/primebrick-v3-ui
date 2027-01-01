@@ -85,6 +85,7 @@
   import { CUSTOM_ICONS } from '../../icons/custom-icons.js';
   import { SEMANTIC_ICONS } from '../../icons/semantic-icons.js';
   import { parseIconName } from '../../icons/icon-qualifiers.js';
+  import { BOOTSTRAP_FILE_ICONS } from '../../icons/bootstrap-file-icons.js';
 
 import { extJsonParse } from '@primebrick/core';
   let {
@@ -106,6 +107,13 @@ import { extJsonParse } from '@primebrick/core';
   } = $props();
 
   const parsed = $derived(parseIconName(name, filled));
+  // Bootstrap file-type icons (ordine utente verbatim 2027-01-01 notte:
+  // representative per-type icons, never the generic lucide outlines — the
+  // SAME family the export dialog carries). The bi:name form resolves the
+  // raw filled body synchronously from committed data — zero chunk loading,
+  // zero build-plugin dependency. Bootstrap anatomy is filled-by-authoring
+  // (fill=currentColor inside the body), viewBox 0 0 16 16.
+  const bootstrapBody = $derived(parsed.name.startsWith('bi:') ? (BOOTSTRAP_FILE_ICONS[parsed.name.slice(3)] ?? null) : undefined);
   const composed = $derived(COMPOSED_ICONS[parsed.name]);
   const custom = $derived(CUSTOM_ICONS[parsed.name]);
   const semantic = $derived(SEMANTIC_ICONS[parsed.name]);
@@ -123,6 +131,13 @@ import { extJsonParse } from '@primebrick/core';
   $effect(() => {
     let cancelled = false;
     missing = false;
+    if (bootstrapBody !== undefined) {
+      // bootstrap path renders synchronously — never touch the lucide glob;
+      // a missing key surfaces as the visible "?" marker below.
+      IconComp = null;
+      missing = bootstrapBody === null;
+      return () => { cancelled = true; };
+    }
     if (semantic || custom || composed) {
       // Semantic/custom/composed paths render synchronously below — skip
       // the lucide glob entirely.
@@ -166,7 +181,18 @@ import { extJsonParse } from '@primebrick/core';
   });
 </script>
 
-{#if semantic}
+{#if bootstrapBody}
+  <!-- Bootstrap filetype anatomy — filled shapes byte-exact from the icon
+       set authoring: the body carries its own fill=currentColor. -->
+  <svg
+    viewBox="0 0 16 16"
+    width={size}
+    height={size}
+    fill="currentColor"
+    class={cn(className)}
+    {style}
+  >{@html bootstrapBody}</svg>
+{:else if semantic}
   <!-- Semantic icon — self-colored (gradient baked), resolved before
        lucide/composed. The icon's color IS the semantic; the label's
        comes from `SEMANTIC_ICONS[name].color` — never free text. -->
@@ -254,9 +280,9 @@ import { extJsonParse } from '@primebrick/core';
   >
     {#each filledNodes as node, i (i)}
       {#if i === 0}
-        <svelte:element this={node[0]} {...node[1]} fill="currentColor" stroke="currentColor" />
+        <svelte:element this={node[0]} {...{ ...node[1], fill: 'currentColor', stroke: 'currentColor' }} />
       {:else}
-        <svelte:element this={node[0]} {...node[1]} fill="none" stroke="white" />
+        <svelte:element this={node[0]} {...{ ...node[1], fill: 'none', stroke: 'white' }} />
       {/if}
     {/each}
   </svg>
