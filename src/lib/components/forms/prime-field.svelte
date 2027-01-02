@@ -61,8 +61,11 @@
     required?: boolean;
     /**
      * Translated hint line under the control (`text-xs text-muted-foreground`).
-     * @deprecated Inline hints are deprecated — use `help` (label tooltip)
-     * instead. See docs/ai/input-anatomy.md "Field hints".
+     * Deprecated FOR STATIC HELP — that belongs to `help` (label tooltip).
+     * Legitimate for DYNAMIC-STATE feedback: truth about the current state
+     * of the object being edited, present only in that state (canonical:
+     * the rename mismatch-cure line in ExplorerRenameDialog). See
+     * docs/ai/input-anatomy.md "Dynamic-state feedback is NOT help".
      */
     hint?: string;
     /** Translated error line(s) under the control (`text-destructive`). */
