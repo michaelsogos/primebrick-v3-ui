@@ -32,6 +32,11 @@
     type HelpContext,
     type PrimeFieldHelp,
   } from './resolve-field-help.js';
+  import {
+    PRIORITY_ICON_MAP,
+    PRIORITY_COLOR_MAP,
+  } from '../tooltip/priority-semantics.js';
+  import type { TooltipPriority } from '@primebrick/core';
   import type { Snippet } from 'svelte';
 
   const t = getT();
@@ -42,6 +47,7 @@
     icon,
     required = false,
     hint,
+    hint_priority,
     error,
     help,
     help_context = 'form',
@@ -68,6 +74,12 @@
      * docs/ai/input-anatomy.md "Dynamic-state feedback is NOT help".
      */
     hint?: string;
+    /** Priority of the hint line — when set, the hint renders the platform
+     *  priority anatomy (priority icon + semaphoric color, the SAME mapping
+     *  as priority-tooltip-content via priority-semantics.ts): the dynamic
+     *  file-state feedback carries its INFORMATION/WARNING semantics
+     *  instead of the plain muted line. Omit for the plain legacy line. */
+    hint_priority?: TooltipPriority;
     /** Translated error line(s) under the control (`text-destructive`). */
     error?: string | string[];
     /**
@@ -145,7 +157,15 @@
   {/if}
 
   {#if hint}
-    <p class="text-xs text-muted-foreground">{hint}</p>
+    {#if hint_priority}
+      {@const HintIcon = PRIORITY_ICON_MAP[hint_priority]}
+      <p class="flex items-center gap-1.5 text-xs {PRIORITY_COLOR_MAP[hint_priority]}">
+        <HintIcon class="size-3.5 shrink-0" />
+        <span>{hint}</span>
+      </p>
+    {:else}
+      <p class="text-xs text-muted-foreground">{hint}</p>
+    {/if}
   {/if}
   {#each errors as err (err)}
     <p class="text-xs font-medium text-destructive">{err}</p>
