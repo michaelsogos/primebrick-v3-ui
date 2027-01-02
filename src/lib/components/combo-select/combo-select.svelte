@@ -299,6 +299,12 @@
      *               full height, own width, left hairline separator, never
      *               its own border box — the group carries the chrome and
      *               the focus ring). NEVER use outside an InputGroup.
+     *               COMPACT CONTRACT (user verbatim 2027-01-02): the closed
+     *               trigger carries at most the value glyph + the caret —
+     *               the eraser clear button never renders in this variant
+     *               (three glyphs in ~100px is stipa, not anatomy). Clearing
+     *               belongs to the dropdown — consumers that need an empty
+     *               state declare a first-class empty option entry.
      */
     variant?: "default" | "toolbar" | "ghost" | "embedded";
     class?: string;
@@ -1043,7 +1049,7 @@
               <DynamicIcon name={cta.icon} size={16} />
             </button>
           {/each}
-          {#if mode === "single" && !disabled}
+          {#if mode === "single" && !disabled && variant !== "embedded" && !!value}
             <button
               type="button"
               onpointerdown={(e) => e.stopPropagation()}
@@ -1056,7 +1062,7 @@
               <Eraser />
             </button>
           {/if}
-          {#if mode === "multi" && !disabled}
+          {#if mode === "multi" && !disabled && selectedValues.length > 0}
             <button
               type="button"
               onpointerdown={(e) => e.stopPropagation()}
