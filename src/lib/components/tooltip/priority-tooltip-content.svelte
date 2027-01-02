@@ -4,12 +4,7 @@
 	import type { Snippet } from "svelte";
 	import { cn } from "../../utils/index.js";
 	import TooltipPortal from "./tooltip-portal.svelte";
-	import { Info } from '../../vendor/lucide.js';
-	import { BadgeAlert } from '../../vendor/lucide.js';
-	import { BadgeX } from '../../vendor/lucide.js';
-	import { BadgeQuestionMark } from '../../vendor/lucide.js';
-	import { Lightbulb } from '../../vendor/lucide.js';
-	import { BadgeCheck } from '../../vendor/lucide.js';
+	import { PRIORITY_ICON_MAP, PRIORITY_COLOR_MAP } from './priority-semantics.js';
 
 	// Canonical union lives in @primebrick/core — re-exported for consumers by ./index.ts.
 	import type { TooltipPriority } from '@primebrick/core';
@@ -30,26 +25,11 @@
 		...restProps
 	}: Props = $props();
 
-	const iconMap = {
-		INFORMATION: Info,
-		WARNING: BadgeAlert,
-		ERROR: BadgeX,
-		QUESTION: BadgeQuestionMark,
-		HINT: Lightbulb,
-		SUCCESS: BadgeCheck,
-	};
-	// Project semaphoric colors — defined in src/app.css @theme block (text-info, text-warning, text-success, text-destructive)
-	const colorMap = {
-		INFORMATION: "text-info",
-		WARNING: "text-warning",
-		ERROR: "text-destructive",
-		QUESTION: "text-info",
-		HINT: "text-info",
-		SUCCESS: "text-success",
-	};
-
-	const Icon = $derived(iconMap[priority]);
-	const colorClass = $derived(colorMap[priority]);
+	// The ONE priority semantics mapping lives in priority-semantics.ts —
+	// shared with every priority-tinted surface (inline hints included),
+	// never duplicated per consumer.
+	const Icon = $derived(PRIORITY_ICON_MAP[priority]);
+	const colorClass = $derived(PRIORITY_COLOR_MAP[priority]);
 </script>
 
 <TooltipPortal>
